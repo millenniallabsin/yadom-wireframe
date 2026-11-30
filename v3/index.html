@@ -572,7 +572,7 @@ body { font-size: 16px; }
   <img class="prop" src="assets/cloud1.png" alt="" style="right:5%;bottom:34px;width:min(20vw,230px)">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="eyebrow" data-rv>In the wild</p><h2 class="sec-title" id="ugc-title" data-rv style="--i:1">Follow our trail.</h2></div>
+      <div><h2 class="sec-title" id="ugc-title" data-rv style="--i:1">Follow our trail.</h2></div>
       <div data-rv style="--i:2"><p class="lead">People, pockets and bathroom shelves.</p><a class="btn" href="https://www.instagram.com/yadom_life" target="_blank" rel="noopener">@yadom_life →</a></div>
     </div>
     <div class="urow"><div class="utile" data-rv style="--i:0"><div><span class="play"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#08000B"/></svg></span><h4>UGC video 1</h4><small>9:16</small></div></div><div class="utile" data-rv style="--i:1"><div><span class="play"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#08000B"/></svg></span><h4>UGC video 2</h4><small>9:16</small></div></div><div class="utile" data-rv style="--i:2"><div><span class="play"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#08000B"/></svg></span><h4>UGC video 3</h4><small>9:16</small></div></div><div class="utile" data-rv style="--i:3"><div><span class="play"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#08000B"/></svg></span><h4>UGC video 4</h4><small>9:16</small></div></div><div class="utile" data-rv style="--i:4"><div><span class="play"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#08000B"/></svg></span><h4>UGC video 5</h4><small>9:16</small></div></div></div>
@@ -585,7 +585,7 @@ body { font-size: 16px; }
 <section class="game-sec ht" id="sun-game" aria-labelledby="game-title">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="eyebrow" data-rv>Two-minute break</p><h2 class="sec-title" id="game-title" data-rv style="--i:1">Keep the Sun up.</h2></div>
+      <div><h2 class="sec-title" id="game-title" data-rv style="--i:1">Keep the Sun up.</h2></div>
       <p data-rv style="--i:2;max-width:34ch;font-size:20px">Dodge the city noise. Grab the jars. Tap, click or hit space to fly.</p>
     </div>
     <div class="game-grid">
@@ -620,7 +620,7 @@ body { font-size: 16px; }
 <section class="story ht" id="story" aria-labelledby="story-title">
   <div class="wrap story-grid">
     <div class="txt">
-      <p class="eyebrow">Meet Yadom</p>
+      
       <h2 id="story-title" data-words>India doesn't come with a volume knob. <span class="hl">So we made a switch.</span></h2>
       <div class="body">
         <p data-rv>Every Indian home has that one cupboard. Camphor, mint, tulsi, and whatever your grandmother swore by.</p>
@@ -638,7 +638,7 @@ body { font-size: 16px; }
 <section class="reviews ht" id="reviews" aria-labelledby="rev-title">
   <div class="wrap">
     <div class="sec-head" style="position:relative">
-      <div><p class="eyebrow" data-rv>The reviews</p><h2 class="sec-title" id="rev-title" data-rv style="--i:1">Loved by the loud.</h2></div>
+      <div><h2 class="sec-title" id="rev-title" data-rv style="--i:1">Loved by the loud.</h2></div>
       <div class="rating" data-rv style="--i:2"><span class="big">4.6</span><div><span class="stars" aria-hidden="true">★★★★★</span><small>27 reviews · Judge.me</small></div></div>
     </div>
     <div class="jdgm" data-rv><span>Judge.me reviews</span><small>The live review widget loads here in the Shopify build.</small></div>
@@ -763,7 +763,7 @@ MOODS.forEach(function (m, i) {
   var rise = relax ? "" : '<div class="rise">' + HERBS.slice(0, 3).map(function (h, k) { return '<img src="assets/herb-' + h + '.png" alt="" style="left:' + (8 + k * 36) + "%;animation-duration:" + (11 + k * 3) + "s;animation-delay:-" + (k * 4) + 's">'; }).join("") + "</div>";
   el.innerHTML =
     '<div class="p3"><div class="txt3">' +
-      '<p class="eyebrow">One sun. Your mood.</p><h2 class="name">' + m.name + '</h2><p class="sw">' + m.sw + "<span>" + m.tag + "</span></p>" +
+      '<h2 class="name">' + m.name + '</h2><p class="sw">' + m.sw + "<span>" + m.tag + "</span></p>" +
       '<div class="prod"><div class="row"><span class="chip st"></span><span class="chip m of"></span></div><h3 class="pn"></h3><p class="pl"></p><p class="pd"></p><div class="row pb"></div>' +
       '<div class="pager"><button class="arrow prev" type="button" aria-label="Previous product">←</button><span class="pc"></span><button class="arrow next" type="button" aria-label="Next product">→</button><span class="tip">↻ Turn the Sun to switch mood</span></div></div>' +
     '</div><div class="win">' + cloud + birds +
