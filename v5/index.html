@@ -50,6 +50,7 @@ button, input { font: inherit; color: inherit; }
 .lockup .half { width: var(--hw, 46px); aspect-ratio: 2/1; overflow: hidden; margin-bottom: -2px; }
 .lockup .half img { width: 100%; }
 .lockup .word { width: var(--ww, 140px); height: auto; }
+.lockup .lk { height: var(--lh, 72px); width: auto; }
 
 /* chunky sticker buttons (small hard shadow) */
 .chunk { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 22px; font-family: var(--head); font-weight: 900; font-size: 19px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: var(--ink); background: var(--yellow); border: 3px solid var(--ink); border-radius: 12px; box-shadow: var(--sh); cursor: pointer; transition: transform .25s var(--pop), box-shadow .2s ease; white-space: nowrap; }
@@ -80,7 +81,7 @@ button, input { font: inherit; color: inherit; }
 /* ============ HERO: 3:4 box grows to full screen ============ */
 .hero { position: relative; height: 260vh; background: var(--white); }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.vbox { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); overflow: hidden; border: 4px solid var(--ink); background: var(--ink); z-index: 2; }
+.vbox { position: absolute; left: 0; top: 0; overflow: hidden; transform: translateZ(0); backface-visibility: hidden; border: 4px solid var(--ink); background: var(--ink); z-index: 2; }
 .vbox video, .vbox img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .stk { position: absolute; z-index: 3; width: var(--w); left: var(--x); top: var(--y); transform: translate3d(calc(var(--fx) * var(--e, 0) * 1vw + var(--mx) * var(--d, 20) * 1px), calc(var(--fy) * var(--e, 0) * 1vh + var(--my) * var(--d, 20) * 1px), 0) rotate(calc(var(--r) + var(--e, 0) * var(--rr))); will-change: transform; }
 .stk > * { width: 100%; height: auto; display: block; animation: bob 4s ease-in-out infinite; animation-delay: var(--dl, 0s); }
@@ -118,7 +119,7 @@ button, input { font: inherit; color: inherit; }
 .fly { position: absolute; z-index: 2; left: 0; top: 0; width: var(--w); background: var(--white); border: 3px solid var(--ink); border-radius: 14px; padding: 10px; box-shadow: var(--sh); will-change: transform; }
 .fly div { aspect-ratio: 3/4; border-radius: 9px; background: var(--cream); border: 2px dashed rgba(8,0,11,.3); display: grid; place-content: center; text-align: center; gap: 4px; font-family: var(--head); font-weight: 900; text-transform: uppercase; }
 .fly div span { font-size: 24px; } .fly div small { font-size: 12px; letter-spacing: .14em; opacity: .65; }
-.swipe { position: absolute; z-index: 3; left: 50%; bottom: 28px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: var(--yellow); border-radius: 999px; padding: 9px 20px; font-family: var(--head); font-weight: 900; font-size: 16px; letter-spacing: .14em; text-transform: uppercase; }
+.swipe { opacity: .45; position: absolute; z-index: 3; left: 50%; bottom: 28px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: var(--yellow); border-radius: 999px; padding: 9px 20px; font-family: var(--head); font-weight: 900; font-size: 16px; letter-spacing: .14em; text-transform: uppercase; }
 .swipe i { font-style: normal; display: inline-block; animation: dip 1.4s ease-in-out infinite; }
 @keyframes dip { 50% { transform: translateY(5px); } }
 
@@ -150,26 +151,28 @@ button, input { font: inherit; color: inherit; }
 .pacts .fill { background: var(--cream); color: var(--ink); }
 .pacts .line { background: var(--ink); color: var(--cream); }
 
-/* ============ SHELF: slow-turning product + details ============ */
-.shelf { --sd: #046312; --sm: #0A7A1A; --c2: #FFD300; position: fixed; inset: 0; z-index: 300; background: var(--sd); color: var(--cream); overflow: hidden auto; clip-path: circle(0 at var(--ox, 50%) var(--oy, 50%)); visibility: hidden; transition: clip-path .75s cubic-bezier(.7, 0, .2, 1), visibility 0s .75s; }
+/* ============ SHELF: v4 rings + live 3D product + details ============ */
+.shelf { --sd: #046312; --sm: #0A7A1A; --cc: #FFD300; position: fixed; inset: 0; z-index: 300; background: var(--sd); color: var(--cream); overflow: hidden; clip-path: circle(0 at var(--ox, 50%) var(--oy, 50%)); visibility: hidden; transition: clip-path .75s cubic-bezier(.7, 0, .2, 1), visibility 0s .75s; }
 .shelf.open { clip-path: circle(150% at var(--ox, 50%) var(--oy, 50%)); visibility: visible; transition: clip-path .8s cubic-bezier(.7, 0, .2, 1), visibility 0s; }
-.shelf .rings { position: fixed; left: 30%; top: 54%; width: 130vmax; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: repeating-radial-gradient(circle, var(--sm) 0 3.4%, var(--sd) 3.4% 3.7%); opacity: .7; pointer-events: none; }
-.shelf .top { position: sticky; z-index: 5; top: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 22px max(24px, calc((100vw - 1320px) / 2)); }
+.shelf .top { position: absolute; z-index: 5; top: 0; left: 0; right: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 22px max(24px, calc((100vw - 1320px) / 2)); }
 .shelf .top .r { justify-self: end; }
 .sundial { justify-self: center; display: grid; justify-items: center; gap: 4px; background: none; border: 0; cursor: pointer; padding: 0; color: var(--cream); }
 .sundial img { width: 78px; transition: transform .9s var(--pop); }
 .sundial span { font-family: var(--head); font-weight: 900; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; background: var(--ink); padding: 3px 10px; border-radius: 999px; }
 .vol { font-family: var(--head); font-weight: 900; font-size: 22px; text-transform: uppercase; letter-spacing: .08em; background: var(--cream); color: var(--ink); border: 3px solid var(--ink); border-radius: 999px; padding: 6px 18px; }
-.sbody { position: relative; z-index: 2; min-height: calc(100vh - 140px); display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; width: min(1240px, 100% - 48px); margin: 0 auto; padding-bottom: 40px; }
-.stagep { position: relative; height: min(66vh, 620px); display: grid; place-items: center; }
-.stagep .disc { position: absolute; width: min(58vh, 540px); aspect-ratio: 1; border-radius: 50%; background: var(--c2); border: 4px solid var(--ink); }
-.stagep .obj { position: relative; height: 76%; display: grid; place-items: center; transition: transform .6s var(--swing), opacity .35s ease; touch-action: pan-y; cursor: grab; }
-.stagep .obj canvas { height: min(50vh, 470px); width: auto; aspect-ratio: 560/760; }
-.stagep .obj svg { height: min(42vh, 400px); width: auto; animation: sway 7s ease-in-out infinite; }
+.sbody { position: absolute; inset: 0; display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; padding: 110px max(24px, calc((100vw - 1240px) / 2)) 70px; }
+.pstage { position: relative; height: min(72vh, 680px); display: grid; place-items: center; }
+.pstage .rings { position: absolute; left: 50%; top: 50%; width: 150vmax; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, var(--cc) 0 22%, transparent 22.2%), repeating-radial-gradient(circle, var(--sm) 0 3.2%, var(--sd) 3.2% 3.5%); animation: ringturn 40s linear infinite; pointer-events: none; transition: background .5s ease; }
+.pstage .rings::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: url(assets/halftone.png) center/48% repeat; opacity: .1; }
+@keyframes ringturn { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.sobj { position: relative; z-index: 1; width: min(64vh, 620px); height: min(64vh, 620px); display: grid; place-items: center; transition: transform .55s var(--swing), opacity .3s ease; }
+.sobj.out { opacity: 0; transform: translateX(-14%) scale(.86) rotate(-6deg); }
+.sobj canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.sobj .svgo svg { height: min(46vh, 440px); width: auto; animation: sway 7s ease-in-out infinite; filter: drop-shadow(-10px 14px 0 rgba(8,0,11,.35)); }
 @keyframes sway { 0%, 100% { transform: perspective(800px) rotateY(-18deg); } 50% { transform: perspective(800px) rotateY(18deg); } }
-.stagep .obj.out { opacity: 0; transform: translateX(-12%) scale(.9); }
-.stagep .hint3d { position: absolute; bottom: 4%; font-family: var(--head); font-weight: 900; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; background: var(--ink); padding: 4px 12px; border-radius: 999px; }
-.sinfo .count { font-family: var(--head); font-weight: 900; font-size: 18px; letter-spacing: .14em; opacity: .8; }
+.hint3d { position: absolute; z-index: 2; bottom: 2%; font-family: var(--head); font-weight: 900; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; background: var(--ink); color: var(--cream); padding: 4px 12px; border-radius: 999px; }
+.sinfo { position: relative; z-index: 2; }
+.sinfo .count { font-family: var(--head); font-weight: 900; font-size: 18px; letter-spacing: .14em; opacity: .85; }
 .sinfo h2 { font-size: clamp(56px, 6.5vw, 104px); margin: 10px 0 14px; }
 .sinfo .chip { display: inline-block; font-family: var(--head); font-weight: 900; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; background: var(--cream); color: var(--ink); border-radius: 999px; padding: 4px 12px; }
 .sinfo .chip.soon { background: transparent; color: var(--cream); border: 2px dashed var(--cream); }
@@ -183,6 +186,7 @@ button, input { font: inherit; color: inherit; }
 .sinfo .pager button:disabled { opacity: .3; cursor: default; }
 .sinfo.swap > * { animation: rise .5s var(--swing) both; } .sinfo.swap > *:nth-child(2) { animation-delay: .05s; } .sinfo.swap > *:nth-child(3) { animation-delay: .1s; } .sinfo.swap > *:nth-child(4) { animation-delay: .15s; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.shelf .shint { position: absolute; z-index: 5; left: 0; right: 0; bottom: 20px; text-align: center; font-family: var(--head); font-weight: 900; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
 
 /* ============ UGC (red) ============ */
 .ugc { background: var(--red); color: var(--cream); padding: 110px 0 120px; border-top: 4px solid var(--ink); overflow: hidden; }
@@ -223,6 +227,8 @@ button, input { font: inherit; color: inherit; }
 .mkt { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 76px; padding: 0 22px; background: var(--white); color: var(--ink); border: 3px solid var(--ink); border-radius: 14px; box-shadow: var(--sh); text-decoration: none; font-family: var(--head); font-weight: 900; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; transition: transform .25s var(--pop); }
 .mkt:hover { transform: translate(1px, -3px) rotate(-1deg); }
 .mkt img { height: 34px; width: auto; }
+.mkt .fkw { display: flex; align-items: center; gap: 10px; }
+.mkt.nolink { cursor: default; } .mkt.nolink:hover { transform: none; }
 .mkt .fk { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 32px; text-transform: none; letter-spacing: 0; color: #2874F0; }
 .offer .burst { position: absolute; right: -60px; top: -60px; width: 220px; opacity: .18; animation: spin 50s linear infinite; pointer-events: none; }
 
@@ -270,7 +276,7 @@ button, input { font: inherit; color: inherit; }
 .signup button { border: 0; border-left: 4px solid var(--ink); background: var(--green); color: var(--cream); font-family: var(--head); font-weight: 900; font-size: 22px; text-transform: uppercase; padding: 0 22px; cursor: pointer; }
 .signup button:hover { background: var(--ink); }
 .fbottom { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-top: 10px; }
-.fbottom .lockup { --hw: 130px; --ww: min(440px, 64vw); }
+.fbottom .lockup { --lh: 150px; }
 .legal { display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: var(--head); font-weight: 800; font-size: 15px; text-transform: uppercase; }
 .legal a { text-decoration: none; } .legal a:hover { text-decoration: underline; }
 .crew { position: fixed; z-index: 90; left: 18px; bottom: 18px; display: flex; align-items: center; gap: 12px; background: var(--red); color: var(--cream); border: 3px solid var(--ink); border-radius: 12px; padding: 10px 18px 10px 12px; box-shadow: var(--sh); font-family: var(--head); font-weight: 900; font-size: 22px; text-transform: uppercase; cursor: pointer; transform: translateY(160%); transition: transform .6s var(--pop); }
@@ -282,6 +288,14 @@ button, input { font: inherit; color: inherit; }
 [data-rv] { opacity: 0; transform: translateY(36px) scale(.96) rotate(-1.5deg); transition: opacity .5s ease, transform .75s var(--pop); transition-delay: calc(var(--i, 0) * 90ms); }
 [data-rv].in { opacity: 1; transform: none; }
 
+/* halftone corners: .dots.k black (light sections), .dots.y yellow (red / black / maroon sections) */
+.has-dots { position: relative; } .has-dots > :not(.dots):not(.vbox):not(#stickers):not(.hero-cue) { position: relative; z-index: 1; }
+.dots { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.dots::before, .dots::after { content: ""; position: absolute; width: min(56vw, 760px); aspect-ratio: 10/7; background: url(assets/halftone.png) center/100% 100% no-repeat; opacity: .14; }
+.dots.y::before, .dots.y::after { background-image: url(assets/halftone-yellow.png); opacity: .2; }
+.dots::before { left: 0; bottom: 0; } .dots::after { right: 0; top: 0; transform: rotate(180deg); }
+.strip.y { background: var(--yellow); color: var(--ink); border-top: 4px solid var(--ink); }
+
 /* ============ responsive ============ */
 @media (max-width: 960px) {
   body { font-size: 16px; }
@@ -289,16 +303,17 @@ button, input { font: inherit; color: inherit; }
   .chunk { height: 44px; font-size: 16px; padding: 0 14px; }
   .chunk.sq { width: 44px; }
   .nav .r { gap: 10px; } .nav .r .shop-btn { display: none; }
-  .nav .lockup { --hw: 34px; --ww: 104px; }
+  .nav .lockup { --lh: 56px; }
+  .fbottom .lockup { --lh: 110px; }
   .scene { padding-top: 100px; }
   .loud { height: 200vh; }
   .bslot { padding: 48px 0; }
   .fbox.ph { aspect-ratio: 4/5; }
   .shop { padding: 80px 0 90px; } .shop .sec-h { margin-bottom: 36px; }
   .cards { grid-template-columns: 1fr; width: min(520px, 100% - 32px); gap: 24px; }
-  .shelf .top { padding: 14px; } .shelf .top .r { display: none; } .shelf .top { grid-template-columns: auto 1fr; } .sundial { justify-self: end; } .sundial img { width: 58px; }
-  .sbody { grid-template-columns: 1fr; gap: 10px; min-height: 0; }
-  .stagep { height: 44vh; } .stagep .disc { width: 36vh; } .stagep .obj canvas { height: 38vh; } .stagep .obj svg { height: 32vh; }
+  .shelf { overflow-y: auto; } .shelf .top { position: sticky; padding: 14px; grid-template-columns: auto 1fr; } .shelf .top .r { display: none; } .sundial { justify-self: end; } .sundial img { width: 58px; }
+  .sbody { position: relative; inset: auto; grid-template-columns: 1fr; gap: 10px; padding: 0 20px 70px; }
+  .pstage { height: 46vh; } .sobj { width: 44vh; height: 44vh; } .sobj .svgo svg { height: 32vh; } .shelf .shint { display: none; }
   .sinfo .desc { font-size: 17px; }
   .ugc, .game-sec, .reviews { padding: 76px 0 84px; }
   .urow { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 0 16px 8px; width: 100%; }
@@ -332,10 +347,10 @@ button, input { font: inherit; color: inherit; }
       <a href="#shop" data-shelf="0">Reset</a><a href="#shop" data-shelf="1">Relax</a><a href="#story">Our story</a><a href="#sun-game">Play</a><a href="#reviews">Reviews</a>
     </nav>
   </div>
-  <a class="lockup" href="#top" aria-label="Yadom Life home"><span class="half"><img src="assets/sun.png" alt=""></span><img class="word" src="assets/logo.png" alt="Yadom Life" width="720" height="180"></a>
+  <a class="lockup" href="#top" aria-label="Yadom Life home"><img class="lk" src="assets/logo-lockup.png" alt="Yadom Life" width="284" height="190"></a>
   <div class="r">
     <a class="chunk shop-btn" href="#shop"><span>Shop</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.5 12h-13zM8 8a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></a>
-    <a class="chunk sq white" href="https://yadomlife.shop/cart" aria-label="Cart, 0 items" style="position:relative"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.4 11h10.2L21 8H7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="10" cy="19.5" r="1.6"/><circle cx="17" cy="19.5" r="1.6"/></svg><span class="cart-n">0</span></a>
+    <a class="chunk sq white" href="cart.html" aria-label="Your bag" style="position:relative"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.4 11h10.2L21 8H7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="10" cy="19.5" r="1.6"/><circle cx="17" cy="19.5" r="1.6"/></svg><span class="cart-n">0</span></a>
   </div>
 </header>
 
@@ -343,7 +358,7 @@ button, input { font: inherit; color: inherit; }
 
 <!-- 01 · HERO: 3:4 video box grows to full screen; Yadom stickers fly off -->
 <section class="hero" id="hero" aria-label="Yadom Life">
-  <div class="stage" id="stage">
+  <div class="stage" id="stage"><div class="dots k" aria-hidden="true"></div>
     <div class="vbox" id="vbox"><img id="hero-poster" alt=""><video id="hero-video" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video></div>
     <div id="stickers" aria-hidden="true"></div>
     <div class="hero-cue" id="hero-cue" aria-hidden="true"><i></i>Scroll</div>
@@ -362,6 +377,8 @@ button, input { font: inherit; color: inherit; }
   </div>
 </section>
 
+<div class="strip" aria-hidden="true"><div class="tick" data-tick="Welcome to Yadom|Grab a seat|Herbal &amp; loud|Pocket-sized|Made in India"></div></div>
+
 <!-- 03 · Headline; people photos fly across as you scroll (yellow) -->
 <section class="loud" id="loud" aria-labelledby="loud-title">
   <div class="pin">
@@ -375,16 +392,18 @@ button, input { font: inherit; color: inherit; }
 <section class="bslot cream" aria-label="Banner slot 1"><div class="wrap"><div class="fbox ph" data-rv><span>Banner 1</span><small>1920 × 640 desktop · 1080 × 1350 mobile</small></div></div></section>
 
 <!-- 04 · Products: mood cards → tap opens the shelf -->
-<section class="shop" id="shop" aria-labelledby="shop-title">
+<section class="shop has-dots" id="shop" aria-labelledby="shop-title"><div class="dots y" aria-hidden="true"></div>
   <h2 class="sec-h" id="shop-title" data-rv>Pick your <span>mood</span></h2>
   <div class="cards" id="cards"></div>
 </section>
+
+<div class="strip y" aria-hidden="true"><div class="tick" data-tick="Pick your mood|Reset|Relax|Foggy to sharp|Wired to calm"></div></div>
 
 <!-- SLOT · Banner 2 -->
 <section class="bslot yellow ht" aria-label="Banner slot 2"><div class="wrap"><div class="fbox ph" data-rv><span>Banner 2</span><small>1920 × 640 desktop · 1080 × 1350 mobile</small></div></div></section>
 
 <!-- 05 · UGC -->
-<section class="ugc" id="trail" aria-labelledby="ugc-title">
+<section class="ugc has-dots" id="trail" aria-labelledby="ugc-title"><div class="dots y" aria-hidden="true"></div>
   <h2 class="sec-h" id="ugc-title" data-rv>On the trail</h2>
   <div class="urow" id="urow"></div>
   <div class="cta"><a class="chunk cream big" href="https://www.instagram.com/yadom_life" target="_blank" rel="noopener">Follow @yadom_life</a></div>
@@ -411,14 +430,14 @@ button, input { font: inherit; color: inherit; }
     <div><h3>Also on Amazon, Flipkart and Blinkit.</h3><p>Same jar, same ritual. Pick the checkout you like.</p></div>
     <div class="mkts">
       <a class="mkt" href="https://www.amazon.in/dp/B0HCZZ3QWS" target="_blank" rel="noopener" aria-label="Buy on Amazon"><img src="assets/logos/Amazon_logo.svg" alt="Amazon"><span>Shop →</span></a>
-      <a class="mkt" href="https://www.flipkart.com/yadom-life-herbal-inhaler-traditional-ingredients/p/itmf14f4c55a8411?pid=BPRHPY2FRZKMQS2X" target="_blank" rel="noopener" aria-label="Buy on Flipkart"><span class="fk">Flipkart</span><span>Shop →</span></a>
-      <a class="mkt" href="#" aria-label="Buy on Blinkit (link to come)"><img src="assets/logos/Blinkit-yellow-rounded.svg" alt="Blinkit" style="height:56px"><span>Shop →</span></a>
+      <a class="mkt" href="https://www.flipkart.com/yadom-life-herbal-inhaler-traditional-ingredients/p/itmf14f4c55a8411?pid=BPRHPY2FRZKMQS2X" target="_blank" rel="noopener" aria-label="Buy on Flipkart"><span class="fkw"><img src="https://yadomlife.shop/cdn/shop/t/26/assets/flipkart-icon.png?v=93571262514874486311795702804" alt="" style="height:44px"><span class="fk">Flipkart</span></span><span>Shop →</span></a>
+      <div class="mkt nolink"><img src="assets/logos/Blinkit-yellow-rounded.svg" alt="Blinkit" style="height:56px"><span>Search "Yadom"</span></div>
     </div>
   </div></div>
 </section>
 
 <!-- 08 · Short brand story -->
-<section class="story" id="story" aria-labelledby="story-title">
+<section class="story has-dots" id="story" aria-labelledby="story-title"><div class="dots k" aria-hidden="true"></div>
   <div class="wrap story-grid">
     <div class="txt">
       <h2 id="story-title" data-words>India doesn't come with a volume knob. <span class="hl">So we made a switch.</span></h2>
@@ -432,8 +451,10 @@ button, input { font: inherit; color: inherit; }
   </div>
 </section>
 
+<div class="strip" aria-hidden="true"><div class="tick" data-tick="Loved by the loud|Pocket reset|Carry the calm|Made in India"></div></div>
+
 <!-- 09 · Reviews (Judge.me lives here in the Shopify build) -->
-<section class="reviews" id="reviews" aria-labelledby="rev-title">
+<section class="reviews has-dots" id="reviews" aria-labelledby="rev-title"><div class="dots y" aria-hidden="true"></div>
   <h2 class="sec-h" id="rev-title" data-rv>Reviews</h2>
   <div class="wrap">
     <div class="rating" data-rv><span class="big">4.6</span><div><span class="stars" aria-hidden="true">★★★★★</span><small>27 reviews · Judge.me</small></div></div>
@@ -448,7 +469,7 @@ button, input { font: inherit; color: inherit; }
   <div class="burst" aria-hidden="true"></div>
   <div class="fpanel">
     <div class="fcols">
-      <div><h4>Shop</h4><ul><li><a href="#shop" data-shelf="0">Reset</a></li><li><a href="#shop" data-shelf="1">Relax</a></li><li><a href="https://yadomlife.shop/products/herbal-inhaler">Herbal inhaler</a></li><li><a href="#">Magnesium lotion</a></li></ul></div>
+      <div><h4>Shop</h4><ul><li><a href="#shop" data-shelf="0">Reset</a></li><li><a href="#shop" data-shelf="1">Relax</a></li><li><a href="product.html">Herbal inhaler</a></li><li><a href="#">Magnesium lotion</a></li></ul></div>
       <div><h4>Info</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Contact us</a></li><li><a href="#">Track order</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li></ul></div>
       <div><h4>Get to know us</h4><ul><li><a href="#story">Our story</a></li><li><a href="https://yadomlife.shop/blogs/news">Blogs</a></li><li><a href="#sun-game">Play the game</a></li><li><a href="#reviews">Reviews</a></li></ul></div>
     </div>
@@ -465,7 +486,7 @@ button, input { font: inherit; color: inherit; }
       <small id="signup-msg" aria-live="polite"></small>
     </div>
     <div class="fbottom">
-      <a class="lockup" href="#top" aria-label="Back to top"><span class="half"><img src="assets/sun.png" alt=""></span><img class="word" src="assets/logo.png" alt="Yadom Life" width="720" height="180"></a>
+      <a class="lockup" href="#top" aria-label="Back to top"><img class="lk" src="assets/logo-lockup.png" alt="Yadom Life" width="284" height="190"></a>
       <div class="legal"><a href="#">Privacy policy</a><a href="#">Terms &amp; conditions</a><a href="#">Shipping policy</a><a href="#">Returns &amp; refunds</a><span>© 2026 Yadom Life</span></div>
     </div>
   </div>
@@ -473,20 +494,25 @@ button, input { font: inherit; color: inherit; }
 
 <button class="crew" type="button" id="crew"><span class="x" id="crew-x" aria-label="Hide">✕</span><span>Join the loud crew!</span></button>
 
-<!-- SHELF: one product at a time, slowly turning, with details and a shop link -->
+<!-- SHELF: v4 ring background, the real 3D product on top, details + shop link -->
 <div class="shelf" id="shelf" role="dialog" aria-modal="true" aria-label="Product shelf" aria-hidden="true">
-  <div class="rings" aria-hidden="true"></div>
   <div class="top">
     <div><button class="chunk" type="button" id="shelf-close">← Back</button></div>
     <button class="sundial" type="button" id="sundial" aria-label="Turn the Sun to switch mood"><img src="assets/sun.png" alt=""><span id="sundial-t">Turn the Sun</span></button>
     <div class="r"><span class="vol" id="shelf-vol">Reset</span></div>
   </div>
   <div class="sbody">
-    <div class="stagep"><div class="disc" aria-hidden="true"></div><div class="obj" id="obj"></div><span class="hint3d" id="hint3d">Drag to turn</span></div>
+    <div class="pstage"><div class="rings" aria-hidden="true"></div>
+      <div class="sobj" id="sobj"><canvas id="jar3d" aria-label="Herbal Inhaler in 3D. Drag to turn." hidden></canvas><div class="svgo" id="svgo"></div></div>
+      <span class="hint3d" id="hint3d">Drag to turn</span>
+    </div>
     <div class="sinfo" id="sinfo"></div>
   </div>
+  <p class="shint" aria-hidden="true">Scroll or use the arrows to flip</p>
 </div>
 
+<script type="importmap">{ "imports": { "three": "./assets/vendor/three/three.module.min.js" } }</script>
+<script type="module" src="assets/jar3d.js"></script>
 <script>
 (function () {
 "use strict";
@@ -499,9 +525,9 @@ var $$ = function (s, r) { return Array.prototype.slice.call((r || document).que
 
 var MOODS = [
   { key: "reset", name: "Reset", sub: "Foggy to sharp.", c: C.green, d: C.greenD, sm: "#0A7A1A", c2: C.yellow, ill: "assets/illo-reset.webp",
-    hero: { n: "Herbal Inhaler", price: "₹419", url: SHOP + "herbal-inhaler" },
+    hero: { n: "Herbal Inhaler", price: "₹419", url: "product.html" },
     products: [
-      { n: "Herbal Inhaler", s: "In stock", d: "A pocket-sized herbal aroma ritual for quick, cooling resets on the move. Camphor, mint, tulsi and friends.", price: "₹419", mrp: "₹496", per: "Pack of 2", url: SHOP + "herbal-inhaler", live: true, art: "jar" },
+      { n: "Herbal Inhaler", s: "In stock", d: "A pocket-sized herbal aroma ritual for quick, cooling resets on the move. Camphor, mint, tulsi and friends.", price: "₹419", mrp: "₹496", per: "Pack of 2", url: "product.html", live: true, art: "jar" },
       { n: "Coffee Body Wash", s: "Coming soon", d: "A coffee-scented body wash that smells like the start of something. Lather up, wake up the room.", art: "bottle", lab: C.green }
     ] },
   { key: "relax", name: "Relax", sub: "Wired to calm.", c: C.maroon, d: C.maroonD, sm: "#6A1924", c2: C.cream, ill: "assets/illo-relax.webp",
@@ -583,7 +609,9 @@ function heroFrame() {
   var p = Math.min(1, Math.max(0, (window.scrollY - hero.offsetTop) / range));
   var e = ease(Math.min(1, p / .8));
   var h0 = Math.min(vh * .64, vw * .62 * 4 / 3), w0 = h0 * .75;
-  vbox.style.width = (w0 + (vw - w0) * e) + "px"; vbox.style.height = (h0 + (vh - h0) * e) + "px";
+  var bw = Math.round(w0 + (vw - w0) * e), bh = Math.round(h0 + (vh - h0) * e);
+  vbox.style.width = bw + "px"; vbox.style.height = bh + "px";
+  vbox.style.left = Math.round((vw - bw) / 2) + "px"; vbox.style.top = Math.round((vh - bh) / 2) + "px";
   vbox.style.borderRadius = (22 * (1 - e)) + "px"; vbox.style.borderWidth = (4 * (1 - e)) + "px";
   $$(".stk", stkWrap).forEach(function (s) { s.style.setProperty("--e", e.toFixed(3)); s.style.opacity = Math.max(0, 1 - e * 1.3); });
   cue.style.opacity = Math.max(0, 1 - p * 6);
@@ -614,7 +642,6 @@ function loudFrame() {
     var q = Math.min(1, p * f.s);
     f.el.style.transform = "translate3d(" + ((f.x0 + (f.x1 - f.x0) * q) / 100 * vw) + "px," + (f.y / 100 * vh) + "px,0) rotate(" + (f.r0 + (f.r1 - f.r0) * q) + "deg)";
   });
-  swipe.style.opacity = Math.max(0, 1 - p * 3);
 }
 
 /* ---------- PRODUCTS: mood cards ---------- */
@@ -634,17 +661,18 @@ MOODS.forEach(function (m, i) {
   a.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target === a) { e.preventDefault(); var r = a.getBoundingClientRect(); openShelf(i, r.left + r.width / 2, r.top + r.height / 2); } });
 });
 
-/* ---------- SHELF: one product, turning slowly ---------- */
-var shelf = $("#shelf"), obj = $("#obj"), sinfo = $("#sinfo"), vol = $("#shelf-vol"), hint3d = $("#hint3d"), dialImg = $("#sundial img");
-var mood = 0, idx = 0, lastFocus = null, dialRot = 0;
-var frames = [], fi = 0, cv = null, cx = null, drag = false, lx = 0;
-(function () { for (var i = 0; i < 36; i++) { var im = new Image(); im.src = "assets/spin/j" + (i < 10 ? "0" : "") + i + ".webp"; frames.push(im); } })();
+/* ---------- SHELF: v4 rings + live 3D product; arrows, scroll and swipe flip products ---------- */
+var shelf = $("#shelf"), sobj = $("#sobj"), cv3 = $("#jar3d"), svgo = $("#svgo"), sinfo = $("#sinfo"), vol = $("#shelf-vol"), hint3d = $("#hint3d"), dialImg = $("#sundial img");
+var mood = 0, idx = 0, lastFocus = null, dialRot = 0, jar3 = null;
+var PC = [C.yellow, C.cream, C.white, C.yellow];
+function jar() { if (!jar3 && window.YJar) jar3 = window.YJar.mount(cv3); return jar3; }
+window.addEventListener("yjar-ready", function () { if (shelf.classList.contains("open") && !cv3.hidden && jar()) jar3.start(); });
 function paint() {
   var m = MOODS[mood], p = m.products[idx], n = m.products.length;
-  shelf.style.setProperty("--sd", m.d); shelf.style.setProperty("--sm", m.sm); shelf.style.setProperty("--c2", m.c2);
+  shelf.style.setProperty("--sd", m.d); shelf.style.setProperty("--sm", m.sm); shelf.style.setProperty("--cc", p.pc || PC[idx % PC.length]);
   vol.textContent = m.name; $("#sundial-t").textContent = "Turn the Sun → " + MOODS[1 - mood].name;
-  if (p.art === "jar") { obj.innerHTML = '<canvas width="560" height="760" role="img" aria-label="' + p.n + ', turning slowly. Drag to turn."></canvas>'; cv = $("canvas", obj); cx = cv.getContext("2d"); hint3d.hidden = false; }
-  else { obj.innerHTML = p.art === "tub" ? tubSVG(p.lab) : bottleSVG(p.lab, C.white); cv = null; cx = null; hint3d.hidden = true; }
+  if (p.art === "jar") { cv3.hidden = false; svgo.hidden = true; hint3d.hidden = false; if (jar()) jar3.start(); }
+  else { cv3.hidden = true; if (jar3) jar3.stop(); svgo.hidden = false; svgo.innerHTML = p.art === "tub" ? tubSVG(p.lab) : bottleSVG(p.lab, C.white); hint3d.hidden = true; }
   sinfo.innerHTML =
     '<p class="count">' + (idx < 9 ? "0" : "") + (idx + 1) + " / " + (n < 10 ? "0" : "") + n + "</p>" +
     "<h2>" + p.n + "</h2>" +
@@ -654,41 +682,48 @@ function paint() {
       '<div class="pager"><button type="button" data-step="-1" aria-label="Previous product"' + (idx === 0 ? " disabled" : "") + '>←</button><button type="button" data-step="1" aria-label="Next product"' + (idx === n - 1 ? " disabled" : "") + ">→</button></div></div>";
   sinfo.classList.remove("swap"); void sinfo.offsetWidth; sinfo.classList.add("swap");
   $$("[data-step]", sinfo).forEach(function (b) { b.addEventListener("click", function () { go(idx + (+b.getAttribute("data-step"))); }); });
-  draw();
 }
 function go(k) {
   var n = MOODS[mood].products.length; if (k < 0 || k >= n || k === idx) return;
-  idx = k; obj.classList.add("out"); setTimeout(function () { paint(); obj.classList.remove("out"); }, reduce ? 0 : 280);
+  idx = k; sobj.classList.add("out"); setTimeout(function () { paint(); sobj.classList.remove("out"); }, reduce ? 0 : 300);
 }
-function draw() { if (!cx) return; var im = frames[((Math.floor(fi) % 36) + 36) % 36]; if (im && im.complete && im.naturalWidth) { cx.clearRect(0, 0, 560, 760); cx.drawImage(im, 0, 0, 560, 760); } }
-(function turn(t0) {
-  var last = t0;
-  (function loop(t) { var dt = Math.min(.05, (t - last) / 1000); last = t; if (cx && !drag && !reduce && shelf.classList.contains("open")) { fi += dt * 2.2; draw(); } requestAnimationFrame(loop); })(t0);
-})(performance.now());
-obj.addEventListener("pointerdown", function (e) { if (!cx) return; drag = true; lx = e.clientX; obj.setPointerCapture(e.pointerId); });
-obj.addEventListener("pointermove", function (e) { if (!drag) return; fi -= (e.clientX - lx) / 10; lx = e.clientX; draw(); });
-obj.addEventListener("pointerup", function () { drag = false; }); obj.addEventListener("pointercancel", function () { drag = false; });
 function openShelf(i, x, y) {
   lastFocus = document.activeElement; mood = i; idx = 0; paint();
   shelf.style.setProperty("--ox", (x != null ? x : window.innerWidth / 2) + "px"); shelf.style.setProperty("--oy", (y != null ? y : window.innerHeight / 2) + "px");
   shelf.classList.add("open"); shelf.setAttribute("aria-hidden", "false"); document.body.classList.add("lock"); shelf.scrollTop = 0;
   $("#shelf-close").focus({ preventScroll: true });
 }
-function closeShelf() { shelf.classList.remove("open"); shelf.setAttribute("aria-hidden", "true"); document.body.classList.remove("lock"); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
+function closeShelf() { shelf.classList.remove("open"); shelf.setAttribute("aria-hidden", "true"); document.body.classList.remove("lock"); if (jar3) jar3.stop(); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
 $("#shelf-close").addEventListener("click", closeShelf);
 $("#sundial").addEventListener("click", function () {
   dialRot += 360; dialImg.style.transform = "rotate(" + dialRot + "deg)";
-  obj.classList.add("out");
-  setTimeout(function () { mood = 1 - mood; idx = 0; paint(); obj.classList.remove("out"); }, reduce ? 0 : 320);
+  sobj.classList.add("out");
+  setTimeout(function () { mood = 1 - mood; idx = 0; paint(); sobj.classList.remove("out"); }, reduce ? 0 : 320);
 });
+/* scroll flips products (desktop wheel / trackpad) */
+var wAcc = 0, wLock = 0;
+shelf.addEventListener("wheel", function (e) {
+  if (isMobile()) return;
+  e.preventDefault();
+  var now = performance.now(); if (now < wLock) return;
+  wAcc += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  if (Math.abs(wAcc) > 70) { go(idx + (wAcc > 0 ? 1 : -1)); wAcc = 0; wLock = now + 650; }
+}, { passive: false });
+/* swipe flips products on touch (not on the 3D jar itself, which you drag to turn) */
+var tx0 = null, ty0 = 0;
+shelf.addEventListener("touchstart", function (e) { if (e.target === cv3) { tx0 = null; return; } tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY; }, { passive: true });
+shelf.addEventListener("touchend", function (e) { if (tx0 === null) return; var dx = e.changedTouches[0].clientX - tx0, dy = e.changedTouches[0].clientY - ty0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) go(idx + (dx < 0 ? 1 : -1)); tx0 = null; }, { passive: true });
 document.addEventListener("keydown", function (e) {
   if (!shelf.classList.contains("open")) return;
   if (e.key === "Escape") closeShelf();
-  else if (e.key === "ArrowRight") go(idx + 1);
-  else if (e.key === "ArrowLeft") go(idx - 1);
+  else if (e.key === "ArrowRight" || e.key === "ArrowDown") go(idx + 1);
+  else if (e.key === "ArrowLeft" || e.key === "ArrowUp") go(idx - 1);
   else if (e.key === "Tab") { var f = $$("button:not([disabled]), a[href]", shelf).filter(function (n) { return n.offsetParent !== null; }); var a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
 });
 $$("[data-shelf]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); openShelf(+a.getAttribute("data-shelf")); }); });
+
+/* cart badge from the shared bag (product + cart pages) */
+(function () { try { var n = (JSON.parse(localStorage.getItem("ydm_cart_v1")) || []).reduce(function (a, i) { return a + i.qty; }, 0); $$(".cart-n").forEach(function (el) { el.textContent = n; }); } catch (e) {} })();
 
 /* ---------- UGC tiles (videos only) ---------- */
 $("#urow").innerHTML = [1, 2, 3, 4, 5].map(function (n, i) {
@@ -770,7 +805,7 @@ if ("IntersectionObserver" in window && !reduce) {
     state = "over"; if (score > best) { best = score; bestEl.textContent = best; }
     title.textContent = "Score " + score;
     sub.textContent = score >= 10 ? "Calm under pressure. Treat yourself anyway?" : "The city got loud. Need a reset?";
-    actions.innerHTML = '<a class="chunk big green" href="' + SHOP + 'herbal-inhaler">Shop now →</a><button class="chunk big white" type="button" id="g-again">Play again</button>';
+    actions.innerHTML = '<a class="chunk big green" href="product.html">Shop now →</a><button class="chunk big white" type="button" id="g-again">Play again</button>';
     $("#g-again").addEventListener("click", function (e) { e.stopPropagation(); start(); });
     over.hidden = false;
   }

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your bag · Yadom Life (preview)</title>
+<link rel="preload" href="assets/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+.bag { padding: 56px 0 100px; min-height: 70vh; }
+.bag h1 { font-size: clamp(64px, 9vw, 140px); line-height: .86; }
+.bag h1 span { color: var(--green); }
+.bag-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 36px; align-items: start; margin-top: 36px; }
+.ship-bar { background: var(--white); border: 3px solid var(--ink); border-radius: 16px; padding: 14px 18px; font-family: var(--head); font-weight: 900; font-size: 18px; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+.ship-bar i { font-style: normal; width: 28px; height: 28px; border-radius: 50%; background: var(--green); color: var(--cream); display: grid; place-items: center; font-size: 16px; }
+.items { display: grid; gap: 14px; }
+.item { display: grid; grid-template-columns: 110px 1fr auto; gap: 18px; align-items: center; background: var(--white); border: 3px solid var(--ink); border-radius: 20px; padding: 14px; }
+.item img { width: 110px; height: 110px; object-fit: cover; border-radius: 12px; border: 2px solid var(--ink); background: var(--yellow); }
+.item h3 { font-size: 30px; } .item .pk { font-size: 15px; opacity: .8; margin: 4px 0 10px; }
+.item .row { display: flex; align-items: center; gap: 14px; }
+.qty { display: flex; align-items: center; border: 3px solid var(--ink); border-radius: 12px; background: var(--cream); height: 44px; }
+.qty button { width: 38px; height: 100%; border: 0; background: none; font-family: var(--head); font-weight: 900; font-size: 22px; cursor: pointer; }
+.qty span { min-width: 26px; text-align: center; font-family: var(--head); font-weight: 900; font-size: 20px; }
+.rm { border: 0; background: none; font-family: var(--head); font-weight: 900; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; text-decoration: underline; cursor: pointer; }
+.item .pr { text-align: right; font-family: var(--head); font-weight: 900; font-size: 30px; line-height: 1; }
+.item .pr s { display: block; font-size: 18px; opacity: .5; }
+.empty { text-align: center; padding: 60px 20px; background: var(--white); border: 3px solid var(--ink); border-radius: 24px; display: grid; justify-items: center; gap: 14px; }
+.empty img { width: 140px; animation: spin 40s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
+.empty h2 { font-size: 48px; }
+.sum { position: sticky; top: 120px; background: var(--yellow); border: 4px solid var(--ink); border-radius: 26px; padding: 26px; box-shadow: var(--sh); }
+.sum h2 { font-size: 40px; margin-bottom: 14px; }
+.sum .ln { display: flex; justify-content: space-between; padding: 8px 0; font-size: 18px; border-bottom: 2px dashed rgba(8,0,11,.25); }
+.sum .ln b { font-family: var(--head); font-weight: 900; font-size: 22px; }
+.sum .tot { border: 0; padding-top: 14px; } .sum .tot span { font-family: var(--head); font-weight: 900; font-size: 26px; text-transform: uppercase; } .sum .tot b { font-size: 40px; }
+.sum .save { color: var(--green-d); }
+.sum .chunk { width: 100%; margin-top: 18px; }
+.sum .small { margin-top: 12px; font-family: var(--head); font-weight: 800; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; text-align: center; opacity: .8; }
+.upsell { margin-top: 18px; background: var(--green); color: var(--cream); border: 3px solid var(--ink); border-radius: 20px; padding: 18px; display: grid; gap: 10px; }
+.upsell h3 { font-size: 28px; } .upsell p { font-size: 15px; } .upsell .chunk { justify-self: start; }
+.cross { background: var(--ink); color: var(--cream); padding: 80px 0 90px; border-top: 4px solid var(--ink); }
+.cross h2 { font-size: clamp(56px, 7vw, 110px); text-align: center; margin-bottom: 36px; }
+.ccards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 900px; margin: 0 auto; }
+.ccard { display: grid; grid-template-columns: 130px 1fr; gap: 18px; align-items: center; background: var(--c); border: 3px solid var(--cream); border-radius: 22px; padding: 16px; text-decoration: none; transition: transform .3s var(--pop); }
+.ccard:hover { transform: translateY(-4px) rotate(-1deg); }
+.ccard img { border-radius: 12px; border: 2px solid var(--ink); aspect-ratio: 4/5; object-fit: cover; }
+.ccard h3 { font-size: 40px; color: var(--cream); } .ccard p { color: var(--cream); font-size: 15px; margin-top: 6px; }
+@media (max-width: 960px) {
+  .bag { padding-top: 32px; } .bag-grid { grid-template-columns: 1fr; } .sum { position: static; }
+  .item { grid-template-columns: 80px 1fr; } .item img { width: 80px; height: 80px; } .item .pr { grid-column: 2; text-align: left; }
+  .ccards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="ann"><div class="tick" data-tick="Free shipping on every order|Prepaid orders only|Made in India|Herbal &amp; loud"></div></div>
+<header class="nav">
+  <div class="l">
+    <button class="chunk" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Menu</button>
+    <nav class="menu" id="menu" hidden aria-label="Main"><a href="index.html">Home</a><a href="product.html">Herbal inhaler</a><a href="index.html#shop">Reset</a><a href="index.html#shop">Relax</a><a href="index.html#story">Our story</a></nav>
+  </div>
+  <a class="logo" href="index.html" aria-label="Yadom Life home"><img src="assets/logo-lockup.png" alt="Yadom Life" width="284" height="190"></a>
+  <div class="r">
+    <a class="chunk shop-btn" href="index.html#shop">Shop</a>
+    <a class="chunk sq white" href="cart.html" aria-label="Your bag" aria-current="page" style="position:relative"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.4 11h10.2L21 8H7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="10" cy="19.5" r="1.6"/><circle cx="17" cy="19.5" r="1.6"/></svg><span class="cart-n">0</span></a>
+  </div>
+</header>
+
+<main>
+<section class="bag grid-paper has-dots"><div class="dots k" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1>Your <span>bag</span></h1>
+    <div class="bag-grid">
+      <div>
+        <div class="ship-bar"><i>✓</i>Free shipping on every order</div>
+        <div class="items" id="items"></div>
+      </div>
+      <aside class="sum" id="sum" aria-label="Order summary">
+        <h2>Summary</h2>
+        <div class="ln"><span>Subtotal (MRP)</span><b id="s-mrp">₹0</b></div>
+        <div class="ln save"><span>You save</span><b id="s-save">₹0</b></div>
+        <div class="ln"><span>Shipping</span><b>Free</b></div>
+        <div class="ln tot"><span>Total</span><b id="s-tot">₹0</b></div>
+        <a class="chunk big green" id="checkout" href="https://yadomlife.shop/cart">Checkout →</a>
+        <p class="small">Prepaid orders only · Ships in 7 working days</p>
+        <div class="upsell" id="upsell" hidden><h3>Go Hustler, save more</h3><p id="up-t">Switch to the Pack of 4 and pay ₹171 a jar.</p><button class="chunk" type="button" id="up-b">Upgrade my pack</button></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="strip"><div class="tick" data-tick="Open. Inhale. Reset.|Rub it in. Slow it down.|Herbal &amp; loud|Made in India"></div></div>
+
+<section class="cross has-dots"><div class="dots y" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>Pick your mood</h2>
+    <div class="ccards">
+      <a class="ccard" style="--c:var(--green)" href="product.html"><img src="assets/illo-reset.webp" alt=""><div><h3>Reset</h3><p>Herbal Inhaler. Foggy to sharp.</p></div></a>
+      <a class="ccard" style="--c:var(--maroon)" href="index.html#shop"><img src="assets/illo-relax.webp" alt=""><div><h3>Relax</h3><p>Magnesium Body Lotion. Wired to calm.</p></div></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="burst" aria-hidden="true"></div>
+  <div class="fpanel">
+    <div class="fcols">
+      <div><h4>Shop</h4><ul><li><a href="index.html#shop">Reset</a></li><li><a href="index.html#shop">Relax</a></li><li><a href="product.html">Herbal inhaler</a></li></ul></div>
+      <div><h4>Info</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Contact us</a></li><li><a href="#">Track order</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li></ul></div>
+      <div><h4>Get to know us</h4><ul><li><a href="index.html#story">Our story</a></li><li><a href="https://yadomlife.shop/blogs/news">Blogs</a></li></ul></div>
+    </div>
+    <div class="fright">
+      <div class="socials"><a href="https://www.instagram.com/yadom_life" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17.4" cy="6.6" r="1.4"/></svg></a></div>
+      <h4>Join the loud crew</h4><p>New drops, restocks and the odd surprise. Straight to your inbox.</p>
+      <form class="signup" id="signup"><label class="sr" for="em">Email</label><input id="em" type="email" placeholder="Enter email" required><button type="submit">Sign up</button></form>
+      <small id="signup-msg" aria-live="polite"></small>
+    </div>
+    <div class="fbottom">
+      <a class="logo" href="index.html" aria-label="Yadom Life home"><img src="assets/logo-lockup.png" alt="Yadom Life" width="284" height="190"></a>
+      <div class="legal"><a href="#">Privacy policy</a><a href="#">Terms &amp; conditions</a><a href="#">Shipping policy</a><a href="#">Returns &amp; refunds</a><span>© 2026 Yadom Life</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/shared.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var PACKS = { jodi: { n: "The Jodi Pack of 2", p: 419, m: 496, jars: 2 }, hustler: { n: "The Hustler's Pack of 4", p: 685, m: 996, jars: 4 }, yogi: { n: "The Yogi's Pack of 8", p: 1330, m: 1992, jars: 8 } };
+  function render() {
+    var items = YCart.read(), el = $("#items");
+    if (!items.length) {
+      el.innerHTML = '<div class="empty"><img src="assets/sun.png" alt=""><h2>Your bag is quiet</h2><p>Nothing in here yet. The Sun is waiting.</p><a class="chunk big" href="product.html">Shop the inhaler →</a></div>';
+      $("#sum").hidden = true; return;
+    }
+    $("#sum").hidden = false;
+    el.innerHTML = items.map(function (it, i) {
+      return '<div class="item"><img src="' + it.img + '" alt=""><div><h3>' + it.name + '</h3><p class="pk">' + it.pack + '</p><div class="row"><div class="qty"><button type="button" data-q="-1" data-i="' + i + '" aria-label="Less">−</button><span>' + it.qty + '</span><button type="button" data-q="1" data-i="' + i + '" aria-label="More">+</button></div><button class="rm" type="button" data-rm="' + i + '">Remove</button></div></div>' +
+        '<div class="pr">' + inr(it.price * it.qty) + "<s>" + inr(it.mrp * it.qty) + "</s></div></div>";
+    }).join("");
+    var mrp = 0, tot = 0;
+    items.forEach(function (it) { mrp += it.mrp * it.qty; tot += it.price * it.qty; });
+    $("#s-mrp").textContent = inr(mrp); $("#s-save").textContent = "− " + inr(mrp - tot); $("#s-tot").textContent = inr(tot);
+    var jodi = items.filter(function (it) { return it.id === "inhaler-jodi"; })[0];
+    $("#upsell").hidden = !jodi;
+  }
+  $("#items").addEventListener("click", function (e) {
+    var items = YCart.read(), b = e.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-rm")) items.splice(+b.getAttribute("data-rm"), 1);
+    else if (b.hasAttribute("data-q")) { var it = items[+b.getAttribute("data-i")]; it.qty = Math.max(1, Math.min(9, it.qty + (+b.getAttribute("data-q")))); }
+    YCart.write(items); render();
+  });
+  $("#up-b").addEventListener("click", function () {
+    var items = YCart.read(), j = items.filter(function (it) { return it.id === "inhaler-jodi"; })[0]; if (!j) return;
+    var h = PACKS.hustler, q = j.qty;
+    items = items.filter(function (it) { return it !== j; });
+    var ex = items.filter(function (it) { return it.id === "inhaler-hustler"; })[0];
+    if (ex) ex.qty += q; else items.push({ id: "inhaler-hustler", name: "Herbal Inhaler", pack: h.n, price: h.p, mrp: h.m, qty: q, img: j.img, url: j.url });
+    YCart.write(items); render(); toast("Upgraded to the Hustler's pack");
+  });
+  $("#checkout").addEventListener("click", function (e) { e.preventDefault(); toast("Preview only: checkout runs on Shopify in the live build"); });
+  render();
+})();
+</script>
+</body>
+</html>
