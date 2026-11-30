@@ -348,14 +348,33 @@ button, input { font: inherit; color: inherit; }
 /* ===== main-site look: Backyard Black headings + the fine black dot texture ===== */
 @font-face { font-family: "Backyard"; src: url("assets/fonts/BackyardBlack.ttf") format("truetype"); font-display: swap; }
 :root { --disp: "Backyard", "Shoulders", Georgia, serif; --dotk: radial-gradient(rgba(8,0,11,.11) 1.3px, transparent 1.5px); --doty: radial-gradient(rgba(255,211,0,.2) 1.3px, transparent 1.5px); }
-h1, h2, h3, .sec-h { font-family: var(--disp); font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1; }
 .grid-paper { background-image: var(--dotk); background-size: 26px 26px; }
 .dots { background-image: var(--dotk); background-size: 26px 26px; } .dots.y { background-image: var(--doty); }
 .dots::before, .dots::after { content: none; }
 .ht { background-image: var(--dotk); background-size: 26px 26px; } .ht::before, .ht::after { content: none; }
 #loud, .bslot, .offer, .foot .fpanel { background-image: var(--dotk); background-size: 26px 26px; }
-.loud .small { font-family: var(--disp); font-weight: 400; text-transform: none; }
-.roll h2, .loud h2 { line-height: .95; }
+
+/* ===== mobile footer: signup first, link groups as tap-to-open rows, logo + legal centred ===== */
+@media (max-width: 960px) {
+  .foot { padding: 44px 0 56px; }
+  .fpanel { width: calc(100% - 28px); padding: 28px 20px 26px; gap: 0; }
+  .fright { order: 1; gap: 14px; padding-bottom: 26px; border-bottom: 3px solid var(--ink); }
+  .fright h4 { font-size: 32px; } .fright p { font-size: 15px; }
+  .socials { gap: 12px; } .socials a { width: 50px; height: 50px; border-width: 3px; } .socials svg { width: 22px; height: 22px; }
+  .signup input { height: 52px; font-size: 17px; padding: 0 14px; } .signup button { font-size: 18px; padding: 0 16px; }
+  .fcols { order: 2; grid-template-columns: 1fr; gap: 0; }
+  .fcols > div { border-bottom: 3px solid var(--ink); }
+  .fcols h4 { display: flex; justify-content: space-between; align-items: center; margin: 0; padding: 16px 2px; font-size: 24px; cursor: pointer; user-select: none; }
+  .fcols h4::after { content: "+"; font-size: 30px; line-height: 1; transition: transform .3s var(--pop); }
+  .fcols > div.open h4::after { transform: rotate(45deg); }
+  .fcols ul { display: none; padding: 0 2px 16px; gap: 8px; }
+  .fcols > div.open ul { display: grid; }
+  .fcols a { font-size: 18px; }
+  .fbottom { order: 3; flex-direction: column; align-items: center; text-align: center; gap: 16px; margin-top: 26px; }
+  .fbottom .lockup, .fbottom .logo { --lh: 92px; } .fbottom .logo img { height: 92px; }
+  .legal { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; gap: 10px 22px; font-size: 14px; }
+  .legal span { grid-column: 1 / -1; opacity: .7; }
+}
 </style>
 </head>
 <body>
@@ -894,6 +913,13 @@ if ("IntersectionObserver" in window && !reduce) {
 
 onScroll();
 })();
+
+/* mobile footer: link groups open on tap */
+document.querySelectorAll(".fcols h4").forEach(function (h) {
+  h.setAttribute("role", "button"); h.setAttribute("tabindex", "0");
+  function t() { if (window.matchMedia("(max-width: 960px)").matches) h.parentNode.classList.toggle("open"); }
+  h.addEventListener("click", t); h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } });
+});
 </script>
 </body>
 </html>

@@ -35,3 +35,12 @@
     t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 3200);
   };
 })();
+
+document.addEventListener("DOMContentLoaded", function () {
+/* mobile footer: link groups open on tap */
+document.querySelectorAll(".fcols h4").forEach(function (h) {
+  h.setAttribute("role", "button"); h.setAttribute("tabindex", "0");
+  function t() { if (window.matchMedia("(max-width: 960px)").matches) h.parentNode.classList.toggle("open"); }
+  h.addEventListener("click", t); h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } });
+});
+});
