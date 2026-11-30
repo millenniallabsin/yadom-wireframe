@@ -75,3 +75,12 @@ a { color: inherit; } img, video, canvas { display: block; max-width: 100%; } bu
   .fcols h4 { font-size: 24px; } .fcols a { font-size: 19px; } .fbottom .logo img { height: 110px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
+
+/* ===== main-site look: Backyard Black headings + the fine black dot texture ===== */
+@font-face { font-family: "Backyard"; src: url("fonts/BackyardBlack.ttf") format("truetype"); font-display: swap; }
+:root { --disp: "Backyard", "Shoulders", Georgia, serif; --dotk: radial-gradient(rgba(8,0,11,.11) 1.3px, transparent 1.5px); --doty: radial-gradient(rgba(255,211,0,.2) 1.3px, transparent 1.5px); }
+h1, h2, h3, .sec-h { font-family: var(--disp); font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1; }
+.grid-paper { background-image: var(--dotk); background-size: 26px 26px; }
+.dots { background-image: var(--dotk); background-size: 26px 26px; } .dots.y { background-image: var(--doty); }
+.dots::before, .dots::after { content: none; }
+.foot .fpanel { background-image: var(--dotk); background-size: 26px 26px; }

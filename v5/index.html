@@ -344,6 +344,18 @@ button, input { font: inherit; color: inherit; }
   [data-rv], .roll .ln { opacity: 1 !important; transform: rotate(-4deg) !important; }
   [data-rv] { transform: none !important; }
 }
+
+/* ===== main-site look: Backyard Black headings + the fine black dot texture ===== */
+@font-face { font-family: "Backyard"; src: url("assets/fonts/BackyardBlack.ttf") format("truetype"); font-display: swap; }
+:root { --disp: "Backyard", "Shoulders", Georgia, serif; --dotk: radial-gradient(rgba(8,0,11,.11) 1.3px, transparent 1.5px); --doty: radial-gradient(rgba(255,211,0,.2) 1.3px, transparent 1.5px); }
+h1, h2, h3, .sec-h { font-family: var(--disp); font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1; }
+.grid-paper { background-image: var(--dotk); background-size: 26px 26px; }
+.dots { background-image: var(--dotk); background-size: 26px 26px; } .dots.y { background-image: var(--doty); }
+.dots::before, .dots::after { content: none; }
+.ht { background-image: var(--dotk); background-size: 26px 26px; } .ht::before, .ht::after { content: none; }
+#loud, .bslot, .offer, .foot .fpanel { background-image: var(--dotk); background-size: 26px 26px; }
+.loud .small { font-family: var(--disp); font-weight: 400; text-transform: none; }
+.roll h2, .loud h2 { line-height: .95; }
 </style>
 </head>
 <body>
