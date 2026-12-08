@@ -134,6 +134,14 @@ button, input { font: inherit; color: inherit; }
 .fbox.ph span { font-family: var(--head); font-weight: 900; font-size: clamp(40px, 5vw, 76px); text-transform: uppercase; line-height: 1; }
 .fbox.ph small { font-family: var(--head); font-weight: 800; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
 
+/* ============ video rows: 4 plain 9:16 videos, no frame (Banner 1, Banner 2, On the trail) ============ */
+.vrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; width: min(1240px, 100% - 48px); margin: 0 auto; }
+.ugc .vrow { margin-top: 48px; }
+.vtile { position: relative; aspect-ratio: 9/16; border-radius: 20px; overflow: hidden; background: var(--ink); transition: transform .35s var(--pop); }
+.vtile:hover { transform: translateY(-6px) rotate(-1deg); }
+.vtile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vtile small { position: absolute; left: 12px; bottom: 12px; font-family: var(--head); font-weight: 800; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; background: var(--ink); color: var(--cream); border-radius: 999px; padding: 3px 10px; }
+
 /* ============ PRODUCTS: mood cards with illustrations (ink) ============ */
 .shop { background: var(--ink); color: var(--cream); padding: 120px 0 140px; border-top: 4px solid var(--ink); overflow: hidden; }
 .shop .sec-h { margin-bottom: 56px; } .shop .sec-h span { color: var(--yellow); }
@@ -168,17 +176,13 @@ button, input { font: inherit; color: inherit; }
 .stg .rings { position: absolute; left: 50%; top: 40%; width: 150vmax; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, var(--cc) 0 17%, transparent 17.2%), repeating-radial-gradient(circle, var(--sm) 0 3.2%, var(--sd) 3.2% 3.5%); animation: ringturn 40s linear infinite; pointer-events: none; }
 .stg .rings::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: url(assets/halftone.png) center/48% repeat; opacity: .1; }
 @keyframes ringturn { to { transform: translate(-50%, -50%) rotate(360deg); } }
-.sobj { position: absolute; z-index: 2; left: 50%; top: 40%; width: min(50vh, 480px); height: min(50vh, 480px); transform: translate(-50%, -50%); display: grid; place-items: center; transition: transform .55s var(--swing), opacity .3s ease; }
-.sobj.out { opacity: 0; transform: translate(-50%, -50%) scale(.8); }
-.sobj canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
-.sobj .svgo svg { height: min(40vh, 380px); width: auto; animation: sway 7s ease-in-out infinite; }
-@keyframes sway { 0%, 100% { transform: perspective(800px) rotateY(-18deg); } 50% { transform: perspective(800px) rotateY(18deg); } }
-.side { position: absolute; z-index: 1; top: 40%; width: min(26vh, 240px); height: min(32vh, 300px); transform: translateY(-50%); display: grid; place-items: center; background: none; border: 0; padding: 0; cursor: pointer; opacity: .55; transition: opacity .3s ease, transform .4s var(--pop); }
-.side:hover { opacity: .9; transform: translateY(-50%) scale(1.05); }
-.side.prev { left: max(4vw, calc(50% - 560px)); } .side.next { right: max(4vw, calc(50% - 560px)); }
-.side svg, .side img { max-height: 100%; max-width: 100%; width: auto; height: auto; }
-.side[hidden] { display: none; }
-.hint3d { position: absolute; z-index: 3; left: 50%; top: calc(40% + min(25vh, 240px) - 34px); transform: translateX(-50%); font-family: var(--head); font-weight: 900; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; background: var(--ink); color: var(--cream); padding: 4px 12px; border-radius: 999px; }
+/* orbit: products sit on a tilted 3D ring; the chosen one swings round to the front */
+.orbit { position: absolute; z-index: 2; left: 50%; top: 40%; width: 0; height: 0; touch-action: pan-y; }
+.oi { position: absolute; left: 0; top: 0; width: min(40vh, 380px); aspect-ratio: 560/760; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 50%; will-change: transform, opacity; }
+.oi img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.oi .sh { position: absolute; left: 14%; right: 14%; bottom: -5%; height: 8%; border-radius: 50%; background: rgba(8,0,11,.28); filter: blur(6px); z-index: -1; }
+.orbit.drag .oi { cursor: grabbing; }
+.hint3d { position: absolute; z-index: 3; left: 50%; top: calc(40% + min(25vh, 240px)); transform: translateX(-50%); font-family: var(--head); font-weight: 900; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; background: var(--ink); color: var(--cream); padding: 4px 12px; border-radius: 999px; }
 .lower { position: absolute; z-index: 4; left: 50%; bottom: 26px; transform: translateX(-50%); width: min(560px, calc(100% - 32px)); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; }
 .lower .arr { width: 50px; height: 50px; border-radius: 50%; border: 3px solid var(--cream); background: none; color: var(--cream); font-family: var(--head); font-weight: 900; font-size: 22px; cursor: pointer; }
 .lower .arr:hover:not(:disabled) { background: var(--cream); color: var(--ink); } .lower .arr:disabled { opacity: .3; cursor: default; }
@@ -228,7 +232,7 @@ button, input { font: inherit; color: inherit; }
 /* ============ OFFER (Feastables box on yellow) ============ */
 .offer { background: var(--yellow); padding: 90px 0; }
 .offer .fbox { background: var(--red); color: var(--cream); padding: clamp(36px, 5vw, 72px); display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; position: relative; }
-.offer h3 { font-size: clamp(52px, 6.4vw, 100px); }
+.offer h3 { font-size: clamp(40px, 4.6vw, 72px); }
 .offer p { font-size: 20px; margin-top: 14px; max-width: 36ch; }
 .mkts { display: grid; gap: 14px; justify-items: stretch; }
 .mkt { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 76px; padding: 0 22px; background: var(--white); color: var(--ink); border: 3px solid var(--ink); border-radius: 14px; box-shadow: var(--sh); text-decoration: none; font-family: var(--head); font-weight: 900; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; transition: transform .25s var(--pop); }
@@ -236,6 +240,9 @@ button, input { font: inherit; color: inherit; }
 .mkt img { height: 34px; width: auto; }
 .mkt .fkw { display: flex; align-items: center; gap: 10px; }
 .mkt.nolink { cursor: default; } .mkt.nolink:hover { transform: none; }
+.mkts { gap: 10px; } .mkt { height: 64px; }
+/* typeset stand-ins until the official Instamart and Zepto logo files are added */
+.mkt .wm { font-family: var(--head); font-weight: 900; font-size: 30px; letter-spacing: 0; text-transform: none; line-height: 1; }
 .mkt .fk { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 32px; text-transform: none; letter-spacing: 0; color: #2874F0; }
 .offer .burst { position: absolute; right: -60px; top: -60px; width: 220px; opacity: .18; animation: spin 50s linear infinite; pointer-events: none; }
 
@@ -293,8 +300,12 @@ button, input { font: inherit; color: inherit; }
 .crew .x:hover { background: var(--ink); }
 
 /* reveal */
-[data-rv] { opacity: 0; transform: translateY(36px) scale(.96) rotate(-1.5deg); transition: opacity .5s ease, transform .75s var(--pop); transition-delay: calc(var(--i, 0) * 90ms); }
-[data-rv].in { opacity: 1; transform: none; }
+/* reveal: each block opens out of the Yadom four-point star (✦), then the star grows until it covers the block */
+[data-rv] { --s0: polygon(50% 46%, 51% 49%, 54% 50%, 51% 51%, 50% 54%, 49% 51%, 46% 50%, 49% 49%);
+  clip-path: var(--s0); opacity: 0; transform: rotate(-8deg) scale(.9);
+  transition: clip-path .95s cubic-bezier(.6, 0, .2, 1), opacity .25s ease, transform .9s var(--pop); transition-delay: calc(var(--i, 0) * 110ms); }
+[data-rv].in { clip-path: polygon(50% -160%, 125% -25%, 260% 50%, 125% 125%, 50% 260%, -25% 125%, -160% 50%, -25% -25%); opacity: 1; transform: none; }
+[data-rv].done { clip-path: none; }
 
 /* halftone corners: .dots.k black (light sections), .dots.y yellow (red / black / maroon sections) */
 .has-dots { position: relative; } .has-dots > :not(.dots):not(.vbox):not(#stickers):not(.hero-cue) { position: relative; z-index: 1; }
@@ -320,14 +331,13 @@ button, input { font: inherit; color: inherit; }
   .shop { padding: 80px 0 90px; } .shop .sec-h { margin-bottom: 36px; }
   .cards { grid-template-columns: 1fr; width: min(520px, 100% - 32px); gap: 24px; }
   .shelf { overflow-y: auto; } .shelf .top { position: sticky; padding: 14px; grid-template-columns: auto 1fr; } .shelf .top .r { display: none; } .sundial { justify-self: end; } .sundial img { width: 58px; }
-  .shelf { overflow: hidden; } .stg .rings, .sobj, .side { top: 38%; } .sobj { width: 40vh; height: 40vh; } .sobj .svgo svg { height: 28vh; }
-  .side { width: 22vw; height: 26vh; opacity: .45; } .side.prev { left: -6vw; } .side.next { right: -6vw; }
-  .hint3d { top: calc(38% + 20vh - 30px); } .shelf .shint { display: none; }
+  .shelf { overflow: hidden; } .stg .rings, .orbit { top: 36%; } .oi { width: min(30vh, 52vw); }
+  .hint3d { top: calc(36% + 17vh); } .shelf .shint { display: none; }
   .lower { bottom: 16px; gap: 8px; } .lower .arr { width: 40px; height: 40px; font-size: 18px; } .sinfo { padding: 12px 12px 14px; } .sinfo .desc { font-size: 14px; } .sinfo .acts { flex-wrap: nowrap; gap: 8px; } .sinfo .acts .chunk { padding: 8px 10px; font-size: 13px; white-space: nowrap; }
   .sinfo .desc { font-size: 17px; }
   .ugc, .game-sec, .reviews { padding: 76px 0 84px; }
-  .urow { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 0 16px 8px; width: 100%; }
-  .utile { flex: 0 0 62%; scroll-snap-align: center; }
+  .vrow { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 0 16px 8px; width: 100%; }
+  .vtile { flex: 0 0 62%; scroll-snap-align: center; }
   .game { height: 420px; }
   .offer { padding: 56px 0; } .offer .fbox { grid-template-columns: 1fr; }
   .story { padding-top: 80px; } .story-grid { grid-template-columns: 1fr; gap: 0; } .story .txt { padding-bottom: 40px; } .story-illo { aspect-ratio: 4/3; margin-bottom: 60px; }
@@ -342,7 +352,7 @@ button, input { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   [data-rv], .roll .ln { opacity: 1 !important; transform: rotate(-4deg) !important; }
-  [data-rv] { transform: none !important; }
+  [data-rv] { transform: none !important; clip-path: none !important; }
 }
 
 /* ===== main-site look: Backyard Black headings + the fine black dot texture ===== */
@@ -424,7 +434,7 @@ button, input { font: inherit; color: inherit; }
 </section>
 
 <!-- SLOT · Banner 1 -->
-<section class="bslot cream" aria-label="Banner slot 1"><div class="wrap"><div class="fbox ph" data-rv><span>Banner 1</span><small>1920 × 640 desktop · 1080 × 1350 mobile</small></div></div></section>
+<section class="bslot cream" aria-label="Banner 1 videos"><div class="vrow" data-vrow="Banner 1"></div></section>
 
 <!-- 04 · Products: mood cards → tap opens the shelf -->
 <section class="shop has-dots" id="shop" aria-labelledby="shop-title"><div class="dots y" aria-hidden="true"></div>
@@ -435,12 +445,12 @@ button, input { font: inherit; color: inherit; }
 <div class="strip y" aria-hidden="true"><div class="tick" data-tick="Pick your mood|Reset|Relax|Foggy to sharp|Wired to calm"></div></div>
 
 <!-- SLOT · Banner 2 -->
-<section class="bslot yellow ht" aria-label="Banner slot 2"><div class="wrap"><div class="fbox ph" data-rv><span>Banner 2</span><small>1920 × 640 desktop · 1080 × 1350 mobile</small></div></div></section>
+<section class="bslot yellow ht" aria-label="Banner 2 videos"><div class="vrow" data-vrow="Banner 2"></div></section>
 
 <!-- 05 · UGC -->
 <section class="ugc has-dots" id="trail" aria-labelledby="ugc-title"><div class="dots y" aria-hidden="true"></div>
   <h2 class="sec-h" id="ugc-title" data-rv>On the trail</h2>
-  <div class="urow" id="urow"></div>
+  <div class="vrow" data-vrow="Trail"></div>
   <div class="cta"><a class="chunk cream big" href="https://www.instagram.com/yadom_life" target="_blank" rel="noopener">Follow @yadom_life</a></div>
 </section>
 
@@ -462,11 +472,13 @@ button, input { font: inherit; color: inherit; }
 <section class="offer ht" aria-label="Also available on">
   <div class="wrap"><div class="fbox" data-rv>
     <img class="burst" src="assets/sun.png" alt="">
-    <div><h3>Also on Amazon, Flipkart and Blinkit.</h3><p>Same jar, same ritual. Pick the checkout you like.</p></div>
+    <div><h3>Also available on Amazon, Flipkart and your instant delivery apps.</h3><p>Same jar, same ritual. Pick the checkout you like.</p></div>
     <div class="mkts">
+      <div class="mkt nolink"><span class="wm im">Instamart</span><span>Search "Yadom"</span></div>
+      <div class="mkt nolink"><img src="assets/logos/Blinkit-yellow-rounded.svg" alt="Blinkit" style="height:52px"><span>Search "Yadom"</span></div>
+      <div class="mkt nolink"><span class="wm zp">Zepto</span><span>Search "Yadom"</span></div>
       <a class="mkt" href="https://www.amazon.in/dp/B0HCZZ3QWS" target="_blank" rel="noopener" aria-label="Buy on Amazon"><img src="assets/logos/Amazon_logo.svg" alt="Amazon"><span>Shop →</span></a>
-      <a class="mkt" href="https://www.flipkart.com/yadom-life-herbal-inhaler-traditional-ingredients/p/itmf14f4c55a8411?pid=BPRHPY2FRZKMQS2X" target="_blank" rel="noopener" aria-label="Buy on Flipkart"><span class="fkw"><img src="https://yadomlife.shop/cdn/shop/t/26/assets/flipkart-icon.png?v=93571262514874486311795702804" alt="" style="height:44px"><span class="fk">Flipkart</span></span><span>Shop →</span></a>
-      <div class="mkt nolink"><img src="assets/logos/Blinkit-yellow-rounded.svg" alt="Blinkit" style="height:56px"><span>Search "Yadom"</span></div>
+      <a class="mkt" href="https://www.flipkart.com/yadom-life-herbal-inhaler-traditional-ingredients/p/itmf14f4c55a8411?pid=BPRHPY2FRZKMQS2X" target="_blank" rel="noopener" aria-label="Buy on Flipkart"><span class="fkw"><img src="https://yadomlife.shop/cdn/shop/t/26/assets/flipkart-icon.png?v=93571262514874486311795702804" alt="" style="height:40px"><span class="fk">Flipkart</span></span><span>Shop →</span></a>
     </div>
   </div></div>
 </section>
@@ -539,17 +551,13 @@ button, input { font: inherit; color: inherit; }
   </div>
   <div class="stg">
     <div class="rings" aria-hidden="true"></div>
-    <button class="side prev" type="button" id="sprev" aria-label="Previous product"></button>
-    <div class="sobj" id="sobj"><canvas id="jar3d" aria-label="Herbal Inhaler in 3D. Drag to turn." hidden></canvas><div class="svgo" id="svgo"></div></div>
-    <button class="side next" type="button" id="snext" aria-label="Next product"></button>
-    <span class="hint3d" id="hint3d">Drag to turn</span>
+    <div class="orbit" id="orbit" aria-label="Products"></div>
+    <span class="hint3d" id="hint3d">Drag or tap to spin</span>
     <div class="lower"><button class="arr" type="button" id="aprev" aria-label="Previous product">←</button><div class="sinfo" id="sinfo" aria-live="polite"></div><button class="arr" type="button" id="anext" aria-label="Next product">→</button></div>
   </div>
   
 </div>
 
-<script type="importmap">{ "imports": { "three": "./assets/vendor/three/three.module.min.js" } }</script>
-<script type="module" src="assets/jar3d.js"></script>
 <script>
 (function () {
 "use strict";
@@ -699,26 +707,49 @@ MOODS.forEach(function (m, i) {
 });
 
 /* ---------- SHELF: v4 rings + live 3D product; arrows, scroll and swipe flip products ---------- */
-var shelf = $("#shelf"), sobj = $("#sobj"), cv3 = $("#jar3d"), svgo = $("#svgo"), sinfo = $("#sinfo"), vol = $("#shelf-vol"), hint3d = $("#hint3d"), dialImg = $("#sundial img");
-var mood = 0, idx = 0, lastFocus = null, dialRot = 0, jar3 = null;
+var shelf = $("#shelf"), orbit = $("#orbit"), sinfo = $("#sinfo"), vol = $("#shelf-vol"), dialImg = $("#sundial img");
+var mood = 0, idx = 0, lastFocus = null, dialRot = 0;
 var PC = [C.yellow, C.cream, C.white, C.yellow];
-function jar() { if (!jar3 && window.YJar) jar3 = window.YJar.mount(cv3); return jar3; }
-window.addEventListener("yjar-ready", function () { if (shelf.classList.contains("open") && !cv3.hidden && jar()) jar3.start(); });
-function art(p) { return p.art === "jar" ? '<img src="assets/spin/j04.webp" alt="">' : p.art === "tub" ? tubSVG(p.lab) : bottleSVG(p.lab, C.white); }
+/* placeholder art: every slot uses the herbal inhaler turntable (36 frames), so the jars turn as they travel round the ring */
+var FR = []; for (var f = 0; f < 36; f++) FR.push("assets/spin/j" + (f < 10 ? "0" : "") + f + ".webp");
+var frPre = false; function preload() { if (frPre) return; frPre = true; FR.forEach(function (u) { var im = new Image(); im.src = u; }); }
+var ang = 0, target = 0, step = 0, items = [], spinRaf = 0, t0 = performance.now(), drag = null;
+function buildOrbit() {
+  var ps = MOODS[mood].products; step = 360 / ps.length;
+  orbit.innerHTML = ps.map(function (p, i) { return '<button class="oi" type="button" data-i="' + i + '" aria-label="' + p.n + '"><span class="sh"></span><img src="' + FR[0] + '" alt=""></button>'; }).join("");
+  items = $$(".oi", orbit).map(function (el) { return { el: el, img: $("img", el), fr: -1 }; });
+}
+function layout(now) {
+  var w = orbit.parentNode.clientWidth, R = Math.min(w * .34, 420), lift = Math.min(90, w * .07);
+  var wob = reduce || drag ? 0 : Math.sin((now - t0) / 1400) * 5;  /* gentle idle sway so the ring never sits dead still */
+  items.forEach(function (it, i) {
+    var th = (i * step + ang + wob) * Math.PI / 180, z = Math.cos(th), x = Math.sin(th) * R, d = (z + 1) / 2;
+    var sc = .42 + .58 * Math.pow(d, 1.4), y = -(1 - d) * lift;
+    it.el.style.transform = "translate(-50%, -50%) translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) scale(" + sc.toFixed(3) + ")";
+    it.el.style.opacity = (.35 + .65 * d).toFixed(2); it.el.style.zIndex = Math.round(d * 100);
+    it.el.style.filter = d < .9 ? "brightness(" + (.6 + .4 * d).toFixed(2) + ")" : "";
+    /* the jar turns on its own axis as it orbits: pick the matching turntable frame */
+    var deg = ((-(i * step + ang + wob) % 360) + 360) % 360, fr = Math.round(deg / 10) % 36;
+    if (fr !== it.fr) { it.fr = fr; it.img.src = FR[fr]; }
+  });
+}
+function tick(now) {
+  if (!shelf.classList.contains("open")) { spinRaf = 0; return; }
+  if (!drag) ang += (target - ang) * (reduce ? 1 : .085);
+  layout(now); spinRaf = requestAnimationFrame(tick);
+}
+function run() { if (!spinRaf) spinRaf = requestAnimationFrame(tick); }
 function paint() {
-  var m = MOODS[mood], p = m.products[idx], n = m.products.length, pv = m.products[idx - 1], nx = m.products[idx + 1];
+  var m = MOODS[mood], p = m.products[idx];
   shelf.style.setProperty("--sd", m.d); shelf.style.setProperty("--sm", m.sm); shelf.style.setProperty("--cc", p.pc || PC[idx % PC.length]);
   vol.textContent = m.name; $("#sundial-t").textContent = "Turn the Sun → " + MOODS[1 - mood].name;
-  if (p.art === "jar") { cv3.hidden = false; svgo.hidden = true; hint3d.hidden = false; if (jar()) jar3.start(); }
-  else { cv3.hidden = true; if (jar3) jar3.stop(); svgo.hidden = false; svgo.innerHTML = art(p); hint3d.hidden = true; }
-  sprev.hidden = !pv; snext.hidden = !nx; sprev.innerHTML = pv ? art(pv) : ""; snext.innerHTML = nx ? art(nx) : "";
-  $("#aprev").disabled = idx === 0; $("#anext").disabled = idx === n - 1;
   var acts = !p.live ? '<span class="soon">Coming soon</span>' :
     '<a class="chunk" href="' + p.url + '">Shop now →</a>' + (p.cart ? '<button class="chunk green" type="button" id="sadd">Add to cart</button>' : "");
   sinfo.innerHTML = "<h2>" + p.n + '</h2><p class="desc">' + p.d + "</p>" +
     (p.price ? '<p class="price">' + p.price + "<s>" + p.mrp + "</s></p>" : "") + '<div class="acts">' + acts + "</div>";
   sinfo.classList.remove("swap"); void sinfo.offsetWidth; sinfo.classList.add("swap");
   var sa = $("#sadd"); if (sa) sa.addEventListener("click", function () { addToBag(p.cart); });
+  items.forEach(function (it, i) { it.el.setAttribute("aria-current", String(i === idx)); });
 }
 function addToBag(it) {
   try { var b = JSON.parse(localStorage.getItem("ydm_cart_v1")) || [], ex = b.filter(function (x) { return x.id === it.id; })[0];
@@ -726,25 +757,35 @@ function addToBag(it) {
     var nq = b.reduce(function (a, x) { return a + x.qty; }, 0); $$(".cart-n").forEach(function (el) { el.textContent = nq; }); } catch (e) {}
   var t = $("#ytoast"); $("#ytoast-t").textContent = "Added to your bag"; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("on"); }, 2600);
 }
-var sprev = $("#sprev"), snext = $("#snext");
-sprev.addEventListener("click", function () { go(idx - 1); }); snext.addEventListener("click", function () { go(idx + 1); });
-$("#aprev").addEventListener("click", function () { go(idx - 1); }); $("#anext").addEventListener("click", function () { go(idx + 1); });
-function go(k) {
-  var n = MOODS[mood].products.length; if (k < 0 || k >= n || k === idx) return;
-  idx = k; sobj.classList.add("out"); setTimeout(function () { paint(); sobj.classList.remove("out"); }, reduce ? 0 : 300);
+$("#aprev").addEventListener("click", function () { go(idx - 1, -1); }); $("#anext").addEventListener("click", function () { go(idx + 1, 1); });
+/* go round the ring: dir 1 = next, -1 = previous; wraps at the ends */
+function go(k, dir) {
+  var n = MOODS[mood].products.length; k = ((k % n) + n) % n; if (k === idx && !dir) return;
+  var cur = -idx * step, want = -k * step, d = ((want - cur) % 360 + 540) % 360 - 180;
+  if (dir && n > 1) { if (dir > 0 && d >= 0) d -= 360; if (dir < 0 && d <= 0) d += 360; if (Math.abs(d) >= 360) d = dir > 0 ? -step : step; }
+  target += d; idx = k; paint(); run();
 }
+orbit.addEventListener("click", function (e) { var b = e.target.closest(".oi"); if (!b || orbit._moved) return; var k = +b.getAttribute("data-i"); if (k !== idx) go(k); });
+/* drag the ring round with mouse or finger; it snaps to the nearest jar */
+orbit.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, a: ang }; orbit._moved = false; orbit.classList.add("drag"); orbit.setPointerCapture(e.pointerId); });
+orbit.addEventListener("pointermove", function (e) { if (!drag) return; var dx = e.clientX - drag.x; if (Math.abs(dx) > 6) orbit._moved = true; ang = drag.a + dx * .35; });
+function endDrag() {
+  if (!drag) return; drag = null; orbit.classList.remove("drag");
+  var n = MOODS[mood].products.length, k = Math.round(-ang / step); target = k * -step; idx = ((k % n) + n) % n; paint(); run();
+  setTimeout(function () { orbit._moved = false; }, 0);
+}
+orbit.addEventListener("pointerup", endDrag); orbit.addEventListener("pointercancel", endDrag);
 function openShelf(i, x, y) {
-  lastFocus = document.activeElement; mood = i; idx = 0; paint();
+  lastFocus = document.activeElement; mood = i; idx = 0; preload(); buildOrbit(); target = 0; ang = reduce ? 0 : 200; paint(); run();
   shelf.style.setProperty("--ox", (x != null ? x : window.innerWidth / 2) + "px"); shelf.style.setProperty("--oy", (y != null ? y : window.innerHeight / 2) + "px");
   shelf.classList.add("open"); shelf.setAttribute("aria-hidden", "false"); document.body.classList.add("lock"); shelf.scrollTop = 0;
   $("#shelf-close").focus({ preventScroll: true });
 }
-function closeShelf() { shelf.classList.remove("open"); shelf.setAttribute("aria-hidden", "true"); document.body.classList.remove("lock"); if (jar3) jar3.stop(); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
+function closeShelf() { shelf.classList.remove("open"); shelf.setAttribute("aria-hidden", "true"); document.body.classList.remove("lock"); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
 $("#shelf-close").addEventListener("click", closeShelf);
 $("#sundial").addEventListener("click", function () {
   dialRot += 360; dialImg.style.transform = "rotate(" + dialRot + "deg)";
-  sobj.classList.add("out");
-  setTimeout(function () { mood = 1 - mood; idx = 0; paint(); sobj.classList.remove("out"); }, reduce ? 0 : 320);
+  mood = 1 - mood; idx = 0; buildOrbit(); target = 0; ang = reduce ? 0 : 360; paint(); run();
 });
 /* scroll flips products (desktop wheel / trackpad) */
 var wAcc = 0, wLock = 0;
@@ -753,17 +794,17 @@ shelf.addEventListener("wheel", function (e) {
   e.preventDefault();
   var now = performance.now(); if (now < wLock) return;
   wAcc += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-  if (Math.abs(wAcc) > 70) { go(idx + (wAcc > 0 ? 1 : -1)); wAcc = 0; wLock = now + 650; }
+  if (Math.abs(wAcc) > 70) { go(idx + (wAcc > 0 ? 1 : -1), wAcc > 0 ? 1 : -1); wAcc = 0; wLock = now + 650; }
 }, { passive: false });
 /* swipe flips products on touch (not on the 3D jar itself, which you drag to turn) */
 var tx0 = null, ty0 = 0;
-shelf.addEventListener("touchstart", function (e) { if (e.target === cv3) { tx0 = null; return; } tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY; }, { passive: true });
-shelf.addEventListener("touchend", function (e) { if (tx0 === null) return; var dx = e.changedTouches[0].clientX - tx0, dy = e.changedTouches[0].clientY - ty0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) go(idx + (dx < 0 ? 1 : -1)); tx0 = null; }, { passive: true });
+shelf.addEventListener("touchstart", function (e) { if (orbit.contains(e.target)) { tx0 = null; return; } tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY; }, { passive: true });
+shelf.addEventListener("touchend", function (e) { if (tx0 === null) return; var dx = e.changedTouches[0].clientX - tx0, dy = e.changedTouches[0].clientY - ty0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) go(idx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); tx0 = null; }, { passive: true });
 document.addEventListener("keydown", function (e) {
   if (!shelf.classList.contains("open")) return;
   if (e.key === "Escape") closeShelf();
-  else if (e.key === "ArrowRight" || e.key === "ArrowDown") go(idx + 1);
-  else if (e.key === "ArrowLeft" || e.key === "ArrowUp") go(idx - 1);
+  else if (e.key === "ArrowRight" || e.key === "ArrowDown") go(idx + 1, 1);
+  else if (e.key === "ArrowLeft" || e.key === "ArrowUp") go(idx - 1, -1);
   else if (e.key === "Tab") { var f = $$("button:not([disabled]), a[href]", shelf).filter(function (n) { return n.offsetParent !== null; }); var a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
 });
 $$("[data-shelf]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); openShelf(+a.getAttribute("data-shelf")); }); });
@@ -771,10 +812,15 @@ $$("[data-shelf]").forEach(function (a) { a.addEventListener("click", function (
 /* cart badge from the shared bag (product + cart pages) */
 (function () { try { var n = (JSON.parse(localStorage.getItem("ydm_cart_v1")) || []).reduce(function (a, i) { return a + i.qty; }, 0); $$(".cart-n").forEach(function (el) { el.textContent = n; }); } catch (e) {} })();
 
-/* ---------- UGC tiles (videos only) ---------- */
-$("#urow").innerHTML = [1, 2, 3, 4, 5].map(function (n, i) {
-  return '<div class="utile" data-rv style="--i:' + i + '"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#08000B"/></svg></span><small>UGC video ' + n + " · 9:16</small></div>";
-}).join("");
+/* ---------- video rows: 4 videos each; placeholder clip until the real ones land; play only on screen ---------- */
+var vidObs = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting && !reduce) { if (!v.src) v.src = v.getAttribute("data-src"); v.play().catch(function () {}); } else v.pause(); }); }, { threshold: .25 }) : null;
+$$("[data-vrow]").forEach(function (row) {
+  var name = row.getAttribute("data-vrow");
+  row.innerHTML = [1, 2, 3, 4].map(function (n, i) {
+    return '<div class="vtile" data-rv style="--i:' + i + '"><video muted loop playsinline preload="none" poster="assets/hero-mobile.jpg" data-src="assets/hero-mobile.mp4" aria-label="' + name + ' video ' + n + '"></video><small>' + name + " · video " + n + "</small></div>";
+  }).join("");
+  $$("video", row).forEach(function (v) { if (vidObs) vidObs.observe(v); else v.src = v.getAttribute("data-src"); });
+});
 
 /* ---------- story words ---------- */
 var storyWords = [];
@@ -827,19 +873,20 @@ window.addEventListener("resize", onScroll);
 
 /* ---------- reveal ---------- */
 if ("IntersectionObserver" in window && !reduce) {
-  var rv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); } }); }, { threshold: .15, rootMargin: "0px 0px -6% 0px" });
+  var rv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var t = e.target; t.classList.add("in"); rv.unobserve(t); setTimeout(function () { t.classList.add("done"); }, 1100 + (parseFloat(getComputedStyle(t).getPropertyValue("--i")) || 0) * 110); } }); }, { threshold: 0, rootMargin: "0px 0px -12% 0px" });
   $$("[data-rv]").forEach(function (el) { rv.observe(el); });
   rv.observe(roll);
-} else { $$("[data-rv]").forEach(function (el) { el.classList.add("in"); }); roll.classList.add("in"); }
+} else { $$("[data-rv]").forEach(function (el) { el.classList.add("in", "done"); }); roll.classList.add("in"); }
 
 /* ---------- Sun game ---------- */
 (function () {
   var box = $("#game"), cv = $("#game-canvas"), ctx = cv.getContext("2d");
   var over = $("#g-over"), title = $("#g-title"), sub = $("#g-sub"), actions = $("#g-actions"), scoreEl = $("#g-score"), slowEl = $("#g-slow"), bestEl = $("#g-best");
   function img(src) { var i = new Image(); i.src = src; return i; }
-  var SUN = img("assets/sun.png"), JAR = img("assets/jar-sm.png");
+  var SUN = img("assets/sun.png"), JAR = img("assets/jar-sm.png"), JARS = null;
+  JAR.addEventListener("load", function () { var c = document.createElement("canvas"); c.width = 64; c.height = 96; var x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(JAR, 0, 0, 64, 96); JARS = c; if (state !== "play") draw(); });
   var TORT = img("data:image/svg+xml;charset=utf-8," + encodeURIComponent(tortoiseSVG(C.maroon, C.cream)));
-  var M = { g: 1800, flap: -500, speed: 200, gap: 172, every: 1.6, col: C.green, colD: C.greenD, spin: 1.2 };
+  var M = { g: 1800, flap: -500, speed: 200, gap: 180, every: 1.5, col: C.green, colD: C.greenD, spin: 1.2 };
   var NOISE = ["PING", "DEADLINE", "HONK", "47 TABS", "EMAIL", "TRAFFIC", "MEETING", "NOTIFS", "REPLY ALL", "SURGE"];
   var W = 0, H = 0, state = "ready", sun, cols, items, t = 0, spawnT, score = 0, best = 0, slowT = 0, visible = true, last = 0, raf = 0, ground = 34, squash = 0;
   function size() { var r = box.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); if (state !== "play") draw(); }
@@ -854,19 +901,32 @@ if ("IntersectionObserver" in window && !reduce) {
     $("#g-again").addEventListener("click", function (e) { e.stopPropagation(); start(); });
     over.hidden = false;
   }
-  function spawn() {
-    var top = 46, gap = M.gap, gy = top + Math.random() * (H - ground - gap - top * 2), w = 74, x = W + 30;
-    cols.push({ x: x, w: w, top: gy, bot: gy + gap, label: NOISE[(Math.random() * NOISE.length) | 0], passed: false });
-    var r = Math.random();
-    if (r < .5) items.push({ k: "jar", x: x + w / 2, y: gy + gap / 2, r: 18 }); else if (r < .62) items.push({ k: "tort", x: x + w / 2, y: gy + gap / 2, r: 20 });
+  /* no pipes: loose "noise" bubbles drift in from the right; there is always a clear lane between them */
+  function bubble(label, y, x) {
+    ctx.font = "900 18px Shoulders, Impact, sans-serif";
+    var w = Math.ceil(ctx.measureText(label).width) + 40, h = 46;
+    return { label: label, x: x, y: y, w: w, h: h, ph: Math.random() * 6.3, amp: 6 + Math.random() * 10, passed: false };
   }
-  function hit(c) { var cx = Math.max(c.x, Math.min(sun.x, c.x + c.w)); if (Math.abs(cx - sun.x) > sun.r - 6) return false; return sun.y - sun.r + 7 < c.top || sun.y + sun.r - 7 > c.bot; }
+  function spawn() {
+    var top = 40, bottom = H - ground - 30, lane = M.gap, x = W + 20;
+    var pick = function () { return NOISE[(Math.random() * NOISE.length) | 0]; };
+    var gy = top + 40 + Math.random() * (bottom - top - lane - 80);  /* top of the clear lane */
+    if (gy - top > 50) cols.push(bubble(pick(), top + Math.random() * (gy - top - 46), x));
+    if (bottom - (gy + lane) > 50) cols.push(bubble(pick(), gy + lane + Math.random() * (bottom - gy - lane - 46), x + 30 + Math.random() * 60));
+    var r = Math.random();
+    if (r < .5) items.push({ k: "jar", x: x + 40, y: gy + lane / 2, r: 18 }); else if (r < .62) items.push({ k: "tort", x: x + 40, y: gy + lane / 2, r: 20 });
+  }
+  function by(c) { return c.y + Math.sin(t * 1.6 + c.ph) * c.amp; }
+  function hit(c) {
+    var y = by(c), cx = Math.max(c.x, Math.min(sun.x, c.x + c.w)), cy = Math.max(y, Math.min(sun.y, y + c.h));
+    return Math.hypot(cx - sun.x, cy - sun.y) < sun.r - 4;
+  }
   function step(dt) {
     var slow = slowT > 0 ? .55 : 1; if (slowT > 0) { slowT -= dt; if (slowT <= 0) slowEl.style.visibility = "hidden"; }
     var spd = (M.speed + Math.min(100, score * 3)) * slow;
     t += dt; squash *= .86; spawnT -= dt * slow; if (spawnT <= 0) { spawn(); spawnT = M.every; }
     sun.vy += M.g * dt * slow; sun.y += sun.vy * dt * slow;
-    cols.forEach(function (c) { c.x -= spd * dt; if (!c.passed && c.x + c.w < sun.x - sun.r) { c.passed = true; score++; scoreEl.textContent = score; } });
+    var passed = false; cols.forEach(function (c) { c.x -= spd * dt; if (!c.passed && c.x + c.w < sun.x - sun.r) { c.passed = true; passed = true; } }); if (passed) { score++; scoreEl.textContent = score; }
     items.forEach(function (it) { it.x -= spd * dt; if (!it.got && Math.hypot(it.x - sun.x, it.y - sun.y) < it.r + sun.r - 4) { it.got = true; if (it.k === "jar") { score += 2; scoreEl.textContent = score; } else { slowT = 4; slowEl.style.visibility = "visible"; } } });
     cols = cols.filter(function (c) { return c.x + c.w > -20; }); items = items.filter(function (i) { return i.x > -40 && !i.got; });
     if (sun.y + sun.r > H - ground || sun.y - sun.r < -50) return end();
@@ -880,16 +940,17 @@ if ("IntersectionObserver" in window && !reduce) {
     for (var hx = 0; hx <= W + 40; hx += 40) ctx.lineTo(hx, H - ground - 40 - Math.sin((hx + t * 40) / 90) * 26);
     ctx.lineTo(W, H); ctx.closePath(); ctx.fill(); ctx.stroke();
     (cols || []).forEach(function (c) {
-      ctx.lineWidth = 4; ctx.strokeStyle = C.ink; ctx.fillStyle = M.col;
-      rr(c.x, -10, c.w, c.top + 10, 12); ctx.fill(); ctx.stroke(); rr(c.x, c.bot, c.w, H - c.bot - ground + 12, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = C.ink; ctx.fillRect(c.x - 6, c.top - 22, c.w + 12, 22); ctx.fillRect(c.x - 6, c.bot, c.w + 12, 22);
-      ctx.fillStyle = C.yellow; ctx.font = "900 14px Shoulders, Impact, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(c.label, c.x + c.w / 2, c.top - 10); ctx.fillText(c.label, c.x + c.w / 2, c.bot + 12);
+      var x = Math.round(c.x), y = Math.round(by(c));
+      ctx.lineWidth = 3; ctx.strokeStyle = C.ink; ctx.fillStyle = C.red;
+      rr(x, y, c.w, c.h, 23); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + 22, y + c.h - 1); ctx.lineTo(x + 14, y + c.h + 12); ctx.lineTo(x + 34, y + c.h - 1); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = C.red; ctx.fillRect(x + 20, y + c.h - 4, 12, 4);
+      ctx.fillStyle = C.cream; ctx.font = "900 18px Shoulders, Impact, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(c.label, x + c.w / 2, y + c.h / 2 + 1);
     });
     (items || []).forEach(function (it) {
-      ctx.save(); ctx.translate(it.x, it.y + Math.sin(t * 5 + it.x) * 4);
-      if (it.k === "jar") { if (JAR.complete && JAR.naturalWidth) ctx.drawImage(JAR, -15, -22, 30, 44); } else if (TORT.complete && TORT.naturalWidth) ctx.drawImage(TORT, -24, -14, 48, 28);
-      ctx.restore();
+      var x = Math.round(it.x), y = Math.round(it.y);
+      if (it.k === "jar") { if (JARS) ctx.drawImage(JARS, x - 16, y - 24, 32, 48); } else if (TORT.complete && TORT.naturalWidth) ctx.drawImage(TORT, x - 24, y - 14, 48, 28);
     });
     ctx.fillStyle = M.col; ctx.fillRect(0, H - ground, W, ground); ctx.fillStyle = C.ink; ctx.fillRect(0, H - ground, W, 4);
     ctx.fillStyle = "rgba(247,245,245,.35)"; for (var gx = -((t * M.speed) % 30); gx < W; gx += 30) ctx.fillRect(gx, H - ground + 14, 14, 4);

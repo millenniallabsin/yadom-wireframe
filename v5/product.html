@@ -94,12 +94,8 @@
 /* ============ faq (cream) ============ */
 .faq { padding: 100px 0 110px; border-top: 4px solid var(--ink); }
 .faq .acc { max-width: 880px; margin: 0 auto; }
-/* ============ pair (ink) ============ */
-.pair { background: var(--ink); color: var(--cream); padding: 90px 0 100px; border-top: 4px solid var(--ink); }
-.pair-card { display: grid; grid-template-columns: 300px 1fr; gap: 32px; align-items: center; background: var(--maroon); border: 4px solid var(--cream); border-radius: 26px; padding: 24px; max-width: 900px; margin: 0 auto; }
-.pair-card img { border-radius: 16px; border: 3px solid var(--ink); aspect-ratio: 4/5; object-fit: cover; }
-.pair-card h3 { font-size: clamp(40px, 4.4vw, 64px); }
-.pair-card p { font-size: 18px; margin: 12px 0 20px; max-width: 40ch; }
+/* ============ pair (shared) ============ */
+.pair { color: var(--cream); padding: 90px 0 100px; border-top: 4px solid var(--ink); }
 /* sticky buy bar on mobile */
 .sbar { position: fixed; z-index: 90; left: 0; right: 0; bottom: 0; display: none; gap: 10px; align-items: center; padding: 10px 14px; background: var(--cream); border-top: 3px solid var(--ink); transform: translateY(110%); transition: transform .4s var(--pop); }
 .sbar.show { transform: none; } .sbar .p { font-family: var(--head); font-weight: 900; font-size: 24px; flex: 1; } .sbar .p small { display: block; font-size: 12px; letter-spacing: .1em; opacity: .7; }
@@ -110,8 +106,60 @@
   .cta-row { grid-template-columns: auto 1fr; } .cta-row .buy-now { grid-column: 1 / -1; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .feats img { width: 52px; height: 52px; } .feats li { font-size: 13px; }
   .steps, .notes { grid-template-columns: 1fr; }
-  .pair-card { grid-template-columns: 1fr; } .pair-card img { max-width: 260px; }
   .sbar { display: flex; }
+}
+/* ============ floating video, left of the product image ============ */
+.gal { position: sticky; }
+.fvid { position: absolute; z-index: 3; left: -20px; top: 56%; width: 128px; aspect-ratio: 9/16; margin: 0; border: 3px solid var(--ink); border-radius: 18px; overflow: hidden; background: var(--ink); animation: fbob 5s ease-in-out infinite; }
+.fvid video { width: 100%; height: 100%; object-fit: cover; }
+.fvid button { position: absolute; border: 2px solid var(--ink); background: var(--cream); font-family: var(--head); font-weight: 900; cursor: pointer; }
+.fvid .fx { top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%; font-size: 12px; line-height: 1; padding: 0; }
+.fvid .fs { left: 6px; bottom: 6px; border-radius: 999px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 2px 8px; }
+@keyframes fbob { 50% { transform: translateY(-10px) rotate(-2deg); } }
+.mk .wm { font-family: var(--head); font-weight: 900; font-size: 20px; }
+/* ============ UGC (red) ============ */
+.ugc { background: var(--red); color: var(--cream); padding: 100px 0 110px; border-top: 4px solid var(--ink); }
+.ugc .lead { text-align: center; font-size: 20px; margin: -28px auto 40px; max-width: 46ch; }
+.vrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.vtile { position: relative; aspect-ratio: 9/16; border-radius: 20px; overflow: hidden; background: var(--ink); }
+.vtile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vtile small { position: absolute; left: 12px; bottom: 12px; font-family: var(--head); font-weight: 800; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; background: var(--ink); color: var(--cream); border-radius: 999px; padding: 3px 10px; }
+.ugc .cta { text-align: center; margin-top: 40px; }
+/* ============ pair it with Relax: options ============ */
+.pick { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 12px; background: var(--ink); color: var(--cream); border-top: 4px solid var(--ink); font-family: var(--head); font-weight: 900; text-transform: uppercase; letter-spacing: .08em; font-size: 14px; }
+.pick button { font: inherit; border: 2px solid var(--cream); background: none; color: var(--cream); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+.pick button[aria-pressed="true"] { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+.pair .ph { display: grid; place-items: center; text-align: center; aspect-ratio: 4/5; border: 3px dashed rgba(255,232,162,.7); border-radius: 16px; font-family: var(--head); font-weight: 900; font-size: 16px; letter-spacing: .14em; text-transform: uppercase; color: var(--cream); }
+/* A */
+.pair-a { background: var(--maroon); }
+.duo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; max-width: 900px; margin: 0 auto; }
+.dcard { border: 4px solid var(--ink); border-radius: 26px; padding: 24px; text-align: center; }
+.dcard.reset { background: var(--green); } .dcard.relax { background: var(--maroon-d); }
+.dcard img, .dcard .ph { height: 260px; width: auto; margin: 0 auto 16px; } .dcard .ph { width: 208px; }
+.dcard h3 { font-size: 36px; } .dcard p { font-size: 17px; margin-top: 4px; }
+.plus { font-family: var(--head); font-weight: 900; font-size: 80px; color: var(--yellow); line-height: 1; }
+.duo-buy { display: flex; justify-content: center; align-items: center; gap: 22px; flex-wrap: wrap; margin-top: 36px; }
+.duo-buy .dp { font-family: var(--head); font-weight: 900; font-size: 28px; text-transform: uppercase; } .duo-buy .dp b { color: var(--yellow); }
+/* B */
+.pair-b { background: var(--cream); color: var(--ink); padding: 60px 0; }
+.addon { display: grid; grid-template-columns: 140px 1fr auto; gap: 28px; align-items: center; max-width: 900px; margin: 0 auto; background: var(--maroon); color: var(--cream); border: 4px solid var(--ink); border-radius: 26px; padding: 18px 28px 18px 18px; }
+.addon h3 { font-size: clamp(34px, 3.4vw, 48px); } .addon p { font-size: 17px; margin-top: 6px; }
+.addon .ab { display: grid; justify-items: end; gap: 10px; } .addon .pr { font-family: var(--head); font-weight: 900; font-size: 30px; }
+/* C */
+.pair-c { background: var(--ink); }
+.dn { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.dn-c { display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: center; border: 4px solid var(--cream); border-radius: 26px; padding: 18px; text-decoration: none; color: var(--cream); transition: transform .35s var(--pop); }
+.dn-c:hover { transform: translateY(-6px) rotate(-1deg); }
+.dn-c.day { background: var(--green); } .dn-c.night { background: var(--maroon); }
+.dn-c img { border-radius: 14px; border: 3px solid var(--ink); aspect-ratio: 4/5; object-fit: cover; }
+.dn-c .tm { display: inline-block; font-family: var(--head); font-weight: 900; font-size: 14px; letter-spacing: .14em; background: var(--yellow); color: var(--ink); border-radius: 999px; padding: 2px 12px; }
+.dn-c h3 { font-size: clamp(48px, 5vw, 76px); margin: 8px 0 4px; } .dn-c p { font-size: 17px; }
+@media (max-width: 960px) {
+  .fvid { left: 8px; top: auto; bottom: 84px; width: 78px; border-radius: 14px; }
+  .vrow { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; } .vtile { flex: 0 0 62%; scroll-snap-align: center; }
+  .duo { grid-template-columns: 1fr; } .plus { text-align: center; } .dcard img, .dcard .ph { height: 200px; } .dcard .ph { width: 160px; }
+  .addon { grid-template-columns: 90px 1fr; padding: 14px; } .addon .ab { grid-column: 1 / -1; grid-template-columns: 1fr auto; align-items: center; }
+  .dn { grid-template-columns: 1fr; } .dn-c { grid-template-columns: 120px 1fr; }
 }
 </style>
 </head>
@@ -142,6 +190,7 @@
         <button class="garr p" type="button" id="gp" aria-label="Previous image">←</button><button class="garr n" type="button" id="gn" aria-label="Next image">→</button>
       </div>
       <div class="thumbs" id="thumbs"></div>
+      <figure class="fvid" id="fvid"><video src="assets/hero-mobile.mp4" poster="assets/hero-mobile.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Herbal Inhaler video"></video><button type="button" class="fx" id="fvx" aria-label="Hide video">✕</button><button type="button" class="fs" id="fvs" aria-label="Sound on">Sound</button></figure>
     </div>
 
     <div class="info">
@@ -149,8 +198,8 @@
       <a class="stars-row" href="#reviews"><span class="s" aria-hidden="true">★★★★★</span>4.6 · 27 reviews</a>
       <p class="lede">A pocket-sized herbal aroma inhaler for quick, cooling resets. Open, inhale, reset. 100% herbal. No artificial stimulants.</p>
       <ul class="feats"><li><img src="assets/icons/herbal.svg" alt="">100% herbal</li><li><img src="assets/icons/non-addictive.svg" alt="">Non-addictive</li><li><img src="assets/icons/pocket-size.svg" alt="">Pocket-sized</li><li><img src="assets/icons/cooling.svg" alt="">Cooling</li></ul>
-      <div class="pricebox"><span class="now" id="pnow">₹419</span><s id="pmrp">₹496</s><span class="save" id="psave">Save ₹77</span></div>
-      <p class="packs-h">Pack: <b id="pname">The Jodi Pack of 2</b></p>
+      <div class="pricebox"><span class="now" id="pnow">₹685</span><s id="pmrp">₹996</s><span class="save" id="psave">Save ₹311</span></div>
+      <p class="packs-h">Pack: <b id="pname">The Hustler's Pack of 4</b></p>
       <div class="packs" id="packs" role="radiogroup" aria-label="Choose a pack"></div>
       <div class="cta-row">
         <div class="qty" aria-label="Quantity"><button type="button" id="qm" aria-label="Less">−</button><span id="qv">1</span><button type="button" id="qp" aria-label="More">+</button></div>
@@ -158,10 +207,12 @@
         <button class="chunk big green buy-now" type="button" id="buynow">Buy now</button>
       </div>
       <p class="note">Free shipping · Prepaid orders only · Ships in 7 working days</p>
-      <div class="mk"><span>Also on</span>
+      <div class="mk"><span>Also available on</span>
+        <div><span class="wm">Instamart</span></div>
+        <div><img src="assets/logos/Blinkit-yellow-rounded.svg" alt="Blinkit" style="height:30px"></div>
+        <div><span class="wm">Zepto</span></div>
         <a href="https://www.amazon.in/dp/B0HCZZ3QWS" target="_blank" rel="noopener" aria-label="Buy on Amazon"><img src="assets/logos/Amazon_logo.svg" alt="Amazon"></a>
         <a href="https://www.flipkart.com/yadom-life-herbal-inhaler-traditional-ingredients/p/itmf14f4c55a8411?pid=BPRHPY2FRZKMQS2X" target="_blank" rel="noopener" aria-label="Buy on Flipkart"><img src="https://yadomlife.shop/cdn/shop/t/26/assets/flipkart-icon.png?v=93571262514874486311795702804" alt=""><span class="fk">Flipkart</span></a>
-        <div><img src="assets/logos/Blinkit-yellow-rounded.svg" alt="Blinkit" style="height:30px"></div>
       </div>
       <div class="stats"><div><b>500+</b><span>Inhales a jar</span></div><div><b>15</b><span>Botanicals</span></div><div><b>1</b><span>Pocket</span></div><div><b>IN</b><span>Made in India</span></div></div>
       <div class="acc">
@@ -221,6 +272,16 @@
   </div>
 </section>
 
+<!-- UGC: people's own Herbal Inhaler videos -->
+<section class="ugc has-dots" id="ugc"><div class="dots y" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="sec-h">In your hands</h2>
+    <p class="lead">Real people, real jars. Tag @yadom_life and you might end up here.</p>
+    <div class="vrow" id="ugc-row"></div>
+    <div class="cta"><a class="chunk cream big" href="https://www.instagram.com/yadom_life" target="_blank" rel="noopener">Follow @yadom_life</a></div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section class="faq grid-paper">
   <div class="wrap">
@@ -235,12 +296,42 @@
   </div>
 </section>
 
-<!-- PAIR IT -->
-<section class="pair has-dots"><div class="dots y" aria-hidden="true"></div>
-  <div class="wrap"><div class="pair-card">
-    <img src="assets/illo-relax.webp" alt="Relax illustration">
-    <div><h3>Pair it with Relax</h3><p>Magnesium Body Lotion. For the days that don't switch off on their own. Rub it in. Slow it down.</p><a class="chunk big" href="index.html#shop">See the Relax shelf →</a></div>
-  </div></div>
+<!-- PAIR IT WITH RELAX: three layouts to choose from. Preview only: ?pair=a, ?pair=b or ?pair=c, or use the switcher. -->
+<div class="pick" id="pair-pick" aria-label="Preview: choose a Pair it with Relax layout"><span>Pair it with Relax · layout</span><button type="button" data-p="a">A · Two jars</button><button type="button" data-p="b">B · Add it on</button><button type="button" data-p="c">C · Day &amp; night</button></div>
+
+<!-- A: two products side by side with one combined price -->
+<section class="pair pair-a" data-pair="a">
+  <div class="wrap">
+    <h2 class="sec-h">Better together</h2>
+    <div class="duo">
+      <div class="dcard reset"><img src="assets/spin/j04.webp" alt="Herbal Inhaler"><h3>Herbal Inhaler</h3><p>For the loud hours.</p></div>
+      <span class="plus" aria-hidden="true">+</span>
+      <div class="dcard relax"><div class="ph">Lotion packshot</div><h3>Magnesium Body Lotion</h3><p>For when the day is done.</p></div>
+    </div>
+    <div class="duo-buy"><p class="dp">Reset + Relax <b>₹—</b></p><a class="chunk big" href="cart.html">Add both to cart</a></div>
+  </div>
+</section>
+
+<!-- B: a slim add-on strip, like a checkout upsell -->
+<section class="pair pair-b" data-pair="b" hidden>
+  <div class="wrap">
+    <div class="addon">
+      <div class="ph">Lotion packshot</div>
+      <div class="at"><h3>Pair it with Relax</h3><p>Magnesium Body Lotion. Rub it in. Slow it down.</p></div>
+      <div class="ab"><span class="pr">₹—</span><button class="chunk" type="button">+ Add</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- C: day and night, Reset for the loud hours and Relax for after -->
+<section class="pair pair-c" data-pair="c" hidden>
+  <div class="wrap">
+    <h2 class="sec-h">Your day, sorted</h2>
+    <div class="dn">
+      <a class="dn-c day" href="product.html"><img src="assets/illo-reset.webp" alt=""><div><span class="tm">4 PM</span><h3>Reset</h3><p>Herbal Inhaler. Foggy to sharp.</p></div></a>
+      <a class="dn-c night" href="index.html#shop"><img src="assets/illo-relax.webp" alt=""><div><span class="tm">11 PM</span><h3>Relax</h3><p>Magnesium Body Lotion. Wired to calm.</p></div></a>
+    </div>
+  </div>
 </section>
 </main>
 
@@ -265,7 +356,7 @@
   </div>
 </footer>
 
-<div class="sbar" id="sbar"><div class="p"><span id="sbp">₹419</span><small id="sbn">Jodi · pack of 2</small></div><button class="chunk" type="button" id="sbadd">Add to cart</button></div>
+<div class="sbar" id="sbar"><div class="p"><span id="sbp">₹685</span><small id="sbn">The Hustler's · pack of 4</small></div><button class="chunk" type="button" id="sbadd">Add to cart</button></div>
 
 <script src="assets/shared.js"></script>
 <script type="module" src="assets/jar3d.js"></script>
@@ -280,7 +371,7 @@
     { id: "hustler", n: "The Hustler's", c: "Pack of 4", jars: 4, p: 685, m: 996, best: true },
     { id: "yogi", n: "The Yogi's", c: "Pack of 8", jars: 8, p: 1330, m: 1992 }
   ];
-  var sel = 0, qty = 1, slide = 0, jar = null;
+  var sel = 1, qty = 1, slide = 0, jar = null;  /* The Hustler's (pack of 4) is the default pick */
 
   /* gallery: product photos + a live 3D slide */
   var thumbs = $("#thumbs"), gimg = $("#gimg"), gcv = $("#gcv"), gbg = $("#g3dbg"), gtag = $("#gtag");
@@ -324,6 +415,25 @@
   $("#sbadd").addEventListener("click", function () { add(); toast("Added to your bag", "cart.html"); });
   $("#buynow").addEventListener("click", function () { add(); location.href = "cart.html"; });
   paint();
+
+  /* floating video: hide or unmute */
+  var fv = $("#fvid"), fvv = $("#fvid video");
+  $("#fvx").addEventListener("click", function () { fvv.pause(); fv.hidden = true; });
+  $("#fvs").addEventListener("click", function () { fvv.muted = !fvv.muted; this.textContent = fvv.muted ? "Sound" : "Mute"; if (fvv.paused) fvv.play(); });
+
+  /* UGC row: 4 videos, placeholder clip until the real ones land; play only on screen */
+  var row = $("#ugc-row");
+  row.innerHTML = [1, 2, 3, 4].map(function (n) { return '<div class="vtile"><video muted loop playsinline preload="none" poster="assets/hero-mobile.jpg" data-src="assets/hero-mobile.mp4" aria-label="Customer video ' + n + '"></video><small>UGC video ' + n + "</small></div>"; }).join("");
+  var vo = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.getAttribute("data-src"); v.play().catch(function () {}); } else v.pause(); }); }, { threshold: .25 }) : null;
+  row.querySelectorAll("video").forEach(function (v) { if (vo) vo.observe(v); else v.src = v.getAttribute("data-src"); });
+
+  /* Pair it with Relax: preview switcher between layouts A, B and C */
+  function pickPair(k) {
+    document.querySelectorAll("[data-pair]").forEach(function (sec) { sec.hidden = sec.getAttribute("data-pair") !== k; });
+    document.querySelectorAll("#pair-pick button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-p") === k)); });
+  }
+  document.querySelectorAll("#pair-pick button").forEach(function (b) { b.addEventListener("click", function () { pickPair(b.getAttribute("data-p")); }); });
+  var qp = (location.search.match(/pair=([abc])/) || [])[1]; pickPair(qp || "a");
 
   /* sticky bar on mobile once the main buttons scroll away */
   var sbar = $("#sbar");
