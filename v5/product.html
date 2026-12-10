@@ -55,9 +55,10 @@
 .qty span { min-width: 30px; text-align: center; font-family: var(--head); font-weight: 900; font-size: 22px; }
 .cta-row .chunk { width: 100%; }
 .note { margin-top: 12px; font-family: var(--head); font-weight: 800; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
-.mk { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.mk { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+.mk > span { grid-column: 1 / -1; }
 .mk > span { font-family: var(--head); font-weight: 900; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }
-.mk a, .mk div { height: 46px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: var(--white); border: 2px solid var(--ink); border-radius: 10px; text-decoration: none; }
+.mk a, .mk div { height: 50px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 8px; background: var(--white); border: 2px solid var(--ink); border-radius: 10px; text-decoration: none; }
 .mk img { height: 24px; width: auto; } .mk .fk { font-family: Georgia, serif; font-style: italic; font-weight: 700; color: #2874F0; }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 26px 0; }
 .stats div { text-align: center; padding: 14px 6px; border: 3px solid var(--ink); border-radius: 14px; background: var(--cream); }
@@ -94,8 +95,6 @@
 /* ============ faq (cream) ============ */
 .faq { padding: 100px 0 110px; border-top: 4px solid var(--ink); }
 .faq .acc { max-width: 880px; margin: 0 auto; }
-/* ============ pair (shared) ============ */
-.pair { color: var(--cream); padding: 90px 0 100px; border-top: 4px solid var(--ink); }
 /* sticky buy bar on mobile */
 .sbar { position: fixed; z-index: 90; left: 0; right: 0; bottom: 0; display: none; gap: 10px; align-items: center; padding: 10px 14px; background: var(--cream); border-top: 3px solid var(--ink); transform: translateY(110%); transition: transform .4s var(--pop); }
 .sbar.show { transform: none; } .sbar .p { font-family: var(--head); font-weight: 900; font-size: 24px; flex: 1; } .sbar .p small { display: block; font-size: 12px; letter-spacing: .1em; opacity: .7; }
@@ -110,13 +109,14 @@
 }
 /* ============ floating video, left of the product image ============ */
 .gal { position: sticky; }
-.fvid { position: absolute; z-index: 3; left: -20px; top: 56%; width: 128px; aspect-ratio: 9/16; margin: 0; border: 3px solid var(--ink); border-radius: 18px; overflow: hidden; background: var(--ink); animation: fbob 5s ease-in-out infinite; }
+.fvid { position: absolute; z-index: 3; left: -20px; top: 24px; width: 128px; aspect-ratio: 9/16; margin: 0; border: 3px solid var(--ink); border-radius: 18px; overflow: hidden; background: var(--ink); animation: fbob 5s ease-in-out infinite; }
 .fvid video { width: 100%; height: 100%; object-fit: cover; }
 .fvid button { position: absolute; border: 2px solid var(--ink); background: var(--cream); font-family: var(--head); font-weight: 900; cursor: pointer; }
 .fvid .fx { top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%; font-size: 12px; line-height: 1; padding: 0; }
 .fvid .fs { left: 6px; bottom: 6px; border-radius: 999px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 2px 8px; }
 @keyframes fbob { 50% { transform: translateY(-10px) rotate(-2deg); } }
-.mk .wm { font-family: var(--head); font-weight: 900; font-size: 20px; }
+.mk .wm { font-family: var(--head); font-weight: 900; font-size: 19px; }
+.mk .fk { font-size: 17px; } .mk a img { height: 22px; }
 /* ============ UGC (red) ============ */
 .ugc { background: var(--red); color: var(--cream); padding: 100px 0 110px; border-top: 4px solid var(--ink); }
 .ugc .lead { text-align: center; font-size: 20px; margin: -28px auto 40px; max-width: 46ch; }
@@ -125,41 +125,16 @@
 .vtile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .vtile small { position: absolute; left: 12px; bottom: 12px; font-family: var(--head); font-weight: 800; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; background: var(--ink); color: var(--cream); border-radius: 999px; padding: 3px 10px; }
 .ugc .cta { text-align: center; margin-top: 40px; }
-/* ============ pair it with Relax: options ============ */
-.pick { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 12px; background: var(--ink); color: var(--cream); border-top: 4px solid var(--ink); font-family: var(--head); font-weight: 900; text-transform: uppercase; letter-spacing: .08em; font-size: 14px; }
-.pick button { font: inherit; border: 2px solid var(--cream); background: none; color: var(--cream); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
-.pick button[aria-pressed="true"] { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
-.pair .ph { display: grid; place-items: center; text-align: center; aspect-ratio: 4/5; border: 3px dashed rgba(255,232,162,.7); border-radius: 16px; font-family: var(--head); font-weight: 900; font-size: 16px; letter-spacing: .14em; text-transform: uppercase; color: var(--cream); }
-/* A */
-.pair-a { background: var(--maroon); }
-.duo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; max-width: 900px; margin: 0 auto; }
-.dcard { border: 4px solid var(--ink); border-radius: 26px; padding: 24px; text-align: center; }
-.dcard.reset { background: var(--green); } .dcard.relax { background: var(--maroon-d); }
-.dcard img, .dcard .ph { height: 260px; width: auto; margin: 0 auto 16px; } .dcard .ph { width: 208px; }
-.dcard h3 { font-size: 36px; } .dcard p { font-size: 17px; margin-top: 4px; }
-.plus { font-family: var(--head); font-weight: 900; font-size: 80px; color: var(--yellow); line-height: 1; }
-.duo-buy { display: flex; justify-content: center; align-items: center; gap: 22px; flex-wrap: wrap; margin-top: 36px; }
-.duo-buy .dp { font-family: var(--head); font-weight: 900; font-size: 28px; text-transform: uppercase; } .duo-buy .dp b { color: var(--yellow); }
-/* B */
-.pair-b { background: var(--cream); color: var(--ink); padding: 60px 0; }
-.addon { display: grid; grid-template-columns: 140px 1fr auto; gap: 28px; align-items: center; max-width: 900px; margin: 0 auto; background: var(--maroon); color: var(--cream); border: 4px solid var(--ink); border-radius: 26px; padding: 18px 28px 18px 18px; }
-.addon h3 { font-size: clamp(34px, 3.4vw, 48px); } .addon p { font-size: 17px; margin-top: 6px; }
-.addon .ab { display: grid; justify-items: end; gap: 10px; } .addon .pr { font-family: var(--head); font-weight: 900; font-size: 30px; }
-/* C */
-.pair-c { background: var(--ink); }
-.dn { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.dn-c { display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: center; border: 4px solid var(--cream); border-radius: 26px; padding: 18px; text-decoration: none; color: var(--cream); transition: transform .35s var(--pop); }
-.dn-c:hover { transform: translateY(-6px) rotate(-1deg); }
-.dn-c.day { background: var(--green); } .dn-c.night { background: var(--maroon); }
-.dn-c img { border-radius: 14px; border: 3px solid var(--ink); aspect-ratio: 4/5; object-fit: cover; }
-.dn-c .tm { display: inline-block; font-family: var(--head); font-weight: 900; font-size: 14px; letter-spacing: .14em; background: var(--yellow); color: var(--ink); border-radius: 999px; padding: 2px 12px; }
-.dn-c h3 { font-size: clamp(48px, 5vw, 76px); margin: 8px 0 4px; } .dn-c p { font-size: 17px; }
+/* ============ banner slot ============ */
+.bslot { background: var(--cream) var(--dotk) 0 0 / 26px 26px; padding: 80px 0; border-top: 4px solid var(--ink); }
+.fbox.ph { aspect-ratio: 3/1; border: 4px solid var(--ink); border-radius: 30px; background: var(--white); display: grid; place-content: center; text-align: center; gap: 6px; }
+.fbox.ph span { font-family: var(--head); font-weight: 900; font-size: clamp(40px, 5vw, 76px); text-transform: uppercase; line-height: 1; }
+.fbox.ph small { font-family: var(--head); font-weight: 800; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
 @media (max-width: 960px) {
-  .fvid { left: 8px; top: auto; bottom: 84px; width: 78px; border-radius: 14px; }
+  .mk { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fvid { left: 8px; top: 8px; width: 72px; border-radius: 12px; }
   .vrow { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; } .vtile { flex: 0 0 62%; scroll-snap-align: center; }
-  .duo { grid-template-columns: 1fr; } .plus { text-align: center; } .dcard img, .dcard .ph { height: 200px; } .dcard .ph { width: 160px; }
-  .addon { grid-template-columns: 90px 1fr; padding: 14px; } .addon .ab { grid-column: 1 / -1; grid-template-columns: 1fr auto; align-items: center; }
-  .dn { grid-template-columns: 1fr; } .dn-c { grid-template-columns: 120px 1fr; }
+  .bslot { padding: 48px 0; } .fbox.ph { aspect-ratio: 4/5; }
 }
 </style>
 </head>
@@ -296,43 +271,8 @@
   </div>
 </section>
 
-<!-- PAIR IT WITH RELAX: three layouts to choose from. Preview only: ?pair=a, ?pair=b or ?pair=c, or use the switcher. -->
-<div class="pick" id="pair-pick" aria-label="Preview: choose a Pair it with Relax layout"><span>Pair it with Relax · layout</span><button type="button" data-p="a">A · Two jars</button><button type="button" data-p="b">B · Add it on</button><button type="button" data-p="c">C · Day &amp; night</button></div>
-
-<!-- A: two products side by side with one combined price -->
-<section class="pair pair-a" data-pair="a">
-  <div class="wrap">
-    <h2 class="sec-h">Better together</h2>
-    <div class="duo">
-      <div class="dcard reset"><img src="assets/spin/j04.webp" alt="Herbal Inhaler"><h3>Herbal Inhaler</h3><p>For the loud hours.</p></div>
-      <span class="plus" aria-hidden="true">+</span>
-      <div class="dcard relax"><div class="ph">Lotion packshot</div><h3>Magnesium Body Lotion</h3><p>For when the day is done.</p></div>
-    </div>
-    <div class="duo-buy"><p class="dp">Reset + Relax <b>₹—</b></p><a class="chunk big" href="cart.html">Add both to cart</a></div>
-  </div>
-</section>
-
-<!-- B: a slim add-on strip, like a checkout upsell -->
-<section class="pair pair-b" data-pair="b" hidden>
-  <div class="wrap">
-    <div class="addon">
-      <div class="ph">Lotion packshot</div>
-      <div class="at"><h3>Pair it with Relax</h3><p>Magnesium Body Lotion. Rub it in. Slow it down.</p></div>
-      <div class="ab"><span class="pr">₹—</span><button class="chunk" type="button">+ Add</button></div>
-    </div>
-  </div>
-</section>
-
-<!-- C: day and night, Reset for the loud hours and Relax for after -->
-<section class="pair pair-c" data-pair="c" hidden>
-  <div class="wrap">
-    <h2 class="sec-h">Your day, sorted</h2>
-    <div class="dn">
-      <a class="dn-c day" href="product.html"><img src="assets/illo-reset.webp" alt=""><div><span class="tm">4 PM</span><h3>Reset</h3><p>Herbal Inhaler. Foggy to sharp.</p></div></a>
-      <a class="dn-c night" href="index.html#shop"><img src="assets/illo-relax.webp" alt=""><div><span class="tm">11 PM</span><h3>Relax</h3><p>Magnesium Body Lotion. Wired to calm.</p></div></a>
-    </div>
-  </div>
-</section>
+<!-- BANNER: replaces the Pair it with Relax block -->
+<section class="bslot" aria-label="Banner slot"><div class="wrap"><div class="fbox ph"><span>Banner</span><small>1920 × 640 desktop · 1080 × 1350 mobile</small></div></div></section>
 </main>
 
 <footer class="foot">
@@ -426,14 +366,6 @@
   row.innerHTML = [1, 2, 3, 4].map(function (n) { return '<div class="vtile"><video muted loop playsinline preload="none" poster="assets/hero-mobile.jpg" data-src="assets/hero-mobile.mp4" aria-label="Customer video ' + n + '"></video><small>UGC video ' + n + "</small></div>"; }).join("");
   var vo = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.getAttribute("data-src"); v.play().catch(function () {}); } else v.pause(); }); }, { threshold: .25 }) : null;
   row.querySelectorAll("video").forEach(function (v) { if (vo) vo.observe(v); else v.src = v.getAttribute("data-src"); });
-
-  /* Pair it with Relax: preview switcher between layouts A, B and C */
-  function pickPair(k) {
-    document.querySelectorAll("[data-pair]").forEach(function (sec) { sec.hidden = sec.getAttribute("data-pair") !== k; });
-    document.querySelectorAll("#pair-pick button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-p") === k)); });
-  }
-  document.querySelectorAll("#pair-pick button").forEach(function (b) { b.addEventListener("click", function () { pickPair(b.getAttribute("data-p")); }); });
-  var qp = (location.search.match(/pair=([abc])/) || [])[1]; pickPair(qp || "a");
 
   /* sticky bar on mobile once the main buttons scroll away */
   var sbar = $("#sbar");

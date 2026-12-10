@@ -134,14 +134,6 @@ button, input { font: inherit; color: inherit; }
 .fbox.ph span { font-family: var(--head); font-weight: 900; font-size: clamp(40px, 5vw, 76px); text-transform: uppercase; line-height: 1; }
 .fbox.ph small { font-family: var(--head); font-weight: 800; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
 
-/* ============ video rows: 4 plain 9:16 videos, no frame (Banner 1, Banner 2, On the trail) ============ */
-.vrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; width: min(1240px, 100% - 48px); margin: 0 auto; }
-.ugc .vrow { margin-top: 48px; }
-.vtile { position: relative; aspect-ratio: 9/16; border-radius: 20px; overflow: hidden; background: var(--ink); transition: transform .35s var(--pop); }
-.vtile:hover { transform: translateY(-6px) rotate(-1deg); }
-.vtile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.vtile small { position: absolute; left: 12px; bottom: 12px; font-family: var(--head); font-weight: 800; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; background: var(--ink); color: var(--cream); border-radius: 999px; padding: 3px 10px; }
-
 /* ============ PRODUCTS: mood cards with illustrations (ink) ============ */
 .shop { background: var(--ink); color: var(--cream); padding: 120px 0 140px; border-top: 4px solid var(--ink); overflow: hidden; }
 .shop .sec-h { margin-bottom: 56px; } .shop .sec-h span { color: var(--yellow); }
@@ -173,16 +165,24 @@ button, input { font: inherit; color: inherit; }
 .vol { font-family: var(--head); font-weight: 900; font-size: 22px; text-transform: uppercase; letter-spacing: .08em; background: var(--cream); color: var(--ink); border: 3px solid var(--ink); border-radius: 999px; padding: 6px 18px; }
 /* v4 layout: product in the middle of the rings, neighbours peek left and right, a small box in the lower third */
 .stg { position: absolute; inset: 0; }
-.stg .rings { position: absolute; left: 50%; top: 40%; width: 150vmax; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, var(--cc) 0 17%, transparent 17.2%), repeating-radial-gradient(circle, var(--sm) 0 3.2%, var(--sd) 3.2% 3.5%); animation: ringturn 40s linear infinite; pointer-events: none; }
+.stg .rings { position: absolute; left: 50%; top: 46%; width: 150vmax; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, var(--cc) 0 17%, transparent 17.2%), repeating-radial-gradient(circle, var(--sm) 0 3.2%, var(--sd) 3.2% 3.5%); animation: ringturn 40s linear infinite; pointer-events: none; }
 .stg .rings::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: url(assets/halftone.png) center/48% repeat; opacity: .1; }
 @keyframes ringturn { to { transform: translate(-50%, -50%) rotate(360deg); } }
+/* compact info bar under the orbit */
+.shelf .lower { width: min(860px, calc(100% - 32px)); bottom: 22px; }
+.shelf .sinfo { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 22px; text-align: left; padding: 12px 20px; }
+.shelf .sinfo h2 { grid-column: 1; font-size: clamp(26px, 2.4vw, 34px); }
+.shelf .sinfo .desc { grid-column: 1; margin: 0; font-size: 15px; max-width: none; }
+.shelf .sinfo .price { grid-column: 2; grid-row: 1; text-align: right; font-size: 26px; }
+.shelf .sinfo .acts { grid-column: 2; grid-row: 2; margin: 4px 0 0; justify-content: flex-end; flex-wrap: nowrap; }
+.shelf .sinfo .acts:first-child, .shelf .sinfo h2 + .desc + .acts { grid-row: 1 / span 2; }
 /* orbit: products sit on a tilted 3D ring; the chosen one swings round to the front */
-.orbit { position: absolute; z-index: 2; left: 50%; top: 40%; width: 0; height: 0; touch-action: pan-y; }
-.oi { position: absolute; left: 0; top: 0; width: min(40vh, 380px); aspect-ratio: 560/760; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 50%; will-change: transform, opacity; }
+.orbit { position: absolute; z-index: 2; left: 50%; top: 46%; width: 0; height: 0; touch-action: pan-y; }
+.oi { position: absolute; left: 0; top: 0; height: min(50vh, 460px); aspect-ratio: 560/760; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 50%; will-change: transform, opacity; }
 .oi img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .oi .sh { position: absolute; left: 14%; right: 14%; bottom: -5%; height: 8%; border-radius: 50%; background: rgba(8,0,11,.28); filter: blur(6px); z-index: -1; }
 .orbit.drag .oi { cursor: grabbing; }
-.hint3d { position: absolute; z-index: 3; left: 50%; top: calc(40% + min(25vh, 240px)); transform: translateX(-50%); font-family: var(--head); font-weight: 900; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; background: var(--ink); color: var(--cream); padding: 4px 12px; border-radius: 999px; }
+.hint3d { position: absolute; z-index: 3; left: 50%; top: calc(46% + min(25vh, 230px) + 6px); transform: translateX(-50%); font-family: var(--head); font-weight: 900; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; background: var(--ink); color: var(--cream); padding: 4px 12px; border-radius: 999px; }
 .lower { position: absolute; z-index: 4; left: 50%; bottom: 26px; transform: translateX(-50%); width: min(560px, calc(100% - 32px)); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; }
 .lower .arr { width: 50px; height: 50px; border-radius: 50%; border: 3px solid var(--cream); background: none; color: var(--cream); font-family: var(--head); font-weight: 900; font-size: 22px; cursor: pointer; }
 .lower .arr:hover:not(:disabled) { background: var(--cream); color: var(--ink); } .lower .arr:disabled { opacity: .3; cursor: default; }
@@ -201,28 +201,28 @@ button, input { font: inherit; color: inherit; }
 
 /* ============ UGC (red) ============ */
 .ugc { background: var(--red); color: var(--cream); padding: 110px 0 120px; border-top: 4px solid var(--ink); overflow: hidden; }
-.urow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; width: min(1320px, 100% - 32px); margin: 48px auto 0; }
+.urow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; width: min(1240px, 100% - 48px); margin: 48px auto 0; }
 .utile { aspect-ratio: 9/16; border-radius: 14px; background: var(--maroon); border: 3px solid var(--ink); display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; transition: transform .35s var(--pop); }
-.utile:hover { transform: rotate(-2deg) scale(1.03); }
 .utile .play { width: 60px; height: 60px; border-radius: 50%; background: var(--yellow); border: 3px solid var(--ink); display: grid; place-items: center; }
 .utile small { font-family: var(--head); font-weight: 800; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
 .ugc .cta { text-align: center; margin-top: 40px; }
 
 /* ============ GAME (green) ============ */
-.game-sec { background: var(--green); color: var(--cream); padding: 110px 0 120px; border-top: 4px solid var(--ink); overflow: hidden; }
-.game-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
-.game-head h2 { font-size: clamp(64px, 9vw, 140px); }
+.game-sec { background: var(--green); color: var(--cream); border-top: 4px solid var(--ink); overflow: hidden; }
+/* the game is the whole section: no box around it */
+.game { position: relative; height: max(620px, 100vh); height: max(620px, 100svh); cursor: pointer; outline: none; touch-action: manipulation; user-select: none; -webkit-user-select: none; color: var(--cream); }
+.game canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.game-head { position: absolute; z-index: 2; left: 0; right: 0; top: 48px; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; pointer-events: none; }
+.game-head h2 { font-size: clamp(56px, 8vw, 130px); }
 .game-head p { max-width: 34ch; font-size: 20px; }
-.game { position: relative; height: 480px; border: 4px solid var(--ink); border-radius: 28px; overflow: hidden; cursor: pointer; outline: none; touch-action: manipulation; user-select: none; -webkit-user-select: none; background: var(--yellow); color: var(--ink); }
-.game canvas { width: 100%; height: 100%; }
-.hud { position: absolute; top: 14px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
-.hud .score { font-family: var(--head); font-weight: 900; font-size: 56px; line-height: 1; color: var(--white); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; }
+.hud { position: absolute; z-index: 2; top: 200px; left: max(24px, calc((100vw - 1240px) / 2)); right: max(24px, calc((100vw - 1240px) / 2)); display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+.hud .score { font-family: var(--head); font-weight: 900; font-size: 64px; line-height: 1; color: var(--yellow); }
 .hud .slow { font-family: var(--head); font-weight: 900; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; background: var(--ink); color: var(--yellow); border-radius: 999px; padding: 5px 14px; visibility: hidden; }
-.bestl { font-family: var(--head); font-weight: 800; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; background: var(--white); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 12px; }
-.g-over { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; text-align: center; padding: 24px; background: rgba(255, 232, 162, .9); }
-.g-over .box { display: grid; justify-items: center; gap: 12px; }
-.g-over img { width: 110px; animation: bob 3s ease-in-out infinite; }
-.g-over h3 { font-size: clamp(44px, 5vw, 72px); color: var(--green); }
+.bestl { font-family: var(--head); font-weight: 800; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; background: var(--cream); color: var(--ink); border-radius: 999px; padding: 4px 12px; }
+.g-over { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; text-align: center; padding: 24px; }
+.g-over .box { display: grid; justify-items: center; gap: 12px; margin-top: 120px; }
+.g-over img { width: 120px; }
+.g-over h3 { font-size: clamp(44px, 5vw, 72px); color: var(--yellow); }
 .g-over p { font-size: 19px; }
 .g-over .row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
 
@@ -240,7 +240,10 @@ button, input { font: inherit; color: inherit; }
 .mkt img { height: 34px; width: auto; }
 .mkt .fkw { display: flex; align-items: center; gap: 10px; }
 .mkt.nolink { cursor: default; } .mkt.nolink:hover { transform: none; }
-.mkts { gap: 10px; } .mkt { height: 64px; }
+.mkts { gap: 10px; } .mkt { height: 64px; justify-content: flex-start; }
+.mkt > :first-child { flex: 0 0 170px; display: flex; align-items: center; height: 100%; }
+.mkt > :last-child { margin-left: auto; }
+.mkt img { height: 30px; } .mkt .fkw img { height: 30px !important; } .mkt .fk { font-size: 26px; }
 /* typeset stand-ins until the official Instamart and Zepto logo files are added */
 .mkt .wm { font-family: var(--head); font-weight: 900; font-size: 30px; letter-spacing: 0; text-transform: none; line-height: 1; }
 .mkt .fk { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 32px; text-transform: none; letter-spacing: 0; color: #2874F0; }
@@ -300,12 +303,7 @@ button, input { font: inherit; color: inherit; }
 .crew .x:hover { background: var(--ink); }
 
 /* reveal */
-/* reveal: each block opens out of the Yadom four-point star (✦), then the star grows until it covers the block */
-[data-rv] { --s0: polygon(50% 46%, 51% 49%, 54% 50%, 51% 51%, 50% 54%, 49% 51%, 46% 50%, 49% 49%);
-  clip-path: var(--s0); opacity: 0; transform: rotate(-8deg) scale(.9);
-  transition: clip-path .95s cubic-bezier(.6, 0, .2, 1), opacity .25s ease, transform .9s var(--pop); transition-delay: calc(var(--i, 0) * 110ms); }
-[data-rv].in { clip-path: polygon(50% -160%, 125% -25%, 260% 50%, 125% 125%, 50% 260%, -25% 125%, -160% 50%, -25% -25%); opacity: 1; transform: none; }
-[data-rv].done { clip-path: none; }
+/* reveal: none. Sections simply appear. */
 
 /* halftone corners: .dots.k black (light sections), .dots.y yellow (red / black / maroon sections) */
 .has-dots { position: relative; } .has-dots > :not(.dots):not(.vbox):not(#stickers):not(.hero-cue) { position: relative; z-index: 1; }
@@ -331,14 +329,14 @@ button, input { font: inherit; color: inherit; }
   .shop { padding: 80px 0 90px; } .shop .sec-h { margin-bottom: 36px; }
   .cards { grid-template-columns: 1fr; width: min(520px, 100% - 32px); gap: 24px; }
   .shelf { overflow-y: auto; } .shelf .top { position: sticky; padding: 14px; grid-template-columns: auto 1fr; } .shelf .top .r { display: none; } .sundial { justify-self: end; } .sundial img { width: 58px; }
-  .shelf { overflow: hidden; } .stg .rings, .orbit { top: 36%; } .oi { width: min(30vh, 52vw); }
-  .hint3d { top: calc(36% + 17vh); } .shelf .shint { display: none; }
+  .shelf { overflow: hidden; } .stg .rings, .orbit { top: 40%; } .oi { height: min(36vh, 68vw); }
+  .hint3d { top: calc(40% + min(18vh, 34vw) + 4px); } .shelf .shint { display: none; }
   .lower { bottom: 16px; gap: 8px; } .lower .arr { width: 40px; height: 40px; font-size: 18px; } .sinfo { padding: 12px 12px 14px; } .sinfo .desc { font-size: 14px; } .sinfo .acts { flex-wrap: nowrap; gap: 8px; } .sinfo .acts .chunk { padding: 8px 10px; font-size: 13px; white-space: nowrap; }
-  .sinfo .desc { font-size: 17px; }
+  .shelf .sinfo { display: block; text-align: center; } .shelf .sinfo h2 { font-size: 26px; } .shelf .sinfo .desc { font-size: 14px; margin: 4px auto 6px; } .shelf .sinfo .price { text-align: center; font-size: 22px; } .shelf .sinfo .acts { justify-content: center; margin-top: 8px; }
   .ugc, .game-sec, .reviews { padding: 76px 0 84px; }
-  .vrow { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 0 16px 8px; width: 100%; }
-  .vtile { flex: 0 0 62%; scroll-snap-align: center; }
-  .game { height: 420px; }
+  .urow { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 0 16px 8px; width: 100%; }
+  .utile { flex: 0 0 62%; scroll-snap-align: center; }
+  .game { height: max(560px, 92svh); } .game-head { top: 28px; } .game-head p { font-size: 16px; } .hud { top: 150px; }
   .offer { padding: 56px 0; } .offer .fbox { grid-template-columns: 1fr; }
   .story { padding-top: 80px; } .story-grid { grid-template-columns: 1fr; gap: 0; } .story .txt { padding-bottom: 40px; } .story-illo { aspect-ratio: 4/3; margin-bottom: 60px; }
   .fpanel { grid-template-columns: 1fr; padding: 32px 22px; border-radius: 24px; }
@@ -352,7 +350,7 @@ button, input { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   [data-rv], .roll .ln { opacity: 1 !important; transform: rotate(-4deg) !important; }
-  [data-rv] { transform: none !important; clip-path: none !important; }
+  [data-rv] { transform: none !important; }
 }
 
 /* ===== main-site look: Backyard Black headings + the fine black dot texture ===== */
@@ -434,7 +432,7 @@ button, input { font: inherit; color: inherit; }
 </section>
 
 <!-- SLOT · Banner 1 -->
-<section class="bslot cream" aria-label="Banner 1 videos"><div class="vrow" data-vrow="Banner 1"></div></section>
+<section class="bslot cream" aria-label="Banner slot 1"><div class="wrap"><div class="fbox ph"><span>Banner 1</span><small>1920 × 640 desktop · 1080 × 1350 mobile</small></div></div></section>
 
 <!-- 04 · Products: mood cards → tap opens the shelf -->
 <section class="shop has-dots" id="shop" aria-labelledby="shop-title"><div class="dots y" aria-hidden="true"></div>
@@ -445,24 +443,22 @@ button, input { font: inherit; color: inherit; }
 <div class="strip y" aria-hidden="true"><div class="tick" data-tick="Pick your mood|Reset|Relax|Foggy to sharp|Wired to calm"></div></div>
 
 <!-- SLOT · Banner 2 -->
-<section class="bslot yellow ht" aria-label="Banner 2 videos"><div class="vrow" data-vrow="Banner 2"></div></section>
+<section class="bslot yellow ht" aria-label="Banner slot 2"><div class="wrap"><div class="fbox ph"><span>Banner 2</span><small>1920 × 640 desktop · 1080 × 1350 mobile</small></div></div></section>
 
 <!-- 05 · UGC -->
 <section class="ugc has-dots" id="trail" aria-labelledby="ugc-title"><div class="dots y" aria-hidden="true"></div>
   <h2 class="sec-h" id="ugc-title" data-rv>On the trail</h2>
-  <div class="vrow" data-vrow="Trail"></div>
+  <div class="urow" id="urow"></div>
   <div class="cta"><a class="chunk cream big" href="https://www.instagram.com/yadom_life" target="_blank" rel="noopener">Follow @yadom_life</a></div>
 </section>
 
 <!-- 06 · Sun game (green) -->
 <section class="game-sec" id="sun-game" aria-labelledby="game-title">
-  <div class="wrap">
-    <div class="game-head"><h2 id="game-title" data-rv>Keep the Sun up.</h2><p data-rv style="--i:1">Dodge the city noise. Grab the jars. Tap, click or hit space to fly.</p></div>
-    <div class="game" id="game" tabindex="0" role="application" aria-label="Keep the Sun up. Press space or tap to fly." data-rv>
-      <canvas id="game-canvas"></canvas>
-      <div class="hud"><span class="score" id="g-score">0</span><span class="slow" id="g-slow">Tortoise mode · slow-mo</span><span class="bestl">Best <b id="g-best">0</b></span></div>
-      <div class="g-over" id="g-over"><div class="box"><img src="assets/sun.png" alt=""><h3 id="g-title">Keep the Sun up</h3><p id="g-sub">Tap or press space to start</p><div class="row" id="g-actions"><button class="chunk big" type="button" id="g-play">Play</button></div></div></div>
-    </div>
+  <div class="game" id="game" tabindex="0" role="application" aria-label="Keep the Sun up. Press space or tap to fly.">
+    <canvas id="game-canvas"></canvas>
+    <div class="wrap game-head"><h2 id="game-title">Keep the Sun up.</h2><p>Dodge the city noise. Grab the jars. Tap, click or hit space to fly.</p></div>
+    <div class="hud"><span class="score" id="g-score">0</span><span class="slow" id="g-slow">Tortoise mode · slow-mo</span><span class="bestl">Best <b id="g-best">0</b></span></div>
+    <div class="g-over" id="g-over"><div class="box"><img src="assets/sun.png" alt=""><h3 id="g-title">Ready?</h3><p id="g-sub">Tap or press space to start</p><div class="row" id="g-actions"><button class="chunk big" type="button" id="g-play">Play</button></div></div></div>
   </div>
 </section>
 
@@ -475,9 +471,9 @@ button, input { font: inherit; color: inherit; }
     <div><h3>Also available on Amazon, Flipkart and your instant delivery apps.</h3><p>Same jar, same ritual. Pick the checkout you like.</p></div>
     <div class="mkts">
       <div class="mkt nolink"><span class="wm im">Instamart</span><span>Search "Yadom"</span></div>
-      <div class="mkt nolink"><img src="assets/logos/Blinkit-yellow-rounded.svg" alt="Blinkit" style="height:52px"><span>Search "Yadom"</span></div>
+      <div class="mkt nolink"><span><img src="assets/logos/Blinkit-yellow-rounded.svg" alt="Blinkit" style="height:42px"></span><span>Search "Yadom"</span></div>
       <div class="mkt nolink"><span class="wm zp">Zepto</span><span>Search "Yadom"</span></div>
-      <a class="mkt" href="https://www.amazon.in/dp/B0HCZZ3QWS" target="_blank" rel="noopener" aria-label="Buy on Amazon"><img src="assets/logos/Amazon_logo.svg" alt="Amazon"><span>Shop →</span></a>
+      <a class="mkt" href="https://www.amazon.in/dp/B0HCZZ3QWS" target="_blank" rel="noopener" aria-label="Buy on Amazon"><span><img src="assets/logos/Amazon_logo.svg" alt="Amazon" style="margin-top:8px"></span><span>Shop →</span></a>
       <a class="mkt" href="https://www.flipkart.com/yadom-life-herbal-inhaler-traditional-ingredients/p/itmf14f4c55a8411?pid=BPRHPY2FRZKMQS2X" target="_blank" rel="noopener" aria-label="Buy on Flipkart"><span class="fkw"><img src="https://yadomlife.shop/cdn/shop/t/26/assets/flipkart-icon.png?v=93571262514874486311795702804" alt="" style="height:40px"><span class="fk">Flipkart</span></span><span>Shop →</span></a>
     </div>
   </div></div>
@@ -812,15 +808,10 @@ $$("[data-shelf]").forEach(function (a) { a.addEventListener("click", function (
 /* cart badge from the shared bag (product + cart pages) */
 (function () { try { var n = (JSON.parse(localStorage.getItem("ydm_cart_v1")) || []).reduce(function (a, i) { return a + i.qty; }, 0); $$(".cart-n").forEach(function (el) { el.textContent = n; }); } catch (e) {} })();
 
-/* ---------- video rows: 4 videos each; placeholder clip until the real ones land; play only on screen ---------- */
-var vidObs = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting && !reduce) { if (!v.src) v.src = v.getAttribute("data-src"); v.play().catch(function () {}); } else v.pause(); }); }, { threshold: .25 }) : null;
-$$("[data-vrow]").forEach(function (row) {
-  var name = row.getAttribute("data-vrow");
-  row.innerHTML = [1, 2, 3, 4].map(function (n, i) {
-    return '<div class="vtile" data-rv style="--i:' + i + '"><video muted loop playsinline preload="none" poster="assets/hero-mobile.jpg" data-src="assets/hero-mobile.mp4" aria-label="' + name + ' video ' + n + '"></video><small>' + name + " · video " + n + "</small></div>";
-  }).join("");
-  $$("video", row).forEach(function (v) { if (vidObs) vidObs.observe(v); else v.src = v.getAttribute("data-src"); });
-});
+/* ---------- UGC: 4 upload slots, no animation ---------- */
+$("#urow").innerHTML = [1, 2, 3, 4].map(function (n) {
+  return '<div class="utile"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#08000B"/></svg></span><small>UGC video ' + n + " · 9:16</small></div>";
+}).join("");
 
 /* ---------- story words ---------- */
 var storyWords = [];
@@ -908,7 +899,7 @@ if ("IntersectionObserver" in window && !reduce) {
     return { label: label, x: x, y: y, w: w, h: h, ph: Math.random() * 6.3, amp: 6 + Math.random() * 10, passed: false };
   }
   function spawn() {
-    var top = 40, bottom = H - ground - 30, lane = M.gap, x = W + 20;
+    var top = Math.min(230, H * .3), bottom = H - ground - 90, lane = M.gap, x = W + 20;  /* keep clear of the heading and the hills */
     var pick = function () { return NOISE[(Math.random() * NOISE.length) | 0]; };
     var gy = top + 40 + Math.random() * (bottom - top - lane - 80);  /* top of the clear lane */
     if (gy - top > 50) cols.push(bubble(pick(), top + Math.random() * (gy - top - 46), x));
@@ -934,8 +925,8 @@ if ("IntersectionObserver" in window && !reduce) {
   }
   function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
   function draw() {
-    ctx.fillStyle = C.yellow; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = "rgba(8,0,11,.08)"; for (var y = 12; y < H; y += 24) for (var x = 12 - ((t * 20) % 24); x < W; x += 24) { ctx.beginPath(); ctx.arc(x, y, 1.5, 0, 6.3); ctx.fill(); }
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(255,232,162,.10)"; for (var y = 12; y < H; y += 24) for (var x = 12 - ((t * 20) % 24); x < W; x += 24) { ctx.beginPath(); ctx.arc(x, y, 1.5, 0, 6.3); ctx.fill(); }
     ctx.fillStyle = C.cream; ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, H);
     for (var hx = 0; hx <= W + 40; hx += 40) ctx.lineTo(hx, H - ground - 40 - Math.sin((hx + t * 40) / 90) * 26);
     ctx.lineTo(W, H); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -952,11 +943,10 @@ if ("IntersectionObserver" in window && !reduce) {
       var x = Math.round(it.x), y = Math.round(it.y);
       if (it.k === "jar") { if (JARS) ctx.drawImage(JARS, x - 16, y - 24, 32, 48); } else if (TORT.complete && TORT.naturalWidth) ctx.drawImage(TORT, x - 24, y - 14, 48, 28);
     });
-    ctx.fillStyle = M.col; ctx.fillRect(0, H - ground, W, ground); ctx.fillStyle = C.ink; ctx.fillRect(0, H - ground, W, 4);
+    ctx.fillStyle = C.greenD; ctx.fillRect(0, H - ground, W, ground); ctx.fillStyle = C.ink; ctx.fillRect(0, H - ground, W, 4);
     ctx.fillStyle = "rgba(247,245,245,.35)"; for (var gx = -((t * M.speed) % 30); gx < W; gx += 30) ctx.fillRect(gx, H - ground + 14, 14, 4);
     var s = sun || { x: Math.max(90, W * .22), y: H * .42, vy: 0, r: 26 };
-    ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(Math.max(-.5, Math.min(.8, s.vy / 900)));
-        ctx.rotate(t * M.spin * .3);
+    ctx.save(); ctx.translate(Math.round(s.x), Math.round(s.y));
     if (SUN.complete && SUN.naturalWidth) ctx.drawImage(SUN, -s.r * 1.8, -s.r * 1.8, s.r * 3.6, s.r * 3.6);
     ctx.restore();
   }
