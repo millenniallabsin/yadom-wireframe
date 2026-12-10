@@ -157,6 +157,13 @@ button, input { font: inherit; color: inherit; }
 .pacts .fill { background: var(--cream); color: var(--ink); }
 .pacts .line { background: var(--ink); color: var(--cream); }
 
+/* Pick your mood fits one screen on laptops: card width follows the window height */
+@media (min-width: 961px) {
+  .shop { padding: 64px 0 72px; }
+  .shop .sec-h { font-size: clamp(56px, 7vw, 110px); margin-bottom: 28px; }
+  .cards { width: min(1080px, 100% - 48px, max(560px, calc((100svh - 410px) * 1.6 + 100px))); }
+  .pt { padding-top: 12px; } .pt h3 { font-size: clamp(40px, 4.2vw, 64px); } .pt .sub { font-size: 18px; margin-top: 2px; }
+}
 /* ============ SHELF: v4 rings + live 3D product + details ============ */
 .shelf { --sd: #046312; --sm: #0A7A1A; --cc: #FFD300; position: fixed; inset: 0; z-index: 300; background: var(--sd); color: var(--cream); overflow: hidden; clip-path: circle(0 at var(--ox, 50%) var(--oy, 50%)); visibility: hidden; transition: clip-path .75s cubic-bezier(.7, 0, .2, 1), visibility 0s .75s; }
 .shelf.open { clip-path: circle(150% at var(--ox, 50%) var(--oy, 50%)); visibility: visible; transition: clip-path .8s cubic-bezier(.7, 0, .2, 1), visibility 0s; }
