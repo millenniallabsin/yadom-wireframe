@@ -102,6 +102,9 @@ button, input { font: inherit; color: inherit; }
 .roll .ln:nth-child(2) { transition-delay: .15s; color: var(--green); }
 .roll.in .ln { transform: rotate(-4deg); opacity: 1; }
 .illo-slot { width: min(820px, 88vw); aspect-ratio: 16/9; margin: 30px auto 0; border: 3px dashed rgba(8,0,11,.35); border-radius: 24px; display: grid; place-items: center; }
+/* Welcome: Nani scene, transparent sky so the section shows through */
+.nani { width: min(1000px, 94vw); aspect-ratio: 1672/940; margin: 24px auto 0; }
+.nani video, .nani img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .illo-slot span { font-family: var(--head); font-weight: 900; font-size: 18px; letter-spacing: .18em; text-transform: uppercase; opacity: .5; }
 .sky { position: relative; height: clamp(380px, 46vw, 620px); margin-top: 30px; }
 .sky .cloudp { position: absolute; z-index: 1; animation: drift 34s linear infinite; }
@@ -417,7 +420,7 @@ button, input { font: inherit; color: inherit; }
 <!-- 02 · Welcome: rolling headline, half sun rises as you scroll -->
 <section class="scene grid-paper" id="scene" aria-labelledby="scene-title">
   <div class="roll" id="roll"><h2 id="scene-title"><span class="ln">Welcome to Yadom.</span><span class="ln">Grab a seat.</span></h2></div>
-  <div class="illo-slot" aria-hidden="true"><span>Illustration</span></div>
+  <div class="nani" id="nani" role="img" aria-label="Nani listening to the radio"></div>
 </section>
 
 <div class="strip" aria-hidden="true"><div class="tick" data-tick="Welcome to Yadom|Grab a seat|Herbal &amp; loud|Pocket-sized|Made in India"></div></div>
@@ -657,6 +660,15 @@ function heroFrame() {
   $$(".stk", stkWrap).forEach(function (s) { s.style.setProperty("--e", e.toFixed(3)); s.style.opacity = Math.max(0, 1 - e * 1.3); });
   cue.style.opacity = Math.max(0, 1 - p * 6);
 }
+
+/* ---------- WELCOME: Nani scene. Transparent WebM where supported; Safari and iOS cannot show a transparent video, so they get the animated WebP ---------- */
+(function () {
+  var box = $("#nani"), ua = navigator.userAgent;
+  var webkitOnly = /iPad|iPhone|iPod/.test(ua) || (/^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(ua));
+  if (webkitOnly) { box.innerHTML = '<img src="assets/nani.webp" alt="" loading="lazy">'; return; }
+  box.innerHTML = '<video src="assets/nani.webm" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>';
+  if (reduce) { var v = $("video", box); v.removeAttribute("autoplay"); v.pause(); }
+})();
 
 /* ---------- WELCOME: half sun rises ---------- */
 var roll = $("#roll");
