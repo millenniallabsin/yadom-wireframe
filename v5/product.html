@@ -115,7 +115,16 @@
 .fvid video { width: 100%; height: 100%; object-fit: cover; }
 .fvid button { position: absolute; border: 2px solid var(--ink); background: var(--cream); font-family: var(--head); font-weight: 900; cursor: pointer; }
 .fvid .fx { top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%; font-size: 12px; line-height: 1; padding: 0; }
-.fvid .fs { left: 6px; bottom: 6px; border-radius: 999px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 2px 8px; }
+.fvid video { cursor: pointer; }
+.fvid .fp { left: 6px; bottom: 6px; width: 26px; height: 26px; border-radius: 50%; font-size: 10px; line-height: 1; padding: 0; }
+/* popup: tap the small video to open it with the price and Add to cart */
+.vpop { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 20px; background: rgba(8,0,11,.72); }
+.vcard { position: relative; width: min(380px, 100%); max-height: calc(100svh - 40px); display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--cream); border: 4px solid var(--ink); border-radius: 24px; overflow: hidden; }
+.vcard video { width: 100%; height: 100%; max-height: calc(100svh - 160px); aspect-ratio: 9/16; object-fit: cover; background: var(--ink); }
+.vbuy { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-top: 3px solid var(--ink); }
+.vbuy .vn { font-family: var(--head); font-weight: 900; font-size: 18px; text-transform: uppercase; line-height: 1.1; }
+.vbuy .vp { font-family: var(--head); font-weight: 900; font-size: 26px; line-height: 1; margin-top: 4px; } .vbuy .vp s { font-size: 16px; opacity: .55; margin-left: 6px; }
+.vx { position: absolute; z-index: 2; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--ink); background: var(--cream); font-family: var(--head); font-weight: 900; cursor: pointer; }
 @keyframes fbob { 50% { transform: translateY(-10px) rotate(-2deg); } }
 .mk .wm { font-family: var(--head); font-weight: 900; font-size: 19px; }
 .mk .fk { font-size: 17px; } .mk a img { height: 22px; }
@@ -157,7 +166,7 @@
 <header class="nav">
   <div class="l">
     <button class="chunk" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Menu</button>
-    <nav class="menu" id="menu" hidden aria-label="Main"><a href="index.html">Home</a><a href="index.html#shop">Reset</a><a href="index.html#shop">Relax</a><a href="index.html#story">Our story</a><a href="cart.html">Your bag</a></nav>
+    <nav class="menu" id="menu" hidden aria-label="Main"><a href="index.html">Home</a><a href="index.html#shop">Reset</a><a href="lotion.html">Relax</a><a href="index.html#story">Our story</a><a href="cart.html">Your bag</a></nav>
   </div>
   <a class="logo" href="index.html" aria-label="Yadom Life home"><img src="assets/logo-lockup.png" alt="Yadom Life" width="284" height="190"></a>
   <div class="r">
@@ -179,7 +188,7 @@
         <button class="garr p" type="button" id="gp" aria-label="Previous image">←</button><button class="garr n" type="button" id="gn" aria-label="Next image">→</button>
       </div>
       <div class="thumbs" id="thumbs"></div>
-      <figure class="fvid" id="fvid"><video src="assets/hero-mobile.mp4" poster="assets/hero-mobile.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Herbal Inhaler video"></video><button type="button" class="fx" id="fvx" aria-label="Hide video">✕</button><button type="button" class="fs" id="fvs" aria-label="Sound on">Sound</button></figure>
+      <figure class="fvid" id="fvid"><video src="assets/hero-mobile.mp4" poster="assets/hero-mobile.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Product video. Tap to open."></video><button type="button" class="fx" id="fvx" aria-label="Close video">✕</button><button type="button" class="fp" id="fvp" aria-label="Pause video">❚❚</button></figure>
     </div>
 
     <div class="info">
@@ -293,7 +302,7 @@
   <div class="burst" aria-hidden="true"></div>
   <div class="fpanel">
     <div class="fcols">
-      <div><h4>Shop</h4><ul><li><a href="index.html#shop">Reset</a></li><li><a href="index.html#shop">Relax</a></li><li><a href="product.html">Herbal inhaler</a></li><li><a href="cart.html">Your bag</a></li></ul></div>
+      <div><h4>Shop</h4><ul><li><a href="index.html#shop">Reset</a></li><li><a href="index.html#shop">Relax</a></li><li><a href="product.html">Herbal inhaler</a></li><li><a href="lotion.html">Magnesium lotion</a></li><li><a href="cart.html">Your bag</a></li></ul></div>
       <div><h4>Info</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Contact us</a></li><li><a href="#">Track order</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li></ul></div>
       <div><h4>Get to know us</h4><ul><li><a href="index.html#story">Our story</a></li><li><a href="https://yadomlife.shop/blogs/news">Blogs</a></li><li><a href="index.html#sun-game">Play the game</a></li></ul></div>
     </div>
@@ -310,6 +319,13 @@
   </div>
 </footer>
 
+<div class="vpop" id="vpop" hidden role="dialog" aria-modal="true" aria-label="Product video">
+  <div class="vcard">
+    <button type="button" class="vx" id="vpx" aria-label="Close">✕</button>
+    <video id="vpv" src="assets/hero-mobile.mp4" poster="assets/hero-mobile.jpg" loop playsinline preload="none"></video>
+    <div class="vbuy"><div><p class="vn" id="vpn"></p><p class="vp" id="vpp"></p></div><button class="chunk" type="button" id="vpa">Add to cart</button></div>
+  </div>
+</div>
 <div class="sbar" id="sbar"><div class="p"><span id="sbp">₹685</span><small id="sbn">The Hustler's · pack of 4</small></div><button class="chunk" type="button" id="sbadd">Add to cart</button></div>
 
 <script src="assets/shared.js"></script>
@@ -370,10 +386,21 @@
   $("#buynow").addEventListener("click", function () { add(); location.href = "cart.html"; });
   paint();
 
-  /* floating video: hide or unmute */
-  var fv = $("#fvid"), fvv = $("#fvid video");
+  /* floating video: pause, close, or tap to open the popup with price + Add to cart */
+  var fv = $("#fvid"), fvv = $("#fvid video"), fvp = $("#fvp"), vpop = $("#vpop"), vpv = $("#vpv");
   $("#fvx").addEventListener("click", function () { fvv.pause(); fv.hidden = true; });
-  $("#fvs").addEventListener("click", function () { fvv.muted = !fvv.muted; this.textContent = fvv.muted ? "Sound" : "Mute"; if (fvv.paused) fvv.play(); });
+  fvp.addEventListener("click", function () { if (fvv.paused) { fvv.play(); fvp.textContent = "❚❚"; fvp.setAttribute("aria-label", "Pause video"); } else { fvv.pause(); fvp.textContent = "▶"; fvp.setAttribute("aria-label", "Play video"); } });
+  function openPop() {
+    $("#vpn").textContent = $("h1").textContent + " · " + $("#pname").textContent;
+    $("#vpp").innerHTML = $("#pnow").textContent + "<s>" + $("#pmrp").textContent + "</s>";
+    vpop.hidden = false; fvv.pause(); vpv.currentTime = fvv.currentTime || 0; vpv.muted = false; vpv.play().catch(function () { vpv.muted = true; vpv.play(); });
+  }
+  function closePop() { vpop.hidden = true; vpv.pause(); if (fvp.textContent === "❚❚") fvv.play(); }
+  fvv.addEventListener("click", openPop);
+  $("#vpx").addEventListener("click", closePop);
+  vpop.addEventListener("click", function (e) { if (e.target === vpop) closePop(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !vpop.hidden) closePop(); });
+  $("#vpa").addEventListener("click", function () { add(); closePop(); toast("Added to your bag", "cart.html"); });
 
   /* UGC row: 4 videos, placeholder clip until the real ones land; play only on screen */
   var row = $("#ugc-row");
