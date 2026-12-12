@@ -166,6 +166,27 @@ button, input { font: inherit; color: inherit; }
   .cards { width: min(1080px, 100% - 48px, max(560px, calc((100svh - 410px) * 1.6 + 100px))); }
   .pt { padding-top: 12px; } .pt h3 { font-size: clamp(40px, 4.2vw, 64px); } .pt .sub { font-size: 18px; margin-top: 2px; }
 }
+/* Reset / Relax as a split screen (default). Add ?layout=cards to the address to compare with bigger cards. */
+.shop.split { padding: 64px 0 0; }
+.shop.split .sec-h { margin-bottom: 32px; }
+.shop.split .cards { width: 100%; gap: 0; grid-template-columns: 1fr 1fr; border-top: 4px solid var(--ink); }
+.shop.split .pcard { border-radius: 0; padding: 0; display: flex; flex-direction: column; min-height: calc(100svh - 72px); transform: none; }
+.shop.split .pcard + .pcard { border-left: 4px solid var(--ink); }
+.shop.split .pcard::before { display: none; }
+.shop.split .ill { flex: 1; aspect-ratio: auto; min-height: 0; border: 0; border-radius: 0; background: var(--c); }
+.shop.split .ill img { position: absolute; inset: 0; object-position: 50% 20%; }
+.shop.split .pt { padding: 22px 24px 8px; } .shop.split .pt h3 { font-size: clamp(56px, 6vw, 104px); }
+.shop.split .pacts { position: static; transform: none; grid-template-columns: 1fr 1fr; padding: 10px 24px 28px; }
+.shop.split .ill .pacts { display: none; }
+.pacts.out { display: none; } .shop.split .pcard > .pacts.out { display: grid; }
+.shop.cardsbig .cards { width: min(1320px, 100% - 48px, max(620px, calc((100svh - 330px) * 1.6 + 100px))); }
+@media (max-width: 960px) {
+  .shop.split .cards { grid-template-columns: 1fr; }
+  .shop.split .pcard { min-height: 88svh; }
+  .shop.split .pcard + .pcard { border-left: 0; border-top: 4px solid var(--ink); }
+  .shop.split .pacts { grid-template-columns: 1fr; padding: 8px 16px 22px; }
+  .shop.split .pt { padding: 18px 16px 6px; }
+}
 /* ============ SHELF: v4 rings + live 3D product + details ============ */
 .shelf { --sd: #046312; --sm: #0A7A1A; --cc: #FFD300; position: fixed; inset: 0; z-index: 300; background: var(--sd); color: var(--cream); overflow: hidden; opacity: 0; transform: translateY(24px); visibility: hidden; transition: opacity .3s ease, transform .3s ease, visibility 0s .3s; }
 .shelf.open { clip-path: none; opacity: 1; transform: none; visibility: visible; transition: opacity .35s ease, transform .45s var(--swing), visibility 0s; }
@@ -256,20 +277,19 @@ button, input { font: inherit; color: inherit; }
 .mkt > :first-child { flex: 0 0 170px; display: flex; align-items: center; height: 100%; }
 .mkt > :last-child { margin-left: auto; }
 .mkt img { height: 30px; } .mkt .fkw img { height: 30px !important; } .mkt .fk { font-size: 26px; }
-/* typeset stand-ins until the official Instamart and Zepto logo files are added */
+/* typeset stand-in until the official Instamart logo file are added */
 .mkt .wm { font-family: var(--head); font-weight: 900; font-size: 30px; letter-spacing: 0; text-transform: none; line-height: 1; }
 .mkt .fk { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 32px; text-transform: none; letter-spacing: 0; color: #2874F0; }
 /* marketplaces: heading on top, five equal tiles in one row */
 .offer .fbox { grid-template-columns: 1fr; text-align: center; justify-items: center; }
 .offer h3 { max-width: 22ch; } .offer p { margin-left: auto; margin-right: auto; }
-.offer .mkts { width: 100%; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 8px; }
+.offer .mkts { width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 8px; }
 .offer .mkt { height: auto; min-height: 132px; flex-direction: column; justify-content: center; gap: 12px; padding: 18px 10px; }
 .offer .mkt > :first-child { flex: 0 0 auto; height: 44px; justify-content: center; }
 .offer .mkt > :last-child { margin: 0; font-size: 14px; letter-spacing: .1em; }
 .offer .mkt img { height: 30px; } .offer .mkt .wm { font-size: 30px; } .offer .mkt .fk { font-size: 26px; }
 @media (max-width: 960px) {
   .offer .mkts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .offer .mkt:last-child { grid-column: 1 / -1; }
   .offer .mkt { min-height: 108px; }
 }
 .offer .burst { position: absolute; right: -60px; top: -60px; width: 220px; opacity: .18; animation: spin 50s linear infinite; pointer-events: none; }
@@ -462,25 +482,26 @@ button, input { font: inherit; color: inherit; }
 <!-- 03 · Headline; people photos fly across as you scroll (yellow) -->
 <section class="loud" id="loud" aria-labelledby="loud-title">
   <div class="pin">
-    <div class="txt"><p class="small">Made for the</p><h2 id="loud-title"><span>loudest hours</span><span>of your day</span></h2></div>
+    <div class="txt"><p class="small">Made for</p><h2 id="loud-title"><span>every mood</span><span>of your day</span></h2></div>
     <div id="flies" aria-hidden="true"></div>
     <div class="swipe" id="swipe" aria-hidden="true">Swipe down <i>↓</i></div>
   </div>
 </section>
 
 <!-- SLOT · Banner 1 -->
-<section class="bslot cream" aria-label="Banner slot 1"><div class="wrap"><div class="fbox ph"><span>Banner 1</span><small>Desktop · 1920 × 840</small><small>Mobile · 1080 × 1350</small></div></div></section>
+<section class="bslot cream" aria-label="Launch banner"><div class="wrap"><div class="fbox ph"><span>Launch banner</span><small>Magnesium Body Lotion · now live</small><small>Desktop · 1920 × 840</small><small>Mobile · 1080 × 1350</small></div></div></section>
 
 <!-- 04 · Products: mood cards → tap opens the shelf -->
-<section class="shop has-dots" id="shop" aria-labelledby="shop-title"><div class="dots y" aria-hidden="true"></div>
+<section class="shop has-dots split" id="shop" aria-labelledby="shop-title"><div class="dots y" aria-hidden="true"></div>
   <h2 class="sec-h" id="shop-title" data-rv>Pick your <span>mood</span></h2>
   <div class="cards" id="cards"></div>
 </section>
 
 <div class="strip y" aria-hidden="true"><div class="tick" data-tick="Pick your mood|Reset|Relax|Foggy to sharp|Wired to calm"></div></div>
 
-<!-- SLOT · Banner 2 -->
+<!-- SLOT · Banner 2: off for now. Uncomment to bring it back.
 <section class="bslot yellow ht" aria-label="Banner slot 2"><div class="wrap"><div class="fbox ph"><span>Banner 2</span><small>Desktop · 1920 × 840</small><small>Mobile · 1080 × 1350</small></div></div></section>
+-->
 
 <!-- 05 · UGC -->
 <section class="ugc has-dots" id="trail" aria-labelledby="ugc-title"><div class="dots y" aria-hidden="true"></div>
@@ -509,7 +530,6 @@ button, input { font: inherit; color: inherit; }
     <div class="mkts">
       <div class="mkt nolink"><span class="wm im">Instamart</span><span>Search "Yadom"</span></div>
       <div class="mkt nolink"><span><img src="assets/logos/Blinkit-yellow-rounded.svg" alt="Blinkit" style="height:42px"></span><span>Search "Yadom"</span></div>
-      <div class="mkt nolink"><span class="wm zp">Zepto</span><span>Search "Yadom"</span></div>
       <a class="mkt" href="https://www.amazon.in/dp/B0HCZZ3QWS" target="_blank" rel="noopener" aria-label="Buy on Amazon"><span><img src="assets/logos/Amazon_logo.svg" alt="Amazon" style="margin-top:8px"></span><span>Shop →</span></a>
       <a class="mkt" href="https://www.flipkart.com/yadom-life-herbal-inhaler-traditional-ingredients/p/itmf14f4c55a8411?pid=BPRHPY2FRZKMQS2X" target="_blank" rel="noopener" aria-label="Buy on Flipkart"><span class="fkw"><img src="https://yadomlife.shop/cdn/shop/t/26/assets/flipkart-icon.png?v=93571262514874486311795702804" alt="" style="height:40px"><span class="fk">Flipkart</span></span><span>Shop →</span></a>
     </div>
@@ -733,6 +753,7 @@ function loudFrame() {
 
 /* ---------- PRODUCTS: mood cards ---------- */
 var cardsEl = $("#cards");
+if (/[?&]layout=cards/.test(location.search)) { var shopSec = $("#shop"); shopSec.classList.remove("split"); shopSec.classList.add("cardsbig"); }
 MOODS.forEach(function (m, i) {
   var a = document.createElement("article");
   a.className = "pcard"; a.style.setProperty("--c", m.c); a.tabIndex = 0; a.setAttribute("role", "button");
@@ -742,7 +763,11 @@ MOODS.forEach(function (m, i) {
       '<a class="fill" href="' + m.hero.url + '"><span>Shop ' + m.hero.n + "</span><span>" + (m.hero.price || "New") + "</span></a>" +
       '<button class="line" type="button"><span>Open the ' + m.name + ' shelf</span><span>↗</span></button>' +
     "</div></div>" +
-    '<div class="pt"><h3>' + m.name + '</h3><p class="sub">' + m.sub + "</p></div>";
+    '<div class="pt"><h3>' + m.name + '</h3><p class="sub">' + m.sub + "</p></div>" +
+    '<div class="pacts out">' +
+      '<a class="fill" href="' + m.hero.url + '"><span>Shop ' + m.hero.n + "</span><span>" + (m.hero.price || "New") + "</span></a>" +
+      '<button class="line" type="button"><span>Open the shelf</span><span>↗</span></button>' +
+    "</div>";
   cardsEl.appendChild(a);
   a.addEventListener("click", function (e) { if (e.target.closest("a")) return; openShelf(i, e.clientX, e.clientY); });
   a.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target === a) { e.preventDefault(); var r = a.getBoundingClientRect(); openShelf(i, r.left + r.width / 2, r.top + r.height / 2); } });

@@ -57,7 +57,7 @@
 .qty span { min-width: 30px; text-align: center; font-family: var(--head); font-weight: 900; font-size: 22px; }
 .cta-row .chunk { width: 100%; }
 .note { margin-top: 12px; font-family: var(--head); font-weight: 800; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
-.mk { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+.mk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
 .mk > span { grid-column: 1 / -1; }
 .mk > span { font-family: var(--head); font-weight: 900; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }
 .mk a, .mk div { height: 50px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 8px; background: var(--white); border: 2px solid var(--ink); border-radius: 10px; text-decoration: none; }
@@ -142,7 +142,7 @@
 .fbox.ph span { font-family: var(--head); font-weight: 900; font-size: clamp(40px, 5vw, 76px); text-transform: uppercase; line-height: 1; }
 .fbox.ph small { font-family: var(--head); font-weight: 800; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
 @media (max-width: 960px) {
-  .mk { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fvid { left: 8px; top: 8px; width: 72px; border-radius: 12px; }
   .vrow { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; } .vtile { flex: 0 0 62%; scroll-snap-align: center; }
   .bslot { padding: 48px 0; } .fbox.ph { aspect-ratio: 4/5; }
@@ -159,6 +159,17 @@
   .bslot .fbox.ph small { font-size: 12px; letter-spacing: .14em; }
 }
 .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+
+.proof { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 14px 0 16px; }
+.proof .stars-row { margin: 0; }
+.sold { font-family: var(--head); font-weight: 900; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; background: var(--ink); color: var(--yellow); border-radius: 999px; padding: 5px 14px; }
+.xsell { padding: 72px 0; border-top: 4px solid var(--ink); }
+.xs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.xc { background: var(--c); color: var(--t, var(--ink)); border: 3px solid var(--ink); border-radius: 20px; padding: 26px 24px 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: 6px 6px 0 var(--ink); }
+.xc .xt { font-family: var(--head); font-weight: 900; font-size: clamp(28px, 2.6vw, 38px); line-height: .95; text-transform: uppercase; }
+.xc p:not(.xt) { font-size: 17px; flex: 1; }
+.xc .chunk { align-self: flex-start; }
+@media (max-width: 960px) { .xsell { padding: 48px 0; } .xs { grid-template-columns: 1fr; gap: 16px; } }
 </style>
 </head>
 <body>
@@ -193,7 +204,7 @@
 
     <div class="info">
       <h1>Herbal Inhaler</h1>
-      <a class="stars-row" href="#reviews"><span class="s" aria-hidden="true">★★★★★</span>4.6 · 27 reviews</a>
+      <div class="proof"><a class="stars-row" href="#reviews"><span class="s" aria-hidden="true">★★★★★</span>4.6 · 27 reviews</a><span class="sold">50,000+ sold</span></div>
       <p class="lede">A pocket-sized herbal aroma inhaler for quick, cooling resets. Open, inhale, reset. 100% herbal. No artificial stimulants.</p>
       <ul class="feats"><li><img src="assets/icons/herbal.svg" alt="">100% herbal</li><li><img src="assets/icons/non-addictive.svg" alt="">Non-addictive</li><li><img src="assets/icons/pocket-size.svg" alt="">Pocket-sized</li><li><img src="assets/icons/cooling.svg" alt="">Cooling</li></ul>
       <div class="pricebox"><span class="now" id="pnow">₹685</span><s id="pmrp">₹996</s><span class="save" id="psave">Save ₹311</span></div>
@@ -208,7 +219,6 @@
       <div class="mk"><span>Also available on</span>
         <div><span class="wm">Instamart</span></div>
         <div><img src="assets/logos/Blinkit-yellow-rounded.svg" alt="Blinkit" style="height:30px"></div>
-        <div><span class="wm">Zepto</span></div>
         <a href="https://www.amazon.in/dp/B0HCZZ3QWS" target="_blank" rel="noopener" aria-label="Buy on Amazon"><img src="assets/logos/Amazon_logo.svg" alt="Amazon"></a>
         <a href="https://www.flipkart.com/yadom-life-herbal-inhaler-traditional-ingredients/p/itmf14f4c55a8411?pid=BPRHPY2FRZKMQS2X" target="_blank" rel="noopener" aria-label="Buy on Flipkart"><img src="https://yadomlife.shop/cdn/shop/t/26/assets/flipkart-icon.png?v=93571262514874486311795702804" alt=""><span class="fk">Flipkart</span></a>
       </div>
@@ -229,6 +239,15 @@
         </div></details>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- Reminder cards: no discounts, just nudges -->
+<section class="xsell grid-paper" aria-label="Before you go">
+  <div class="wrap xs">
+    <article class="xc" style="--c:var(--yellow)"><p class="xt">Make it a pack of 4</p><p>One for the desk, one for the bag, one for the car, one to share.</p><button class="chunk" type="button" data-pack="1">Pick the pack of 4</button></article>
+    <article class="xc" style="--c:var(--maroon);--t:var(--cream)"><p class="xt">Pair it with Magnesium Body Lotion</p><p>The inhaler for your day, the lotion for your bedtime routine.</p><a class="chunk" href="lotion.html">See the lotion</a></article>
+    <article class="xc" style="--c:var(--green);--t:var(--cream)"><p class="xt"><span data-live-count>25</span> people paired these today</p><p>Inhaler in the bag, lotion on the nightstand. Join them.</p><a class="chunk" href="lotion.html">Add the lotion</a></article>
   </div>
 </section>
 
@@ -295,7 +314,7 @@
 </section>
 
 <!-- BANNER: replaces the Pair it with Relax block -->
-<section class="bslot" aria-label="Banner slot"><div class="wrap"><div class="fbox ph"><span>Banner</span><small>Desktop · 1920 × 840</small><small>Mobile · 1080 × 1350</small></div></div></section>
+<section class="bslot" aria-label="Cross-sell banner"><div class="wrap"><div class="fbox ph"><span>Cross-sell banner</span><small>Magnesium Body Lotion · optional</small><small>Desktop · 1920 × 840</small><small>Mobile · 1080 × 1350</small></div></div></section>
 </main>
 
 <footer class="foot">
@@ -412,6 +431,8 @@
   var sbar = $("#sbar");
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { sbar.classList.toggle("show", !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe($("#add"));
 })();
+
+document.querySelectorAll("[data-pack]").forEach(function (b) { b.addEventListener("click", function () { var t = document.querySelectorAll("#packs > *")[+b.dataset.pack]; if (t) { t.click(); document.querySelector(".buy").scrollIntoView({ behavior: "smooth" }); } }); });
 </script>
 </body>
 </html>
