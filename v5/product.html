@@ -110,7 +110,8 @@
   .sbar { display: flex; }
 }
 /* ============ floating video, left of the product image ============ */
-.gal { position: sticky; }
+@media (min-width: 961px) { .gal { position: sticky; } }
+@media (max-width: 960px) { .gal { position: relative; } }
 .fvid { position: absolute; z-index: 3; left: -20px; top: 24px; width: 128px; aspect-ratio: 9/16; margin: 0; border: 3px solid var(--ink); border-radius: 18px; overflow: hidden; background: var(--ink); animation: fbob 5s ease-in-out infinite; }
 .fvid video { width: 100%; height: 100%; object-fit: cover; }
 .fvid button { position: absolute; border: 2px solid var(--ink); background: var(--cream); font-family: var(--head); font-weight: 900; cursor: pointer; }
@@ -170,6 +171,17 @@
 .xc p:not(.xt) { font-size: 17px; flex: 1; }
 .xc .chunk { align-self: flex-start; }
 @media (max-width: 960px) { .xsell { padding: 48px 0; } .xs { grid-template-columns: 1fr; gap: 16px; } }
+
+/* ===== mobile pass ===== */
+@media (max-width: 960px) {
+  .buy h1 { font-size: clamp(44px, 13vw, 60px); }
+  .fvid { width: 64px; left: 6px; top: 6px; }
+  .fvid .fx { width: 20px; height: 20px; font-size: 10px; top: 4px; right: 4px; } .fvid .fp { width: 22px; height: 22px; left: 4px; bottom: 4px; }
+  .sec-h { font-size: clamp(44px, 13vw, 64px); }
+  .ugc, .how, .inside, .reviews, .faq { padding-top: 64px; padding-bottom: 64px; }
+  .xc { padding: 20px 18px; } .xc .xt { font-size: 28px; }
+  body { padding-bottom: 76px; }
+}
 </style>
 </head>
 <body>

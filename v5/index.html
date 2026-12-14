@@ -440,6 +440,43 @@ button, input { font: inherit; color: inherit; }
   .bslot .fbox.ph small { font-size: 12px; letter-spacing: .14em; }
 }
 .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+
+/* ===== mobile pass ===== */
+.crew .cs { display: none; }
+@media (max-width: 960px) {
+  /* Nani: MP4 on a flat cream so the video edge never shows */
+  .scene { background-image: none; padding-top: 84px; }
+  .nani.mp4 { aspect-ratio: 1080/608; margin-top: 18px; }
+  /* compact Join pill, shown only while scrolling up */
+  .crew { font-size: 14px; gap: 6px; padding: 6px 12px 6px 6px; border-radius: 10px; left: 10px; bottom: 10px; border-width: 2px; }
+  .crew .x { width: 20px; height: 20px; font-size: 12px; }
+  .crew .cl { display: none; } .crew .cs { display: inline; }
+  /* Reset and Relax: two compact tiles side by side */
+  .shop, .shop.split { padding: 56px 0 48px; }
+  .shop .sec-h, .shop.split .sec-h { margin-bottom: 22px; font-size: clamp(44px, 13vw, 64px); }
+  .shop .cards, .shop.split .cards, .shop.cardsbig .cards { grid-template-columns: 1fr 1fr; gap: 10px; width: calc(100% - 24px); border-top: 0; }
+  .shop .pcard, .shop.split .pcard { min-height: 0; border-radius: 16px; padding: 8px 8px 10px; display: flex; flex-direction: column; transform: none; border: 3px solid var(--ink); }
+  .shop.split .pcard + .pcard { border-left: 3px solid var(--ink); border-top: 3px solid var(--ink); }
+  .shop .pcard::before { display: none; }
+  .shop .ill, .shop.split .ill { flex: none; aspect-ratio: 4/5; border: 2px solid var(--ink); border-radius: 10px; }
+  .shop.split .ill img { position: static; }
+  .shop .ill .pacts { display: none; }
+  .shop .pt, .shop.split .pt { padding: 10px 2px 2px; } .shop .pt h3, .shop.split .pt h3 { font-size: 34px; } .shop .pt .sub { font-size: 12px; letter-spacing: .04em; }
+  .shop .pcard > .pacts.out, .shop.split .pcard > .pacts.out { display: grid; position: static; transform: none; grid-template-columns: 1fr; padding: 8px 0 0; gap: 6px; }
+  .shop .pacts.out a, .shop .pacts.out button { height: 40px; font-size: 14px; padding: 0 10px; border-width: 2px; border-radius: 8px; }
+  .shop .pacts.out .line { display: none; } .shop .pacts.out .lg { display: none; }
+  /* game: score and lives sit above the ground, clear of the intro */
+  .game-head h2 { font-size: clamp(44px, 12vw, 60px); } .game-head p { font-size: 15px; max-width: 30ch; }
+  .hud { top: auto; bottom: 46px; } .hud .score { font-size: 40px; }
+  .g-over .box { margin-top: 140px; } .g-over img { width: 84px; } .g-over h3 { font-size: 40px; }
+  /* general rhythm */
+  .sec-h { font-size: clamp(44px, 13vw, 64px); }
+  .loud { height: 160vh; }
+  .ugc, .game-sec, .reviews { padding: 60px 0 64px; }
+  .offer .fbox { padding: 28px 16px; } .offer h2 { font-size: clamp(32px, 9.5vw, 44px); }
+  .offer .mkt { min-height: 96px; padding: 12px 6px; } .offer .mkt .wm { font-size: 22px; } .offer .mkt img { height: 24px; }
+  .story h2 { font-size: clamp(38px, 11vw, 54px); } .story .body { font-size: 17px; }
+}
 </style>
 </head>
 <body>
@@ -592,7 +629,7 @@ button, input { font: inherit; color: inherit; }
   </div>
 </footer>
 
-<button class="crew" type="button" id="crew"><span class="x" id="crew-x" aria-label="Hide">✕</span><span>Join the loud crew!</span></button>
+<button class="crew" type="button" id="crew"><span class="x" id="crew-x" aria-label="Hide">✕</span><span class="cl">Join the loud crew!</span><span class="cs">Join the crew</span></button>
 
 <!-- SHELF: v4 ring background, the real 3D product on top, details + shop link -->
 <div class="ytoast" id="ytoast" role="status"><span id="ytoast-t"></span><a href="cart.html">View bag</a></div>
@@ -719,6 +756,7 @@ function heroFrame() {
 (function () {
   var box = $("#nani"), ua = navigator.userAgent;
   var webkitOnly = /iPad|iPhone|iPod/.test(ua) || (/^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(ua));
+  if (matchMedia("(max-width: 960px)").matches) { box.classList.add("mp4"); box.innerHTML = '<video src="assets/nani.mp4?v=1" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>'; var mv = $("video", box); if (reduce) mv.removeAttribute("autoplay"); else { var pl = function () { var q = mv.play(); if (q && q.catch) q.catch(function () {}); }; pl(); document.addEventListener("touchstart", pl, { once: true, passive: true }); } return; }
   if (webkitOnly) { box.innerHTML = '<img src="assets/nani.webp?v=2" alt="" loading="lazy">'; return; }
   box.innerHTML = '<video src="assets/nani.webm?v=2" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>';
   if (reduce) { var v = $("video", box); v.removeAttribute("autoplay"); v.pause(); }
@@ -765,7 +803,7 @@ MOODS.forEach(function (m, i) {
     "</div></div>" +
     '<div class="pt"><h3>' + m.name + '</h3><p class="sub">' + m.sub + "</p></div>" +
     '<div class="pacts out">' +
-      '<a class="fill" href="' + m.hero.url + '"><span>Shop ' + m.hero.n + "</span><span>" + (m.hero.price || "New") + "</span></a>" +
+      '<a class="fill" href="' + m.hero.url + '"><span>Shop<span class="lg"> ' + m.hero.n + "</span></span><span>" + (m.hero.price || "New") + "</span></a>" +
       '<button class="line" type="button"><span>Open the shelf</span><span>↗</span></button>' +
     "</div>";
   cardsEl.appendChild(a);
@@ -926,7 +964,7 @@ function onScroll() {
   var spp = Math.min(1, Math.max(0, (vh * .85 - st.top) / (vh * .7)));
   var n = Math.round(spp * storyWords.length);
   storyWords.forEach(function (w, i) { w.classList.toggle("on", reduce || i < n); });
-  if (!crewOff) crew.classList.toggle("show", y > hero.offsetHeight && $("#footer").getBoundingClientRect().top > vh * .8);
+  if (!crewOff) crew.classList.toggle("show", y > hero.offsetHeight && $("#footer").getBoundingClientRect().top > vh * .8 && (window.innerWidth > 960 || !nav.classList.contains("hide")));
 }
 window.addEventListener("scroll", onScroll, { passive: true });
 window.addEventListener("resize", onScroll);
