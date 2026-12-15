@@ -166,27 +166,6 @@ button, input { font: inherit; color: inherit; }
   .cards { width: min(1080px, 100% - 48px, max(560px, calc((100svh - 410px) * 1.6 + 100px))); }
   .pt { padding-top: 12px; } .pt h3 { font-size: clamp(40px, 4.2vw, 64px); } .pt .sub { font-size: 18px; margin-top: 2px; }
 }
-/* Reset / Relax as a split screen (default). Add ?layout=cards to the address to compare with bigger cards. */
-.shop.split { padding: 64px 0 0; }
-.shop.split .sec-h { margin-bottom: 32px; }
-.shop.split .cards { width: 100%; gap: 0; grid-template-columns: 1fr 1fr; border-top: 4px solid var(--ink); }
-.shop.split .pcard { border-radius: 0; padding: 0; display: flex; flex-direction: column; min-height: calc(100svh - 72px); transform: none; }
-.shop.split .pcard + .pcard { border-left: 4px solid var(--ink); }
-.shop.split .pcard::before { display: none; }
-.shop.split .ill { flex: 1; aspect-ratio: auto; min-height: 0; border: 0; border-radius: 0; background: var(--c); }
-.shop.split .ill img { position: absolute; inset: 0; object-position: 50% 20%; }
-.shop.split .pt { padding: 22px 24px 8px; } .shop.split .pt h3 { font-size: clamp(56px, 6vw, 104px); }
-.shop.split .pacts { position: static; transform: none; grid-template-columns: 1fr 1fr; padding: 10px 24px 28px; }
-.shop.split .ill .pacts { display: none; }
-.pacts.out { display: none; } .shop.split .pcard > .pacts.out { display: grid; }
-.shop.cardsbig .cards { width: min(1320px, 100% - 48px, max(620px, calc((100svh - 330px) * 1.6 + 100px))); }
-@media (max-width: 960px) {
-  .shop.split .cards { grid-template-columns: 1fr; }
-  .shop.split .pcard { min-height: 88svh; }
-  .shop.split .pcard + .pcard { border-left: 0; border-top: 4px solid var(--ink); }
-  .shop.split .pacts { grid-template-columns: 1fr; padding: 8px 16px 22px; }
-  .shop.split .pt { padding: 18px 16px 6px; }
-}
 /* ============ SHELF: v4 rings + live 3D product + details ============ */
 .shelf { --sd: #046312; --sm: #0A7A1A; --cc: #FFD300; position: fixed; inset: 0; z-index: 300; background: var(--sd); color: var(--cream); overflow: hidden; opacity: 0; transform: translateY(24px); visibility: hidden; transition: opacity .3s ease, transform .3s ease, visibility 0s .3s; }
 .shelf.open { clip-path: none; opacity: 1; transform: none; visibility: visible; transition: opacity .35s ease, transform .45s var(--swing), visibility 0s; }
@@ -451,20 +430,6 @@ button, input { font: inherit; color: inherit; }
   .crew { font-size: 14px; gap: 6px; padding: 6px 12px 6px 6px; border-radius: 10px; left: 10px; bottom: 10px; border-width: 2px; }
   .crew .x { width: 20px; height: 20px; font-size: 12px; }
   .crew .cl { display: none; } .crew .cs { display: inline; }
-  /* Reset and Relax: two compact tiles side by side */
-  .shop, .shop.split { padding: 56px 0 48px; }
-  .shop .sec-h, .shop.split .sec-h { margin-bottom: 22px; font-size: clamp(44px, 13vw, 64px); }
-  .shop .cards, .shop.split .cards, .shop.cardsbig .cards { grid-template-columns: 1fr 1fr; gap: 10px; width: calc(100% - 24px); border-top: 0; }
-  .shop .pcard, .shop.split .pcard { min-height: 0; border-radius: 16px; padding: 8px 8px 10px; display: flex; flex-direction: column; transform: none; border: 3px solid var(--ink); }
-  .shop.split .pcard + .pcard { border-left: 3px solid var(--ink); border-top: 3px solid var(--ink); }
-  .shop .pcard::before { display: none; }
-  .shop .ill, .shop.split .ill { flex: none; aspect-ratio: 4/5; border: 2px solid var(--ink); border-radius: 10px; }
-  .shop.split .ill img { position: static; }
-  .shop .ill .pacts { display: none; }
-  .shop .pt, .shop.split .pt { padding: 10px 2px 2px; } .shop .pt h3, .shop.split .pt h3 { font-size: 34px; } .shop .pt .sub { font-size: 12px; letter-spacing: .04em; }
-  .shop .pcard > .pacts.out, .shop.split .pcard > .pacts.out { display: grid; position: static; transform: none; grid-template-columns: 1fr; padding: 8px 0 0; gap: 6px; }
-  .shop .pacts.out a, .shop .pacts.out button { height: 40px; font-size: 14px; padding: 0 10px; border-width: 2px; border-radius: 8px; }
-  .shop .pacts.out .line { display: none; } .shop .pacts.out .lg { display: none; }
   /* game: score and lives sit above the ground, clear of the intro */
   .game-head h2 { font-size: clamp(44px, 12vw, 60px); } .game-head p { font-size: 15px; max-width: 30ch; }
   .hud { top: auto; bottom: 46px; } .hud .score { font-size: 40px; }
@@ -476,6 +441,17 @@ button, input { font: inherit; color: inherit; }
   .offer .fbox { padding: 28px 16px; } .offer h2 { font-size: clamp(32px, 9.5vw, 44px); }
   .offer .mkt { min-height: 96px; padding: 12px 6px; } .offer .mkt .wm { font-size: 22px; } .offer .mkt img { height: 24px; }
   .story h2 { font-size: clamp(38px, 11vw, 54px); } .story .body { font-size: 17px; }
+}
+
+/* category cards: original look, never cropped (art is 4:5, frame is 4:5) */
+.ill img { object-fit: contain; background: var(--cream); }
+@media (max-width: 960px) {
+  .shop { padding: 56px 0 64px; } .shop .sec-h { margin-bottom: 26px; font-size: clamp(44px, 13vw, 64px); }
+  .cards { grid-template-columns: 1fr; width: min(460px, 100% - 32px); gap: 22px; }
+  .pcard { padding: 14px 14px 20px; }
+  .pacts { left: 10px; right: 10px; bottom: 10px; gap: 8px; }
+  .pacts a, .pacts button { height: 46px; font-size: 16px; padding: 0 14px; }
+  .pt { padding-top: 14px; } .pt h3 { font-size: clamp(48px, 15vw, 68px); } .pt .sub { font-size: 16px; }
 }
 </style>
 </head>
@@ -529,7 +505,7 @@ button, input { font: inherit; color: inherit; }
 <section class="bslot cream" aria-label="Launch banner"><div class="wrap"><div class="fbox ph"><span>Launch banner</span><small>Magnesium Body Lotion · now live</small><small>Desktop · 1920 × 840</small><small>Mobile · 1080 × 1350</small></div></div></section>
 
 <!-- 04 · Products: mood cards → tap opens the shelf -->
-<section class="shop has-dots split" id="shop" aria-labelledby="shop-title"><div class="dots y" aria-hidden="true"></div>
+<section class="shop has-dots" id="shop" aria-labelledby="shop-title"><div class="dots y" aria-hidden="true"></div>
   <h2 class="sec-h" id="shop-title" data-rv>Pick your <span>mood</span></h2>
   <div class="cards" id="cards"></div>
 </section>
@@ -791,7 +767,6 @@ function loudFrame() {
 
 /* ---------- PRODUCTS: mood cards ---------- */
 var cardsEl = $("#cards");
-if (/[?&]layout=cards/.test(location.search)) { var shopSec = $("#shop"); shopSec.classList.remove("split"); shopSec.classList.add("cardsbig"); }
 MOODS.forEach(function (m, i) {
   var a = document.createElement("article");
   a.className = "pcard"; a.style.setProperty("--c", m.c); a.tabIndex = 0; a.setAttribute("role", "button");
@@ -801,11 +776,7 @@ MOODS.forEach(function (m, i) {
       '<a class="fill" href="' + m.hero.url + '"><span>Shop ' + m.hero.n + "</span><span>" + (m.hero.price || "New") + "</span></a>" +
       '<button class="line" type="button"><span>Open the ' + m.name + ' shelf</span><span>↗</span></button>' +
     "</div></div>" +
-    '<div class="pt"><h3>' + m.name + '</h3><p class="sub">' + m.sub + "</p></div>" +
-    '<div class="pacts out">' +
-      '<a class="fill" href="' + m.hero.url + '"><span>Shop<span class="lg"> ' + m.hero.n + "</span></span><span>" + (m.hero.price || "New") + "</span></a>" +
-      '<button class="line" type="button"><span>Open the shelf</span><span>↗</span></button>' +
-    "</div>";
+    '<div class="pt"><h3>' + m.name + '</h3><p class="sub">' + m.sub + "</p></div>";
   cardsEl.appendChild(a);
   a.addEventListener("click", function (e) { if (e.target.closest("a")) return; openShelf(i, e.clientX, e.clientY); });
   a.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target === a) { e.preventDefault(); var r = a.getBoundingClientRect(); openShelf(i, r.left + r.width / 2, r.top + r.height / 2); } });
