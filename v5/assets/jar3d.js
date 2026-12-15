@@ -1,12 +1,13 @@
-/* Real-time 3D jar (three.js + yadom3.glb). Smooth, slow turn; drag to spin.
+/* Real-time 3D jar (three.js + yadom-inhaler.glb, meshopt + WebP compressed). Smooth, slow turn; drag to spin.
    Usage from any script: YJar.mount(canvas) -> { start(), stop() } */
 import * as THREE from "three";
 import { GLTFLoader } from "./vendor/three/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "./vendor/three/jsm/libs/meshopt_decoder.module.js";
 
 const base = new URL(".", import.meta.url).href;
 let gltfPromise = null;
 function loadModel() {
-  if (!gltfPromise) gltfPromise = new Promise((res, rej) => new GLTFLoader().load(base + "3d/yadom3.glb", res, undefined, rej));
+  if (!gltfPromise) gltfPromise = new Promise((res, rej) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(base + "3d/yadom-inhaler.glb", res, undefined, rej));
   return gltfPromise;
 }
 
@@ -29,9 +30,9 @@ function mount(canvas, opts) {
   loadModel().then((g) => {
     model = g.scene.clone(true);
     const box = new THREE.Box3().setFromObject(model), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
-    model.position.sub(ctr);
     const s = 1 / Math.max(size.x, size.y, size.z);
     model.scale.setScalar(s);
+    model.position.copy(ctr).multiplyScalar(-s);  /* centre after scaling */
     pivot.add(model);
     pivot.rotation.x = opts.tilt;
     camera.position.set(0, 0.05, 2.9);
