@@ -453,6 +453,25 @@ button, input { font: inherit; color: inherit; }
   .pacts a, .pacts button { height: 46px; font-size: 16px; padding: 0 14px; }
   .pt { padding-top: 14px; } .pt h3 { font-size: clamp(48px, 15vw, 68px); } .pt .sub { font-size: 16px; }
 }
+
+/* phones and touch screens: the buttons sit under the name, never over the artwork */
+.pacts.below { display: none; }
+@media (max-width: 960px) {
+  .ill .pacts { display: none; }
+  .pcard > .pacts.below { display: grid; position: static; transform: none; padding: 14px 4px 2px; gap: 8px; }
+  .pcard:hover { --ty: 0; --rot: 0deg; }
+}
+
+/* desktop: both cards and the heading always fit one screen, whatever the window height */
+@media (min-width: 961px) {
+  .shop { padding: 40px 0 48px; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+  .shop .sec-h { font-size: clamp(48px, 9vh, 104px); margin-bottom: 20px; }
+  .cards { --cw: min(500px, 40vw, calc((100vh - 9vh - 210px) / 1.25)); grid-template-columns: repeat(2, var(--cw)); justify-content: center; width: 100%; gap: 32px; }
+  .pcard { padding: 16px 16px 22px; }
+  .pacts { left: 10px; right: 10px; bottom: 10px; gap: 8px; }
+  .pacts a, .pacts button { height: clamp(38px, calc(var(--cw) * .14), 54px); font-size: clamp(13px, calc(var(--cw) * .05), 20px); padding: 0 12px; white-space: nowrap; gap: 8px; }
+  .pt { padding-top: 12px; } .pt h3 { font-size: clamp(40px, 6vh, 64px); } .pt .sub { font-size: clamp(14px, 2vh, 18px); margin-top: 2px; }
+}
 </style>
 </head>
 <body>
@@ -771,12 +790,14 @@ MOODS.forEach(function (m, i) {
   var a = document.createElement("article");
   a.className = "pcard"; a.style.setProperty("--c", m.c); a.tabIndex = 0; a.setAttribute("role", "button");
   a.setAttribute("aria-label", "Open the " + m.name + " shelf");
-  a.innerHTML = '<div class="ill"><img src="' + m.ill + '" alt="' + m.name + ' illustration" loading="lazy">' +
+  a.innerHTML = '<div class="ill"><img src="' + m.ill + '?v=3" alt="' + m.name + ' illustration" width="1000" height="1250" decoding="async">' +
     '<div class="pacts">' +
       '<a class="fill" href="' + m.hero.url + '"><span>Shop ' + m.hero.n + "</span><span>" + (m.hero.price || "New") + "</span></a>" +
       '<button class="line" type="button"><span>Open the ' + m.name + ' shelf</span><span>↗</span></button>' +
     "</div></div>" +
-    '<div class="pt"><h3>' + m.name + '</h3><p class="sub">' + m.sub + "</p></div>";
+    '<div class="pt"><h3>' + m.name + '</h3><p class="sub">' + m.sub + "</p></div>" +
+    '<div class="pacts below"><a class="fill" href="' + m.hero.url + '"><span>Shop ' + m.hero.n + "</span><span>" + (m.hero.price || "New") + "</span></a>" +
+    '<button class="line" type="button"><span>Open the ' + m.name + ' shelf</span><span>↗</span></button></div>';
   cardsEl.appendChild(a);
   a.addEventListener("click", function (e) { if (e.target.closest("a")) return; openShelf(i, e.clientX, e.clientY); });
   a.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target === a) { e.preventDefault(); var r = a.getBoundingClientRect(); openShelf(i, r.left + r.width / 2, r.top + r.height / 2); } });
