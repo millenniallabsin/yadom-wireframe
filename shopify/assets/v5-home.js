@@ -81,7 +81,7 @@
   }
 
   /* join the crew button */
-  var crew = $("#crew"), crewOff = false, foot = $("#footer");
+  var crew = $("#crew"), crewOff = false, foot = $("#footer"), game = $("#game");
   if (crew) {
     $("#crew-x").addEventListener("click", function () { crewOff = true; crew.classList.remove("show"); });
     $("#crew-go").addEventListener("click", function () { $("#em").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); setTimeout(function () { $("#em").focus({ preventScroll: true }); }, 700); });
@@ -99,7 +99,7 @@
       var n = Math.round(Math.min(1, Math.max(0, (vh * .85 - story.getBoundingClientRect().top) / (vh * .7))) * words.length);
       words.forEach(function (w, i) { w.classList.toggle("on", reduce || i < n); });
     }
-    if (crew && !crewOff) crew.classList.toggle("show", y > hero.offsetHeight && foot.getBoundingClientRect().top > vh * .8 && (window.innerWidth > 960 || !nav.classList.contains("hide")));
+    if (crew && !crewOff) crew.classList.toggle("show", y > hero.offsetHeight && foot.getBoundingClientRect().top > vh * .8 && !(game && game.getBoundingClientRect().top < vh * .5 && game.getBoundingClientRect().bottom > vh * .5) && (window.innerWidth > 960 || !nav.classList.contains("hide")));
   }
   function onScroll() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
   window.addEventListener("scroll", onScroll, { passive: true });

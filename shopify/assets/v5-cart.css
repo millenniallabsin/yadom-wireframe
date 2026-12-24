@@ -49,3 +49,4 @@
 .bag-msg { min-height: 1.4em; margin-top: 10px; font-weight: 700; color: var(--red); }
 .bag.busy .items, .bag.busy .sum { opacity: .55; pointer-events: none; }
 .sum form { margin: 0; } .qty button { min-width: 44px; }
+.empty { margin-top: 36px; }

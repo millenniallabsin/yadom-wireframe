@@ -38,6 +38,7 @@
   {%- assign own_styles = false -%}
   {%- case template.name -%}{%- when 'index', 'product', 'cart', 'page' -%}{%- assign own_styles = true -%}{%- endcase -%}
   {%- unless own_styles -%}
+    {% render 'ydm-bf' %}
     {{ 'yadom-base.css' | asset_url | stylesheet_tag }}
     <style>
       :root {
