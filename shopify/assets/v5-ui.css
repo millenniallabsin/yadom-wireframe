@@ -94,8 +94,13 @@ h1, h2, h3, h4 { line-height: 1.02; word-spacing: 0; text-wrap: balance; }
 .sbar { border: 0; background: var(--white); box-shadow: 0 -1px 0 rgba(8, 0, 11, .1), 0 -8px 24px rgba(8, 0, 11, .08); padding: var(--s2) var(--gut) calc(var(--s2) + env(safe-area-inset-bottom)); transition: transform .25s ease; } .sbar .p { font-size: var(--t4); line-height: 1.1; } .sbar .p small { font-size: var(--t1); letter-spacing: 0; } .sbar .chunk { flex: 0 0 56%; min-height: 48px; }
 .vbuy .vn { font-size: var(--t2); } .vbuy .vp { font-size: var(--t4); } .fvid { left: calc(var(--s2) - var(--gut)); top: var(--s2); animation: none; }
 .pack:not(:has(.pc)) .best { grid-row: 1 / span 2; align-self: center; }
-/* on phones the photo moves aside for the video; on laptops the video sits above the thumbnails. It never covers the product */
+/* on tablets the photo moves aside for the video; on laptops the video sits above the thumbnails. It never covers the product */
 .gal:has(.fvid:not([hidden])) .gmain img { object-position: 78px 50%; }
+/* phones: the main photo is a full-width square. Pack photos sit just low enough that the video in the corner stays clear of the jars; other photos fill the square */
+@media (max-width: 600px) {
+  .buy { --ph: 100vw; } .fvid { width: 52px; } .gal:has(.fvid:not([hidden])) .gmain img { object-position: center; }
+  .gal:has(.fvid:not([hidden])):has(.thumbs button[data-image^="pack"][aria-current="true"]) .gmain img { object-position: 50% max(0px, 102px - 19vw); }
+}
 
 /* cross-sell, steps, ingredients, spots */
 .xs { gap: var(--s3); } .xc { padding: var(--s4); border-radius: var(--r); } .xc .chunk { background: var(--ink); color: var(--cream); font-size: var(--t2); min-height: 44px; }
