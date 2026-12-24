@@ -1,9 +1,8 @@
-{{ 'v5-cart.css' | asset_url | stylesheet_tag }}
 <section class="bag grid-paper has-dots" id="bag" data-section="{{ section.id }}"><div class="dots k" aria-hidden="true"></div>
   <div class="wrap">
     <h1>Your <span>bag</span></h1>
     {%- if cart.item_count == 0 -%}
-      <div class="empty"><img src="{{ 'v5-sun.png' | asset_url }}" alt="" width="140" height="140"><h2>Your bag is quiet</h2><p>Nothing in here yet. The Sun is waiting.</p><a class="chunk big" href="{{ section.settings.product.url | default: '/#shop' }}">Shop the inhaler →</a></div>
+      <div class="empty"><img src="{{ 'v5-sun.png' | asset_url }}" alt="" width="140" height="140"><h2>Your bag is quiet</h2><p>Nothing in here yet. The Sun is waiting.</p><a class="chunk big red" href="{{ section.settings.product.url | default: '/#shop' }}">Shop the inhaler →</a></div>
     {%- else -%}
     {%- assign mrp = 0 -%}
     <div class="bag-grid">
@@ -35,7 +34,7 @@
         {%- if saved > 0 -%}<div class="ln save"><span>You save</span><b>{% if cart.cart_level_discount_applications.size == 0 %}− {% endif %}{% render 'v5-inr', cents: saved %}</b></div>{%- endif -%}
         <div class="ln"><span>Shipping</span><b>Free</b></div>
         <div class="ln tot"><span>Total</span><b>{% render 'v5-inr', cents: cart.total_price %}</b></div>
-        <form action="{{ routes.cart_url }}" method="post"><button class="chunk big green" type="submit" name="checkout" value="1">Secure Checkout →</button></form>
+        <form action="{{ routes.cart_url }}" method="post"><button class="chunk big red" type="submit" name="checkout" value="1">Secure Checkout →</button></form>
         <p class="small">{{ section.settings.note | escape }}</p>
         {%- for item in cart.items -%}
           {%- if item.product.id == section.settings.product.id and item.variant.id == item.product.variants[0].id and item.product.variants[1].available -%}

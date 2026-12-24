@@ -1,4 +1,3 @@
-{{ 'v5-home.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign poster_d = 'v5-hero-desktop.jpg' | asset_url
   assign poster_m = 'v5-hero-mobile.jpg' | asset_url
@@ -20,7 +19,7 @@
       <picture><source media="(max-width: 960px)" srcset="{{ poster_m }}"><img id="hero-poster" src="{{ poster_d }}" alt="" fetchpriority="high"></picture>
       <video id="hero-video" muted loop playsinline preload="none" aria-hidden="true" data-desktop="{{ video_d }}" data-mobile="{{ video_m }}"></video>
     </div>
-    <div class="hero-cue" id="hero-cue" aria-hidden="true"><i></i>Scroll</div>
+    <div class="hero-cue" id="hero-cue"><a class="chunk big red" href="#shop">Shop now</a></div>
   </div>
 </section>
 <script src="{{ 'v5-home.js' | asset_url }}" defer></script>

@@ -51,6 +51,13 @@
     </style>
   {%- endunless -%}
   {{ 'v5.css' | asset_url | stylesheet_tag }}
+  {%- case template.name -%}
+    {%- when 'index' -%}{{ 'v5-home.css' | asset_url | stylesheet_tag }}
+    {%- when 'product' -%}{{ 'v5-product.css' | asset_url | stylesheet_tag }}
+    {%- when 'cart' -%}{{ 'v5-cart.css' | asset_url | stylesheet_tag }}
+    {%- when 'page' -%}{{ 'v5-page.css' | asset_url | stylesheet_tag }}
+  {%- endcase -%}
+  {{ 'v5-ui.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'v5.js' | asset_url }}" defer></script>
 
   <!-- Gokwik theme code start -->

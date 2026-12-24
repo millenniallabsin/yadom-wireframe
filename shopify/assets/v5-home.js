@@ -22,12 +22,12 @@
   function heroFrame() {
     var vw = stage.clientWidth, vh = stage.clientHeight, range = hero.offsetHeight - vh;
     var p = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / range)), e = ease(Math.min(1, p / .8));
-    var h0 = Math.min(vh * .64, vw * .62 * 4 / 3), w0 = h0 * .75;
+    var h0 = narrow ? vh * .74 : Math.min(vh * .64, vw * .62 * 4 / 3), w0 = narrow ? Math.min(vw - 32, h0 * .75) : h0 * .75;
     var bw = Math.round(w0 + (vw - w0) * e), bh = Math.round(h0 + (vh - h0) * e);
     vbox.style.width = bw + "px"; vbox.style.height = bh + "px";
     vbox.style.left = Math.round((vw - bw) / 2) + "px"; vbox.style.top = Math.round((vh - bh) / 2) + "px";
-    vbox.style.borderRadius = (22 * (1 - e)) + "px"; vbox.style.borderWidth = (4 * (1 - e)) + "px";
-    cue.style.opacity = Math.max(0, 1 - p * 6);
+    vbox.style.borderRadius = (22 * (1 - e)) + "px";
+    cue.style.opacity = Math.max(0, 1 - p * 6); cue.style.visibility = p > .16 ? "hidden" : "";
   }
 
   /* welcome scene. Safari and iOS cannot show a see-through video, so they get the animated picture */

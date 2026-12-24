@@ -90,5 +90,5 @@
   }
 
   /* phone bar once the main button has scrolled away */
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { $("#sbar").classList.toggle("show", !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(add);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { $("#sbar").classList.toggle("show", !es[0].isIntersecting); }).observe(add);
 })();

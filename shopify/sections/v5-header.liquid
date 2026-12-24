@@ -12,7 +12,7 @@
   </div>
   <a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home"><img src="{{ 'v5-logo-lockup.png' | asset_url }}" alt="{{ shop.name | escape }}" width="284" height="190"></a>
   <div class="r">
-    <a class="chunk shop-btn" href="{{ section.settings.shop_link | default: '/#shop' }}">{{ section.settings.shop_label | escape }}</a>
+    <a class="chunk red shop-btn" href="{{ section.settings.shop_link | default: '/#shop' }}">{{ section.settings.shop_label | escape }}</a>
     <a class="chunk sq white bag-btn" href="{{ routes.cart_url }}" aria-label="Your bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.4 11h10.2L21 8H7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="10" cy="19.5" r="1.6"/><circle cx="17" cy="19.5" r="1.6"/></svg><span class="cart-n"{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span></a>
   </div>
 </header>
