@@ -3,103 +3,172 @@
     "main": {
       "type": "v5-product",
       "blocks": {
-        "feature_1": {
+        "pack_photo_1": {
+          "type": "pack_photo",
+          "settings": {
+            "pack": "Pack of 2",
+            "image": "shopify://shop_images/yadom-inhaler-pack-of-2.jpg"
+          }
+        },
+        "pack_photo_2": {
+          "type": "pack_photo",
+          "settings": {
+            "pack": "Pack of 4",
+            "image": "shopify://shop_images/yadom-inhaler-pack-of-4.jpg"
+          }
+        },
+        "pack_photo_3": {
+          "type": "pack_photo",
+          "settings": {
+            "pack": "Pack of 8",
+            "image": "shopify://shop_images/yadom-inhaler-pack-of-8.jpg"
+          }
+        },
+        "feature_4": {
           "type": "feature",
           "settings": {
             "icon": "herbal",
             "label": "100% herbal"
           }
         },
-        "feature_2": {
+        "feature_5": {
           "type": "feature",
           "settings": {
             "icon": "non-addictive",
             "label": "Non-addictive"
           }
         },
-        "feature_3": {
+        "feature_6": {
           "type": "feature",
           "settings": {
             "icon": "pocket-size",
             "label": "Pocket-sized"
           }
         },
-        "feature_4": {
+        "feature_7": {
           "type": "feature",
           "settings": {
             "icon": "cooling",
             "label": "Cooling"
           }
         },
-        "store_5": {
+        "feature_8": {
+          "type": "feature",
+          "settings": {
+            "icon": "botanicals",
+            "label": "15 botanicals"
+          }
+        },
+        "feature_9": {
+          "type": "feature",
+          "settings": {
+            "icon": "share",
+            "label": "Easy to share"
+          }
+        },
+        "why_10": {
+          "type": "why",
+          "settings": {
+            "text": "Four cooling aromatics, so the cold arrives sharp and then holds. It widens your eyes."
+          }
+        },
+        "why_11": {
+          "type": "why",
+          "settings": {
+            "text": "15 botanicals. Most inhalers use four."
+          }
+        },
+        "why_12": {
+          "type": "why",
+          "settings": {
+            "text": "No caffeine, no nicotine, nothing synthetic."
+          }
+        },
+        "why_13": {
+          "type": "why",
+          "settings": {
+            "text": "An open jar you hold near your nose. Nothing touches you, so you can pass it to a friend."
+          }
+        },
+        "store_14": {
           "type": "store",
           "settings": {
             "logo": "instamart"
           }
         },
-        "store_6": {
+        "store_15": {
           "type": "store",
           "settings": {
             "logo": "blinkit"
           }
         },
-        "store_7": {
+        "store_16": {
           "type": "store",
           "settings": {
             "logo": "amazon",
             "link": "https://www.amazon.in/dp/B0HCZZ3QWS"
           }
         },
-        "store_8": {
+        "store_17": {
           "type": "store",
           "settings": {
             "logo": "flipkart",
             "link": "https://www.flipkart.com/yadom-life-herbal-inhaler-traditional-ingredients/p/itmf14f4c55a8411?pid=BPRHPY2FRZKMQS2X"
           }
         },
-        "stat_9": {
-          "type": "stat",
+        "highlight_18": {
+          "type": "highlight",
           "settings": {
-            "big": "500+",
-            "label": "Inhales a jar"
+            "text": "500+ inhales a jar"
           }
         },
-        "stat_10": {
-          "type": "stat",
+        "highlight_19": {
+          "type": "highlight",
           "settings": {
-            "big": "15",
-            "label": "Botanicals"
+            "text": "15 botanicals"
           }
         },
-        "stat_11": {
-          "type": "stat",
+        "highlight_20": {
+          "type": "highlight",
           "settings": {
-            "big": "1",
-            "label": "Pocket"
+            "text": "Fits your pocket"
           }
         },
-        "stat_12": {
-          "type": "stat",
+        "highlight_21": {
+          "type": "highlight",
           "settings": {
-            "big": "IN",
-            "label": "Made in India"
+            "text": "Made in India"
           }
         },
-        "accordion_13": {
+        "accordion_22": {
           "type": "accordion",
           "settings": {
             "title": "What is Yadom?",
             "text": "<p>It is 4pm and you have read the same line four times. Coffee is not the answer. Your breathing is.</p><p>Twist the cap. Hold it a couple of centimetres from your nose. Breathe in. Instant cooling calm. Eyes wide. Then a pause, short and quiet. Welcome back to yourself.</p><p>It lives in your pocket, on the desk, or in the gym bag. Not caffeine. Not nicotine. Nothing synthetic.</p><p><strong>A small jar. A bold herbal aroma. A very real \"wait, what is that?\" object.</strong></p>"
           }
         },
-        "accordion_14": {
+        "accordion_23": {
+          "type": "accordion",
+          "settings": {
+            "title": "Full ingredients",
+            "text": "<p>Menthol, Camphor, Eucalyptus Globulus Leaf Oil, Borneol, Mentha Piperita (Peppermint) Leaf Powder, Ocimum Sanctum (Holy Basil) Leaf Powder, Zingiber Officinale (Ginger) Powder, Cymbopogon Citratus (Lemongrass) Leaf Powder, Citrus Aurantium Peel Powder, Cinnamomum Zeylanicum Bark Powder, Syzygium Aromaticum (Clove) Bud Powder, Laurus Nobilis Leaf Powder, Illicium Verum (Star Anise) Powder, Lavandula Angustifolia (Lavender) Flower Powder, Cinnamomum Camphora (Bhimsen Camphor).</p>"
+          }
+        },
+        "accordion_24": {
           "type": "accordion",
           "settings": {
             "title": "Do note this",
             "text": "<p>Yadom is a herbal aroma product, not a medicine. It is not intended to diagnose, treat, cure or prevent any condition, and it is not a substitute for medical advice.</p><p>For external aromatic use only. Never swallow the contents. Keep the jar closed and out of reach of children. Keep it away from your eyes. Store it cool, dark and capped.</p>"
           }
         },
-        "accordion_15": {
+        "accordion_25": {
+          "type": "accordion",
+          "settings": {
+            "title": "Product details",
+            "text": "<p>Net weight: 6 g a jar<br/>MRP: ₹249 a jar (incl. of all taxes)<br/>Unit price: ₹41.5 per g<br/>Country of origin: India</p><p>Manufactured by: TYMK Health &amp; Wellness Private Limited, Tunday - Samlaya Road, Next to GEB Sub Station, Vadodara, Gujarat 391775</p><p>Marketed by: Vamayra Global Pvt. Ltd., TR-1056, Joy Tower, Sector 62, Noida, U.P. 201309</p><p>Queries: care@yadom.life · Ph: 9319403111</p>"
+          }
+        },
+        "accordion_26": {
           "type": "accordion",
           "settings": {
             "title": "Shipping & returns",
@@ -108,21 +177,32 @@
         }
       },
       "block_order": [
-        "feature_1",
-        "feature_2",
-        "feature_3",
+        "pack_photo_1",
+        "pack_photo_2",
+        "pack_photo_3",
         "feature_4",
-        "store_5",
-        "store_6",
-        "store_7",
-        "store_8",
-        "stat_9",
-        "stat_10",
-        "stat_11",
-        "stat_12",
-        "accordion_13",
-        "accordion_14",
-        "accordion_15"
+        "feature_5",
+        "feature_6",
+        "feature_7",
+        "feature_8",
+        "feature_9",
+        "why_10",
+        "why_11",
+        "why_12",
+        "why_13",
+        "store_14",
+        "store_15",
+        "store_16",
+        "store_17",
+        "highlight_18",
+        "highlight_19",
+        "highlight_20",
+        "highlight_21",
+        "accordion_22",
+        "accordion_23",
+        "accordion_24",
+        "accordion_25",
+        "accordion_26"
       ],
       "settings": {
         "lede": "A pocket-sized herbal aroma inhaler for quick, cooling resets. Open, inhale, reset. 100% herbal. No artificial stimulants.",
@@ -132,7 +212,10 @@
         "unit": "jar",
         "note": "Free shipping · Prepaid orders only",
         "video_url": "https://cdn.shopify.com/videos/c/o/v/55f986b1d3594b5e896344b08015250b.mp4",
-        "offer_prices": "SPECIAL, JODI350, 45633360068661, 350\nSPECIAL, HUSTLE600, 45633360101429, 600"
+        "offer_prices": "SPECIAL, JODI350, 45633360068661, 350\nSPECIAL, HUSTLE600, 45633360101429, 600",
+        "subline": "15 botanicals · 100% herbal · 6 g",
+        "why_heading": "Why you'll love it",
+        "pack_photos": true
       }
     },
     "nudges": {
@@ -179,21 +262,24 @@
           "type": "step",
           "settings": {
             "title": "Open",
-            "text": "Twist the cap off. Do not tip it, do not shake it. Everything stays where it is."
+            "text": "Twist the cap off. Do not tip it, do not shake it. Everything stays where it is.",
+            "image": "shopify://shop_images/yadom-inhaler-step-open.jpg"
           }
         },
         "step_2": {
           "type": "step",
           "settings": {
             "title": "Inhale",
-            "text": "Hold the jar two to five centimetres from one nostril. Near it, never inside it. Breathe in slowly, once or twice. Then the other side. Go gentle on the first go. It is stronger than it looks."
+            "text": "Hold the jar two to five centimetres from one nostril. Near it, never inside it. Breathe in slowly, once or twice. Then the other side. Go gentle on the first go. It is stronger than it looks.",
+            "image": "shopify://shop_images/yadom-inhaler-step-inhale.jpg"
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
             "title": "Reset",
-            "text": "Take the pause. That is the whole thing. Then get on with your day."
+            "text": "Take the pause. That is the whole thing. Then get on with your day.",
+            "image": "shopify://shop_images/yadom-inhaler-step-reset.jpg"
           }
         }
       },
@@ -214,7 +300,8 @@
           "settings": {
             "title": "The cold hit",
             "names": "Menthol · Camphor · Borneol · Bhimsen camphor",
-            "text": "Four cooling aromatics layered so the cold arrives sharp and then holds. The part that widens your eyes."
+            "text": "Four cooling aromatics layered so the cold arrives sharp and then holds. The part that widens your eyes.",
+            "image": "shopify://shop_images/yadom-inhaler-note-cold.jpg"
           }
         },
         "note_2": {
@@ -222,7 +309,8 @@
           "settings": {
             "title": "The clearing",
             "names": "Eucalyptus leaf oil · Peppermint leaf",
-            "text": "The wide, green, open-window note. Your nose knows it before your brain does."
+            "text": "The wide, green, open-window note. Your nose knows it before your brain does.",
+            "image": "shopify://shop_images/yadom-inhaler-note-clearing.jpg"
           }
         },
         "note_3": {
@@ -230,7 +318,8 @@
           "settings": {
             "title": "The Indian floor",
             "names": "Tulsi · Ginger · Lemongrass",
-            "text": "The reason Yadom smells like something rather than just cold."
+            "text": "The reason Yadom smells like something rather than just cold.",
+            "image": "shopify://shop_images/yadom-inhaler-note-floor.jpg"
           }
         },
         "note_4": {
@@ -238,7 +327,8 @@
           "settings": {
             "title": "The warm edge",
             "names": "Clove · Cinnamon bark · Star anise · Bay leaf",
-            "text": "Spice-rack aromatics that round the sharpness off, so a deep inhale feels full."
+            "text": "Spice-rack aromatics that round the sharpness off, so a deep inhale feels full.",
+            "image": "shopify://shop_images/yadom-inhaler-note-warm.jpg"
           }
         },
         "note_5": {
@@ -246,7 +336,8 @@
           "settings": {
             "title": "The soft landing",
             "names": "Lavender · Orange peel",
-            "text": "The last thing you notice after the cold. Bright, then quiet."
+            "text": "The last thing you notice after the cold. Bright, then quiet.",
+            "image": "shopify://shop_images/yadom-inhaler-note-soft.jpg"
           }
         }
       },
@@ -381,6 +472,48 @@
         "link": "shopify://products/magnesium-body-lotion",
         "look": "cream"
       }
+    },
+    "spots": {
+      "type": "v5-spots",
+      "blocks": {
+        "spot_1": {
+          "type": "spot",
+          "settings": {
+            "title": "Fits your pocket",
+            "image": "shopify://shop_images/yadom-inhaler-look-pocket.jpg"
+          }
+        },
+        "spot_2": {
+          "type": "spot",
+          "settings": {
+            "title": "Real herbs inside",
+            "image": "shopify://shop_images/yadom-inhaler-look-herbs.jpg"
+          }
+        },
+        "spot_3": {
+          "type": "spot",
+          "settings": {
+            "title": "Cool in one breath",
+            "image": "shopify://shop_images/yadom-inhaler-look-breath.jpg"
+          }
+        },
+        "spot_4": {
+          "type": "spot",
+          "settings": {
+            "title": "100% herbal",
+            "image": "shopify://shop_images/yadom-inhaler-look-herbal.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "spot_1",
+        "spot_2",
+        "spot_3",
+        "spot_4"
+      ],
+      "settings": {
+        "heading": "A closer look"
+      }
     }
   },
   "order": [
@@ -388,6 +521,7 @@
     "nudges",
     "strip",
     "steps",
+    "spots",
     "inside",
     "reviews",
     "videos",

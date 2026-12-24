@@ -101,6 +101,13 @@ h1, h2, h3, h4 { line-height: 1.02; word-spacing: 0; text-wrap: balance; }
 
 .jdgm-box .jm-button--primary, .jdgm-box .jdgm-write-rev-link { background: var(--ink) !important; border-color: var(--ink) !important; color: var(--cream) !important; min-height: 44px; }
 
+/* mood colour: green for Reset, the inhaler; maroon for Relax, the lotion. Icons, ticks, the picked pack and the ingredient band follow it */
+body.template-product { --mood: var(--green); --mood-d: var(--green-d); } body.template-product-lotion { --mood: var(--maroon); --mood-d: var(--maroon); }
+.template-product .subl, .template-product .packs-h b, .template-product .notes h3, .template-product .info .hl span { color: var(--mood-d); }
+.template-product .pack .best, .template-product .step b, .template-product .why li::before, .template-product .pricebox .save, .template-product .ydm-offer-box, .template-product .inside { background: var(--mood) !important; }
+.template-product .thumbs button[aria-current="true"], .template-product .variant-options input:checked + .pack { box-shadow: inset 0 0 0 2px var(--mood); }
+.template-product-lotion .reviews { background: var(--cream); color: var(--ink); }
+
 /* ---------- home ---------- */
 .vbox { border: 0; background: transparent; }
 .hero-cue { bottom: 28px; letter-spacing: 0; font-size: var(--t3); } .hero-cue .chunk { min-width: 220px; min-height: 52px; }

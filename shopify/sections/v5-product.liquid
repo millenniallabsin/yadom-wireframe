@@ -12,8 +12,19 @@
     assign current = product.selected_or_first_available_variant
   endif
   assign hero_image = product.featured_image
-  if section.settings.pack_photos and current.image != blank
-    assign hero_image = current.image
+  assign pack_pics = section.blocks | where: 'type', 'pack_photo'
+  assign hero_key = hero_image.id
+  if section.settings.pack_photos
+    if current.image != blank
+      assign hero_image = current.image
+      assign hero_key = hero_image.id
+    endif
+    for block in pack_pics
+      if block.settings.image != blank and current.title contains block.settings.pack
+        assign hero_image = block.settings.image
+        assign hero_key = block.id
+      endif
+    endfor
   endif
   assign features = section.blocks | where: 'type', 'feature'
   assign whys = section.blocks | where: 'type', 'why'
@@ -39,7 +50,8 @@
       </div>
       {%- if product.images.size > 1 -%}
       <div class="thumbs" id="thumbs">
-        {%- for image in product.images -%}<button type="button" aria-label="Image {{ forloop.index }}"{% if image.id == hero_image.id %} aria-current="true"{% endif %} data-image="{{ image.id }}" data-src="{{ image | image_url: width: 1200 }}" data-alt="{{ image.alt | default: product.title | escape }}"><img src="{{ image | image_url: width: 200 }}" alt="" width="100" height="100" loading="lazy"></button>{%- endfor -%}
+        {%- if section.settings.pack_photos -%}{%- for block in pack_pics -%}{%- if block.settings.image != blank -%}<button type="button" aria-label="{{ block.settings.pack | escape }}"{% if block.id == hero_key %} aria-current="true"{% endif %} data-image="{{ block.id }}" data-src="{{ block.settings.image | image_url: width: 1200 }}" data-alt="{{ block.settings.image.alt | default: product.title | escape }}" {{ block.shopify_attributes }}><img src="{{ block.settings.image | image_url: width: 200 }}" alt="" width="100" height="100" loading="lazy"></button>{%- endif -%}{%- endfor -%}{%- endif -%}
+        {%- for image in product.images -%}<button type="button" aria-label="Image {{ forloop.index }}"{% if image.id == hero_key %} aria-current="true"{% endif %} data-image="{{ image.id }}" data-src="{{ image | image_url: width: 1200 }}" data-alt="{{ image.alt | default: product.title | escape }}"><img src="{{ image | image_url: width: 200 }}" alt="" width="100" height="100" loading="lazy"></button>{%- endfor -%}
       </div>
       {%- endif -%}
       {%- if float_src != blank -%}
@@ -62,9 +74,25 @@
             {%- for v in product.variants -%}
               {%- assign bits = v.title | split: ' Pack of ' -%}
               {%- assign units = v.title | split: 'of ' | last | plus: 0 -%}{%- if units < 1 or v.title contains 'Single' -%}{%- assign units = 1 -%}{%- endif -%}
-              <input class="sr" type="radio" name="pack" id="pack-{{ v.id }}" value="{{ v.title | escape }}" data-id="{{ v.id }}"{% if section.settings.pack_photos and v.image != blank %} data-image="{{ v.image.id }}"{% endif %}{% if v.id == current.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %}>
-              <label class="pack{% if section.settings.pack_photos and v.image != blank %} has-pic{% endif %}" for="pack-{{ v.id }}">
-                {%- if section.settings.pack_photos and v.image != blank -%}<img class="ppic" src="{{ v.image | image_url: width: 240 }}" alt="" width="84" height="84">{%- endif -%}
+              {%- liquid
+                assign pic = blank
+                assign pic_key = blank
+                if section.settings.pack_photos
+                  if v.image != blank
+                    assign pic = v.image
+                    assign pic_key = v.image.id
+                  endif
+                  for block in pack_pics
+                    if block.settings.image != blank and v.title contains block.settings.pack
+                      assign pic = block.settings.image
+                      assign pic_key = block.id
+                    endif
+                  endfor
+                endif
+              -%}
+              <input class="sr" type="radio" name="pack" id="pack-{{ v.id }}" value="{{ v.title | escape }}" data-id="{{ v.id }}"{% if pic != blank %} data-image="{{ pic_key }}"{% endif %}{% if v.id == current.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %}>
+              <label class="pack{% if pic != blank %} has-pic{% endif %}" for="pack-{{ v.id }}">
+                {%- if pic != blank -%}<img class="ppic" src="{{ pic | image_url: width: 240 }}" alt="" width="84" height="84">{%- endif -%}
                 {%- if section.settings.best_pack != blank and v.title contains section.settings.best_pack -%}<span class="best">Best value</span>{%- endif -%}
                 <span class="pn">{{ bits[0] | escape }}</span>
                 {%- if bits.size > 1 -%}<span class="pc">Pack of {{ bits[1] | escape }}</span>{%- endif -%}
@@ -175,6 +203,7 @@
       "type": "checkbox",
       "id": "pack_photos",
       "label": "Show each pack's own photo",
+      "info": "Uses the variant photo, or a Pack photo block if there is one",
       "default": false
     },
     {
@@ -243,6 +272,14 @@
             {
               "value": "massage",
               "label": "Massage"
+            },
+            {
+              "value": "botanicals",
+              "label": "Botanicals"
+            },
+            {
+              "value": "share",
+              "label": "Share"
             }
           ],
           "default": "herbal"
@@ -252,6 +289,23 @@
           "id": "label",
           "label": "Label",
           "default": "100% herbal"
+        }
+      ]
+    },
+    {
+      "type": "pack_photo",
+      "name": "Pack photo",
+      "settings": [
+        {
+          "type": "text",
+          "id": "pack",
+          "label": "Pack (name contains)",
+          "default": "Pack of 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo (square)"
         }
       ]
     },
