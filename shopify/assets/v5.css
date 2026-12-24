@@ -125,6 +125,8 @@ a { color: inherit; } img, video, canvas { display: block; max-width: 100%; } bu
 .toast { max-width: calc(100vw - 24px); }
 @media (max-width: 960px) {
   .vrow { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; width: 100%; margin-top: 28px; padding: 0 16px 8px; } .vtile { flex: 0 0 62%; scroll-snap-align: center; }
-  .faddr { font-size: 14px; }
+  .fbottom { flex-wrap: nowrap; } .faddr { flex-basis: auto; font-size: 14px; }
   .toast { font-size: 16px; }
 }
+.stars, .stars-row .s { background: linear-gradient(90deg, currentColor var(--fill, 100%), transparent 0); -webkit-background-clip: text; background-clip: text; position: relative; }
+.stars i, .stars-row .s i { font-style: normal; -webkit-text-fill-color: transparent; }

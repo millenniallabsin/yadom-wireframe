@@ -4,6 +4,7 @@
     {%- assign rated = product -%}
     {%- if rated == blank -%}{%- assign rated = section.settings.product -%}{%- endif -%}
     {%- render 'v5-stars', product: rated, style: 'big' -%}
+    {%- if product == blank and rated != blank -%}<div class="cta"><a class="chunk cream big" href="{{ rated.url }}#reviews">Read all reviews</a></div>{%- endif -%}
     {%- if section.blocks.size > 0 -%}<div class="jdgm-box">{%- for block in section.blocks -%}{% render block %}{%- endfor -%}</div>{%- endif -%}
   </div>
 </section>

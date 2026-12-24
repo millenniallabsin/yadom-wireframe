@@ -226,3 +226,5 @@
 .sbar .p small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sbar .p { min-width: 0; }
 .gokwik-marge.buy-now { grid-column: auto; }
 @media (max-width: 960px) { .packs.two { grid-template-columns: 1fr; } .pack .best { right: auto; left: 12px; } .pack .pj { grid-column: 1; } .gokwik-marge.buy-now { grid-column: 1 / -1; } .thumbs { padding-bottom: 6px; } }
+@media (max-width: 960px) { .gal { top: 0; } }
+.xs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
