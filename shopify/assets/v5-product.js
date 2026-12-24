@@ -6,17 +6,13 @@
   var Y = window.Yadom, form = $("#product-form"); if (!form) return;
   var variants = JSON.parse($("#v5-variants").textContent);
 
-  /* pictures, plus the 3D jar which only loads when asked for */
-  var thumbs = $$("#thumbs button"), main = $("#gimg"), cv = $("#gcv"), slide = 0, jar = null;
+  /* pictures */
+  var thumbs = $$("#thumbs button"), main = $("#gimg"), slide = 0;
   function show(i) {
     slide = (i + thumbs.length) % thumbs.length;
-    var b = thumbs[slide], is3d = b.classList.contains("t3d");
+    var b = thumbs[slide];
     thumbs.forEach(function (o, k) { o.setAttribute("aria-current", String(k === slide)); });
-    if (main) main.hidden = is3d;
-    if (cv) { cv.hidden = !is3d; $("#g3dbg").hidden = !is3d; $("#gtag").hidden = !is3d; }
-    if (!is3d) { main.src = b.dataset.src; main.alt = b.dataset.alt; if (jar) jar.stop(); return; }
-    if (jar) { jar.start(); return; }
-    import(cv.dataset.module).then(function () { if (!jar) jar = window.YJar.mount(cv); if (!cv.hidden) jar.start(); }).catch(function () { show(0); });
+    main.src = b.dataset.src; main.alt = b.dataset.alt;
   }
   thumbs.forEach(function (b, k) { b.addEventListener("click", function () { show(k); }); });
   if ($("#gp")) { $("#gp").addEventListener("click", function () { show(slide - 1); }); $("#gn").addEventListener("click", function () { show(slide + 1); }); }

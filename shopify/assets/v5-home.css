@@ -383,17 +383,6 @@ button, input { font: inherit; color: inherit; }
   .pcard:hover { --ty: 0; --rot: 0deg; }
 }
 
-/* desktop: both cards and the heading always fit one screen, whatever the window height */
-@media (min-width: 961px) {
-  .shop { padding: 40px 0 48px; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
-  .shop .sec-h { font-size: clamp(48px, 9vh, 104px); margin-bottom: 20px; }
-  .cards { --cw: min(500px, 40vw, calc((100vh - 9vh - 210px) / 1.25)); grid-template-columns: repeat(2, var(--cw)); justify-content: center; width: 100%; gap: 32px; }
-  .pcard { padding: 16px 16px 22px; }
-  .pacts { left: 10px; right: 10px; bottom: 10px; gap: 8px; }
-  .pacts a, .pacts button { height: clamp(38px, calc(var(--cw) * .14), 54px); font-size: clamp(13px, calc(var(--cw) * .05), 20px); padding: 0 12px; white-space: nowrap; gap: 8px; }
-  .pt { padding-top: 12px; } .pt h3 { font-size: clamp(40px, 6vh, 64px); } .pt .sub { font-size: clamp(14px, 2vh, 18px); margin-top: 2px; }
-}
-
 /* ===== Shopify build ===== */
 .hero-cue { color: var(--ink); }
 .loud h2 .small { font-size: clamp(30px, 3.6vw, 56px); line-height: 1; margin-bottom: 10px; }
@@ -404,7 +393,28 @@ button, input { font: inherit; color: inherit; }
 .pcard > .pacts.below { display: grid; position: static; transform: none; padding: 14px 4px 2px; }
 .pcard > .pacts.below a.fill::after { content: ""; position: absolute; inset: 0; z-index: 2; }
 .pcard .pacts a.fill:hover { background: var(--yellow); }
-@media (min-width: 961px) { .cards { --cw: min(500px, 40vw, calc((100vh - 9vh - 290px) / 1.25)); } }
+/* Pick your mood: the button always takes the width of its card, and wraps before it can stick out */
+.pacts.below { grid-template-columns: minmax(0, 1fr); }
+.pcard > .pacts.below .fill { height: auto; min-height: 52px; min-width: 0; padding: 8px 16px; gap: 2px 14px; flex-wrap: wrap; justify-content: center; text-align: center; line-height: 1.1; }
+@media (min-width: 961px) {
+  .shop { padding: 56px 0 64px; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+  .shop .sec-h { font-size: clamp(56px, 10vh, 104px); margin-bottom: 28px; }
+  /* laptops: picture on the left, name and button on the right */
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(1240px, 100% - 64px); gap: 28px; }
+  .pcard { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 20px; padding: 22px; }
+  .pcard .ill { grid-column: 1; grid-row: 1 / -1; align-self: center; }
+  .pcard .pt { grid-column: 2; grid-row: 2; padding: 0; } .pt h3 { font-size: clamp(56px, 6vw, 88px); } .pt .sub { font-size: clamp(17px, 1.6vw, 22px); margin-top: 8px; }
+  .pcard > .pacts.below { grid-column: 2; grid-row: 3; padding: 22px 6px 0 0; }
+  .pcard > .pacts.below .fill { font-size: clamp(17px, 1.5vw, 20px); flex-direction: column; min-height: 64px; }
+}
+/* tall screens: picture on top, name and button below */
+@media (min-width: 961px) and (min-height: 900px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, min(500px, 40vw, (91vh - 330px) / 1.25))); justify-content: center; width: 100%; gap: 32px; }
+  .pcard { display: block; padding: 20px 20px 24px; }
+  .pcard .pt { padding-top: 16px; } .pt h3 { font-size: 64px; } .pt .sub { font-size: 18px; margin-top: 4px; }
+  .pcard > .pacts.below { padding: 16px 0 0; }
+  .pcard > .pacts.below .fill { flex-direction: row; min-height: 54px; }
+}
 .offer h2 { font-size: clamp(40px, 4.6vw, 72px); max-width: 22ch; margin: 0 auto; }
 .offer .mkt img.bl { height: 42px; }
 .story-grid.solo { grid-template-columns: 1fr; text-align: center; justify-items: center; } .story-grid.solo .body { margin-left: auto; margin-right: auto; }
