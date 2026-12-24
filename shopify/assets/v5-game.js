@@ -86,12 +86,12 @@
     for (var y = 12; y < H; y += 24) for (var x = 12 - ((t * 20) % 24); x < W; x += 24) { ctx.beginPath(); ctx.arc(x, y, 1.5, 0, 6.3); ctx.fill(); }
     ctx.fillStyle = C.cream; ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, H);
     for (var hx = 0; hx <= W + 40; hx += 20) ctx.lineTo(hx, H - GROUND - 30 - Math.sin((hx + t * 40) / 90) * 20);
-    ctx.lineTo(W, H); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
     noise.forEach(function (c) {
       var x = Math.round(c.x), y = Math.round(by(c));
       ctx.lineWidth = 3; ctx.strokeStyle = C.ink; ctx.fillStyle = C.red;
-      ctx.beginPath(); ctx.moveTo(x + 20, y + c.h - 4); ctx.lineTo(x + 14, y + c.h + 12); ctx.lineTo(x + 36, y + c.h - 4); ctx.closePath(); ctx.fill(); ctx.stroke();
-      rr(x, y, c.w, c.h, 23); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + 20, y + c.h - 4); ctx.lineTo(x + 14, y + c.h + 12); ctx.lineTo(x + 36, y + c.h - 4); ctx.closePath(); ctx.fill();
+      rr(x, y, c.w, c.h, 23); ctx.fill();
       ctx.fillRect(x + 22, y + c.h - 5, 11, 7);
       ctx.fillStyle = C.cream; ctx.font = FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(c.label, x + c.w / 2, y + c.h / 2 + 1);
     });
