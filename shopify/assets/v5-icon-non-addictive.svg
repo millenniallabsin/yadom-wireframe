@@ -13,6 +13,7 @@
       .cls-3 {
         fill: #06911B;
       }
+      .cls-1 { fill: #06911B; stroke: #06911B; stroke-width: 29px; }
     </style>
   </defs>
   <g>

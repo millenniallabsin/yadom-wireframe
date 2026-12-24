@@ -78,7 +78,7 @@ h1, h2, h3, h4 { line-height: 1.02; word-spacing: 0; text-wrap: balance; }
 .cta-row { grid-template-columns: 120px minmax(0, 1fr); gap: var(--s2); margin-top: var(--s4); } .cta-row .chunk { min-height: 52px; } .cta-row .buy-now, .gokwik-marge.buy-now { grid-column: 1 / -1; }
 .qty { height: 52px; border: 0; background: var(--white); box-shadow: inset 0 0 0 1px rgba(8, 0, 11, .18); justify-content: space-between; } .qty button { width: 44px; min-width: 40px; font-size: var(--t4); } .qty input, .qty span { width: 32px; font-size: var(--t3); }
 .note { margin-top: calc(var(--s2) * -1); text-align: center; opacity: .75; }
-.feats, .feats.six { gap: var(--s4) var(--s2); padding: var(--s4) 0 0; border-top: var(--hair); } .feats li { font-size: var(--t1); line-height: 1.15; gap: 6px; } .feats img, .feats svg, .feats.six svg { width: 44px; height: 44px; }
+.feats, .feats.six { gap: var(--s4) var(--s2); padding: 0; } .feats li { font-size: var(--t1); line-height: 1.15; gap: 6px; } .feats img, .feats svg, .feats.six svg { width: 44px; height: 44px; }
 .why { padding: var(--s4); border-radius: var(--r); } .why ul { gap: var(--s2); } .why li::before { font-size: 11px; top: 2px; }
 .mk { gap: var(--s2); } .mk a, .mk div { height: var(--tap); background: transparent; box-shadow: inset 0 0 0 1px rgba(8, 0, 11, .14); }
 .stats, .info .hl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); } .stats div { padding: var(--s3) var(--s2); border-radius: var(--r-s); } .stats b { font-size: var(--t5); } .info .hl span { min-height: 56px; padding: var(--s2) var(--s3); border-radius: var(--r-s); font-size: var(--t2); }

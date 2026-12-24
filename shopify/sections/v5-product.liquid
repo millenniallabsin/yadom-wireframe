@@ -63,6 +63,8 @@
       <h1>{{ product.title | escape }}</h1>
       {%- if section.settings.subline != blank -%}<p class="subl">{{ section.settings.subline | escape }}</p>{%- endif -%}
       <div class="proof">{% render 'v5-stars', product: product %}{%- if section.settings.sold != blank -%}<span class="sold">{{ section.settings.sold | escape }}</span>{%- endif -%}</div>
+      <p class="lede">{{ section.settings.lede | escape }}</p>
+      {%- if features.size > 0 -%}<ul class="feats{% if features.size > 4 %} six{% endif %}">{%- for block in features -%}<li {{ block.shopify_attributes }}>{% render 'v5-icon', name: block.settings.icon %}{{ block.settings.label | escape }}</li>{%- endfor -%}</ul>{%- endif -%}
       <div class="pricebox" id="product-price"><span class="now" data-price>{% render 'v5-inr', cents: current.price %}</span><s data-compare{% unless current.compare_at_price > current.price %} hidden{% endunless %}>{% render 'v5-inr', cents: current.compare_at_price %}</s><span data-badge hidden></span><span class="save" data-save{% unless current.compare_at_price > current.price %} hidden{% endunless %}>Save {% assign save = current.compare_at_price | default: current.price | minus: current.price %}{% render 'v5-inr', cents: save %}</span></div>
 
       {%- form 'product', product, id: 'product-form', class: 'pform' -%}
@@ -113,9 +115,6 @@
       {%- endform -%}
       <p class="note">{{ section.settings.note | escape }}</p>
       {%- if section.settings.offer_prices != blank -%}{% render 'ydm-offer-price', product: product, offer_lines: section.settings.offer_prices %}{%- endif -%}
-
-      <p class="lede">{{ section.settings.lede | escape }}</p>
-      {%- if features.size > 0 -%}<ul class="feats{% if features.size > 4 %} six{% endif %}">{%- for block in features -%}<li {{ block.shopify_attributes }}>{% render 'v5-icon', name: block.settings.icon %}{{ block.settings.label | escape }}</li>{%- endfor -%}</ul>{%- endif -%}
 
       {%- if whys.size > 0 -%}<div class="why"><h2>{{ section.settings.why_heading | escape }}</h2><ul>{%- for block in whys -%}<li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>{%- endfor -%}</ul></div>{%- endif -%}
 
