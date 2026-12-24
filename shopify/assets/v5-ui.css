@@ -45,7 +45,7 @@ h1, h2, h3, h4 { line-height: 1.02; word-spacing: 0; text-wrap: balance; }
 .chunk.white { background: transparent; }
 
 /* ---------- header, menu ---------- */
-.nav, .nav.solid { height: 64px; border: 0; padding: 0 var(--s2); } .nav.solid, body:not(.template-index) .nav { box-shadow: 0 1px 0 rgba(8, 0, 11, .1); }
+.nav, .nav.solid { height: 64px; border: 0; padding: 0 var(--s2); } .nav.solid, body:not(.template-index) .nav { background: var(--yellow); box-shadow: 0 1px 0 rgba(8, 0, 11, .1); }
 .nav .logo img, .nav .lockup { height: 48px; }
 .nav .l .chunk { background: transparent; padding: 0 var(--s3); font-size: var(--t2); gap: var(--s2); }
 .logo:hover, .nav .lockup:hover { transform: none; }
