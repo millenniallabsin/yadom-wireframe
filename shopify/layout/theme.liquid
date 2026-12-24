@@ -50,6 +50,7 @@
     </style>
   {%- endunless -%}
   {{ 'v5.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'v5.js' | asset_url }}" defer></script>
 
   <!-- Gokwik theme code start -->
   <link rel="dns-prefetch" href="https://pdp.gokwik.co/">
@@ -69,7 +70,6 @@
 
   {% sections 'footer-group' %}
 
-  <script src="{{ 'v5.js' | asset_url }}" defer></script>
   {%- unless own_styles -%}
     <script>window.YDM_CURSOR_ENABLED = false;</script>
     <script src="{{ 'yadom-cursor.js' | asset_url }}" defer></script>
