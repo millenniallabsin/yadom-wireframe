@@ -70,7 +70,7 @@ h1, h2, h3, h4 { line-height: 1.02; word-spacing: 0; text-wrap: balance; }
    Only the name, the prices, the pack names and the buttons are bold; everything else is plain text */
 .info { --air: 20px; display: flex; flex-direction: column; gap: 0; } .info > * { margin: var(--air) 0 0; } .info > h1 { margin: 0; } .proof:not(:has(*)) { display: none; }
 .info h1, .buy h1 { font-size: 30px; line-height: 1; }
-.info .subl { margin: 6px 0 0; word-spacing: var(--ws); font-family: var(--body); font-weight: 400; font-size: var(--t2); line-height: 1.35; letter-spacing: 0; text-transform: none; }
+.info .subl { margin: 6px 0 0; text-wrap: balance; word-spacing: var(--ws); font-family: var(--body); font-weight: 400; font-size: var(--t2); line-height: 1.35; letter-spacing: 0; text-transform: none; }
 .info .proof { margin: 10px 0 0; gap: var(--s3); } .stars-row { word-spacing: var(--ws); font-family: var(--body); font-weight: 400; font-size: var(--t1); min-height: 24px; margin: 0; } .stars-row .s { font-size: var(--t3); letter-spacing: 1px; } .info .lede { margin-top: 12px; }
 .sold { word-spacing: var(--ws); font-family: var(--body); font-weight: 400; font-size: var(--t1); letter-spacing: 0; text-transform: none; padding: 0; background: none; color: var(--ink); }
 .pricebox { padding: 0; border: 0; gap: var(--s2) var(--s3); align-items: center; } .pricebox .now { font-size: 32px; } .pricebox s { font-size: var(--t3); } .pricebox .save, .ydm-offer-box { font-size: var(--t1) !important; letter-spacing: 0; padding: 0 !important; background: none !important; color: var(--mood-d) !important; word-spacing: var(--ws); font-family: var(--body); font-weight: 700; text-transform: none; }
