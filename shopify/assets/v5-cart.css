@@ -3,7 +3,7 @@
 .bag h1 { font-size: clamp(64px, 9vw, 140px); line-height: .86; }
 .bag h1 span { color: var(--green); }
 .bag-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 36px; align-items: start; margin-top: 36px; }
-.ship-bar { background: var(--white); border: 3px solid var(--ink); border-radius: 16px; padding: 14px 18px; font-family: var(--head); font-weight: 900; font-size: 18px; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+.ship-bar { background: var(--white); border: 3px solid var(--ink); border-radius: 16px; padding: 14px 18px; word-spacing: 0; font-family: var(--head); font-weight: 900; font-size: 18px; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
 .ship-bar i { font-style: normal; width: 28px; height: 28px; border-radius: 50%; background: var(--green); color: var(--cream); display: grid; place-items: center; font-size: 16px; }
 .items { display: grid; gap: 14px; }
 .item { display: grid; grid-template-columns: 110px 1fr auto; gap: 18px; align-items: center; background: var(--white); border: 3px solid var(--ink); border-radius: 20px; padding: 14px; }
@@ -11,10 +11,10 @@
 .item h3 { font-size: 30px; } .item .pk { font-size: 15px; opacity: .8; margin: 4px 0 10px; }
 .item .row { display: flex; align-items: center; gap: 14px; }
 .qty { display: flex; align-items: center; border: 3px solid var(--ink); border-radius: 12px; background: var(--cream); height: 44px; }
-.qty button { width: 38px; height: 100%; border: 0; background: none; font-family: var(--head); font-weight: 900; font-size: 22px; cursor: pointer; }
-.qty span { min-width: 26px; text-align: center; font-family: var(--head); font-weight: 900; font-size: 20px; }
-.rm { border: 0; background: none; font-family: var(--head); font-weight: 900; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; text-decoration: underline; cursor: pointer; }
-.item .pr { text-align: right; font-family: var(--head); font-weight: 900; font-size: 30px; line-height: 1; }
+.qty button { width: 38px; height: 100%; border: 0; background: none; word-spacing: 0; font-family: var(--head); font-weight: 900; font-size: 22px; cursor: pointer; }
+.qty span { min-width: 26px; text-align: center; word-spacing: 0; font-family: var(--head); font-weight: 900; font-size: 20px; }
+.rm { border: 0; background: none; word-spacing: 0; font-family: var(--head); font-weight: 900; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; text-decoration: underline; cursor: pointer; }
+.item .pr { text-align: right; word-spacing: 0; font-family: var(--head); font-weight: 900; font-size: 30px; line-height: 1; }
 .item .pr s { display: block; font-size: 18px; opacity: .5; }
 .empty { text-align: center; padding: 60px 20px; background: var(--white); border: 3px solid var(--ink); border-radius: 24px; display: grid; justify-items: center; gap: 14px; }
 .empty img { width: 140px; animation: spin 40s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
@@ -22,11 +22,11 @@
 .sum { position: sticky; top: 120px; background: var(--yellow); border: 4px solid var(--ink); border-radius: 26px; padding: 26px; box-shadow: var(--sh); }
 .sum h2 { font-size: 40px; margin-bottom: 14px; }
 .sum .ln { display: flex; justify-content: space-between; padding: 8px 0; font-size: 18px; border-bottom: 2px dashed rgba(8,0,11,.25); }
-.sum .ln b { font-family: var(--head); font-weight: 900; font-size: 22px; }
-.sum .tot { border: 0; padding-top: 14px; } .sum .tot span { font-family: var(--head); font-weight: 900; font-size: 26px; text-transform: uppercase; } .sum .tot b { font-size: 40px; }
+.sum .ln b { word-spacing: 0; font-family: var(--head); font-weight: 900; font-size: 22px; }
+.sum .tot { border: 0; padding-top: 14px; } .sum .tot span { word-spacing: 0; font-family: var(--head); font-weight: 900; font-size: 26px; text-transform: uppercase; } .sum .tot b { font-size: 40px; }
 .sum .save { color: var(--green-d); }
 .sum .chunk { width: 100%; margin-top: 18px; }
-.sum .small { margin-top: 12px; font-family: var(--head); font-weight: 800; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; text-align: center; opacity: .8; }
+.sum .small { margin-top: 12px; word-spacing: 0; font-family: var(--head); font-weight: 800; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; text-align: center; opacity: .8; }
 .upsell { margin-top: 18px; background: var(--green); color: var(--cream); border: 3px solid var(--ink); border-radius: 20px; padding: 18px; display: grid; gap: 10px; }
 .upsell h3 { font-size: 28px; } .upsell p { font-size: 15px; } .upsell .chunk { justify-self: start; }
 .cross { background: var(--ink); color: var(--cream); padding: 80px 0 90px; border-top: 4px solid var(--ink); }

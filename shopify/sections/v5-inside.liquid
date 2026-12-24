@@ -4,7 +4,7 @@
     {%- if section.settings.lead != blank -%}<p class="lead">{{ section.settings.lead | escape }}</p>{%- endif -%}
     <div class="notes">
       {%- for block in section.blocks -%}
-        <div {{ block.shopify_attributes }}><h3>{{ block.settings.title | escape }}</h3><p class="ing">{{ block.settings.names | escape }}</p><p>{{ block.settings.text | escape }}</p>
+        <div {{ block.shopify_attributes }}><h3>{{ block.settings.title | escape }}</h3><p class="ing">{{ block.settings.names | replace: ' · ', ', ' | escape }}</p><p>{{ block.settings.text | escape }}</p>
           {%- if block.settings.image != blank -%}<div class="ipic">{{ block.settings.image | image_url: width: 500 | image_tag: loading: 'lazy' }}</div>{%- endif -%}
         </div>
       {%- endfor -%}
