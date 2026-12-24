@@ -3,7 +3,9 @@
     <h2 class="sec-h">{{ section.settings.heading | escape }}</h2>
     <div class="steps">
       {%- for block in section.blocks -%}
-        <div class="step" {{ block.shopify_attributes }}><b aria-hidden="true">0{{ forloop.index }}</b><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></div>
+        <div class="step" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}<div class="spic">{{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400,600,900', sizes: '(max-width: 960px) 90vw, 400px' }}</div>{%- endif -%}
+          <b aria-hidden="true">0{{ forloop.index }}</b><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></div>
       {%- endfor -%}
     </div>
   </div>
@@ -35,6 +37,11 @@
           "type": "textarea",
           "id": "text",
           "label": "Text"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo (4:5, optional)"
         }
       ]
     }

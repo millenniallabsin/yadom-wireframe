@@ -204,21 +204,24 @@
           "type": "step",
           "settings": {
             "title": "Recovery",
-            "text": "Gym, run, badminton, a long walk, a yoga class. Whatever your body did today, take two to three pumps and work it into the muscles that did the most, slowly, in circles. Magnesium and arnica, worked in properly. Then sit for a minute. You earned it."
+            "text": "Gym, run, badminton, a long walk, a yoga class. Whatever your body did today, take two to three pumps and work it into the muscles that did the most, slowly, in circles. Magnesium and arnica, worked in properly. Then sit for a minute. You earned it.",
+            "image": "shopify://shop_images/yadom-lotion-step-recovery.jpg"
           }
         },
         "step_2": {
           "type": "step",
           "settings": {
             "title": "Unwind",
-            "text": "Nine hours at a desk. A whole day on your feet. A commute that felt longer than the meeting. When your neck, shoulders, legs or feet feel tight, massage it in slowly and breathe out. It’s non-sticky, so you can get straight back to your evening."
+            "text": "Nine hours at a desk. A whole day on your feet. A commute that felt longer than the meeting. When your neck, shoulders, legs or feet feel tight, massage it in slowly and breathe out. It’s non-sticky, so you can get straight back to your evening.",
+            "image": "shopify://shop_images/yadom-lotion-step-unwind.jpg"
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
             "title": "Sleep routine",
-            "text": "Lights low, phone face down. Two to three pumps on your legs, feet and neck, in slow circles, one breath at a time. Lavender and chamomile set the mood, and a light, cool tingle tells you it’s working its way in. Then lights out."
+            "text": "Lights low, phone face down. Two to three pumps on your legs, feet and neck, in slow circles, one breath at a time. Lavender and chamomile set the mood, and a light, cool tingle tells you it’s working its way in. Then lights out.",
+            "image": "shopify://shop_images/yadom-lotion-step-sleep.jpg"
           }
         }
       },
@@ -239,7 +242,8 @@
           "settings": {
             "title": "The mineral soak",
             "names": "Magnesium chloride · Magnesium sulfate",
-            "text": "The same minerals you find in a bath-salt soak, in a lotion you can take anywhere. The main event."
+            "text": "The same minerals you find in a bath-salt soak, in a lotion you can take anywhere. The main event.",
+            "image": "shopify://shop_images/yadom-lotion-magnesium-salt.jpg"
           }
         },
         "note_2": {
@@ -247,7 +251,8 @@
           "settings": {
             "title": "The mountain flower",
             "names": "Arnica montana flower extract",
-            "text": "A bright yellow mountain flower that has been part of massage rituals for generations. Paired with magnesium for tight, tired spots."
+            "text": "A bright yellow mountain flower that has been part of massage rituals for generations. Paired with magnesium for tight, tired spots.",
+            "image": "shopify://shop_images/yadom-lotion-arnica-flowers.jpg"
           }
         },
         "note_3": {
@@ -255,7 +260,8 @@
           "settings": {
             "title": "The cool tingle",
             "names": "Menthol",
-            "text": "The light, cool feeling you notice first. Gentle, normal, and it fades as you massage it in."
+            "text": "The light, cool feeling you notice first. Gentle, normal, and it fades as you massage it in.",
+            "image": "shopify://shop_images/yadom-lotion-cool.jpg"
           }
         },
         "note_4": {
@@ -263,7 +269,8 @@
           "settings": {
             "title": "The soft finish",
             "names": "Shea butter · Mango butter · Cocoa butter",
-            "text": "Three rich butters that melt in and leave skin soft, never sticky. Your sheets will thank you."
+            "text": "Three rich butters that melt in and leave skin soft, never sticky. Your sheets will thank you.",
+            "image": "shopify://shop_images/yadom-lotion-butters.jpg"
           }
         },
         "note_5": {
@@ -271,7 +278,8 @@
           "settings": {
             "title": "The slow exhale",
             "names": "Lavender oil · Chamomile oil",
-            "text": "The last thing you notice. A calm, floral scent that tells your body the day is done."
+            "text": "The last thing you notice. A calm, floral scent that tells your body the day is done.",
+            "image": "shopify://shop_images/yadom-lotion-calm-scent.jpg"
           }
         }
       },
