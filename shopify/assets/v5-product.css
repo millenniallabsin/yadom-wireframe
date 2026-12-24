@@ -224,7 +224,9 @@
 @media (max-width: 960px) { .packs.two { grid-template-columns: 1fr; } .pack .best { right: auto; left: 12px; } .pack .pj { grid-column: 1; } .gokwik-marge.buy-now { grid-column: 1 / -1; } .thumbs { padding-bottom: 6px; } }
 @media (max-width: 960px) { .gal { top: 0; } }
 .xs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
-.ipic img { aspect-ratio: 4/5; object-fit: cover; }
+.notes > div { justify-content: flex-start; }
+.notes .ipic { margin-top: auto; padding: 14px 0 0; border: 0; border-radius: 0; background: none; } .notes .ipic img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border: 2px solid var(--ink); border-radius: 12px; }
+@media (max-width: 960px) { .notes .ipic img { aspect-ratio: 1; } }
 .spic { margin: 0 0 22px; border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; } .spic img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; }
 /* packs with their own photo, and longer galleries */
 .pack.has-pic { grid-template-columns: 84px minmax(0, 1fr); column-gap: 14px; align-content: center; min-height: 116px; }
