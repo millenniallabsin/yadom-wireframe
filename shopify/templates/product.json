@@ -116,30 +116,6 @@
             "link": "https://www.flipkart.com/yadom-life-herbal-inhaler-traditional-ingredients/p/itmf14f4c55a8411?pid=BPRHPY2FRZKMQS2X"
           }
         },
-        "highlight_18": {
-          "type": "highlight",
-          "settings": {
-            "text": "500+ inhales a jar"
-          }
-        },
-        "highlight_19": {
-          "type": "highlight",
-          "settings": {
-            "text": "15 botanicals"
-          }
-        },
-        "highlight_20": {
-          "type": "highlight",
-          "settings": {
-            "text": "Fits your pocket"
-          }
-        },
-        "highlight_21": {
-          "type": "highlight",
-          "settings": {
-            "text": "Made in India"
-          }
-        },
         "accordion_22": {
           "type": "accordion",
           "settings": {
@@ -194,10 +170,6 @@
         "store_15",
         "store_16",
         "store_17",
-        "highlight_18",
-        "highlight_19",
-        "highlight_20",
-        "highlight_21",
         "accordion_22",
         "accordion_23",
         "accordion_24",
@@ -217,36 +189,6 @@
         "why_heading": "Why you'll love it",
         "pack_photos": true
       }
-    },
-    "nudges": {
-      "type": "v5-nudges",
-      "blocks": {
-        "pack_1": {
-          "type": "pack",
-          "settings": {
-            "title": "Make it a pack of 4",
-            "text": "One for the desk, one for the bag, one for the car, one to share.",
-            "button": "Pick the pack of 4",
-            "pack": "Pack of 4",
-            "look": "yellow"
-          }
-        },
-        "product_2": {
-          "type": "product",
-          "settings": {
-            "title": "Pair it with Magnesium Body Lotion",
-            "text": "The inhaler for your day, the lotion for your bedtime routine.",
-            "button": "See the lotion",
-            "product": "magnesium-body-lotion",
-            "look": "maroon"
-          }
-        }
-      },
-      "block_order": [
-        "pack_1",
-        "product_2"
-      ],
-      "settings": {}
     },
     "strip": {
       "type": "v5-strip",
@@ -518,7 +460,6 @@
   },
   "order": [
     "main",
-    "nudges",
     "strip",
     "steps",
     "spots",

@@ -69,30 +69,6 @@
             "text": "Paraben free and proudly made in India."
           }
         },
-        "highlight_11": {
-          "type": "highlight",
-          "settings": {
-            "text": "Supports sleep & muscle relaxation"
-          }
-        },
-        "highlight_12": {
-          "type": "highlight",
-          "settings": {
-            "text": "Magnesium + Arnica"
-          }
-        },
-        "highlight_13": {
-          "type": "highlight",
-          "settings": {
-            "text": "3 nourishing butters"
-          }
-        },
-        "highlight_14": {
-          "type": "highlight",
-          "settings": {
-            "text": "Made in India"
-          }
-        },
         "accordion_15": {
           "type": "accordion",
           "settings": {
@@ -140,10 +116,6 @@
         "why_8",
         "why_9",
         "why_10",
-        "highlight_11",
-        "highlight_12",
-        "highlight_13",
-        "highlight_14",
         "accordion_15",
         "accordion_16",
         "accordion_17",
@@ -160,36 +132,6 @@
         "why_heading": "Why you'll love it",
         "pack_photos": true
       }
-    },
-    "nudges": {
-      "type": "v5-nudges",
-      "blocks": {
-        "pack_1": {
-          "type": "pack",
-          "settings": {
-            "title": "Make it a pack of 2",
-            "text": "One for the nightstand, one for the gym bag.",
-            "button": "Pick the pack of 2",
-            "pack": "Pack of 2",
-            "look": "yellow"
-          }
-        },
-        "product_2": {
-          "type": "product",
-          "settings": {
-            "title": "Pair it with the Herbal Inhaler",
-            "text": "The inhaler for your day, the lotion for your bedtime routine.",
-            "button": "See the inhaler",
-            "product": "herbal-inhaler",
-            "look": "green"
-          }
-        }
-      },
-      "block_order": [
-        "pack_1",
-        "product_2"
-      ],
-      "settings": {}
     },
     "strip": {
       "type": "v5-strip",
@@ -454,7 +396,6 @@
   },
   "order": [
     "main",
-    "nudges",
     "strip",
     "steps",
     "spots",
