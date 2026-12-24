@@ -14,6 +14,8 @@
     var b = thumbs[slide];
     thumbs.forEach(function (o, k) { o.setAttribute("aria-current", String(k === slide)); });
     main.src = b.dataset.src; main.alt = b.dataset.alt;
+    /* keep the picked thumbnail in view, in a row on phones and a column on laptops */
+    var t = $("#thumbs"); t.scrollLeft = b.offsetLeft - t.offsetLeft - (t.clientWidth - b.offsetWidth) / 2; t.scrollTop = b.offsetTop - t.offsetTop - (t.clientHeight - b.offsetHeight) / 2;
   }
   thumbs.forEach(function (b, k) { b.addEventListener("click", function () { show(k); }); });
   function step(d) { var i = slide; do { i = (i + d + thumbs.length) % thumbs.length; } while (thumbs[i].hidden && i !== slide); show(i); }
@@ -37,7 +39,7 @@
         /* only the picked pack's own photo stays in the row; photos that are not about a pack always stay */
         thumbs.forEach(function (b) { if (packPics.indexOf(b.dataset.image) > -1) b.hidden = b.dataset.image !== r.dataset.image; });
         var pic = r.dataset.image ? thumbs.findIndex(function (b) { return b.dataset.image === r.dataset.image; }) : -1;
-        if (pic > -1) { show(pic); $("#thumbs").scrollLeft = 0; } else if (thumbs[slide].hidden) step(1);
+        if (pic > -1) { show(pic); } else if (thumbs[slide].hidden) step(1);
       }
       var u = new URL(location.href); u.searchParams.set("variant", r.dataset.id); history.replaceState(history.state, "", u);
     });

@@ -130,8 +130,7 @@
         "unit": "bottle",
         "note": "Free shipping · Prepaid orders only",
         "why_heading": "Why you'll love it",
-        "pack_photos": true,
-        "icons_below": true
+        "pack_photos": true
       }
     },
     "strip": {
