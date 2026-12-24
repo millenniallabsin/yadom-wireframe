@@ -50,8 +50,14 @@
       </div>
       {%- if product.images.size > 1 -%}
       <div class="thumbs" id="thumbs">
-        {%- if section.settings.pack_photos -%}{%- for block in pack_pics -%}{%- if block.settings.image != blank -%}<button type="button" aria-label="{{ block.settings.pack | escape }}"{% if block.id == hero_key %} aria-current="true"{% endif %} data-image="{{ block.id }}" data-src="{{ block.settings.image | image_url: width: 1200 }}" data-alt="{{ block.settings.image.alt | default: product.title | escape }}" {{ block.shopify_attributes }}><img src="{{ block.settings.image | image_url: width: 200 }}" alt="" width="100" height="100" loading="lazy"></button>{%- endif -%}{%- endfor -%}{%- endif -%}
-        {%- for image in product.images -%}<button type="button" aria-label="Image {{ forloop.index }}"{% if image.id == hero_key %} aria-current="true"{% endif %} data-image="{{ image.id }}" data-src="{{ image | image_url: width: 1200 }}" data-alt="{{ image.alt | default: product.title | escape }}"><img src="{{ image | image_url: width: 200 }}" alt="" width="100" height="100" loading="lazy"></button>{%- endfor -%}
+        {%- if section.settings.pack_photos -%}{%- for block in pack_pics -%}{%- if block.settings.image != blank -%}<button type="button" aria-label="{{ block.settings.pack | escape }}"{% if block.id == hero_key %} aria-current="true"{% else %} hidden{% endif %} data-image="{{ block.id }}" data-src="{{ block.settings.image | image_url: width: 1200 }}" data-alt="{{ block.settings.image.alt | default: product.title | escape }}" {{ block.shopify_attributes }}><img src="{{ block.settings.image | image_url: width: 200 }}" alt="" width="100" height="100" loading="lazy"></button>{%- endif -%}{%- endfor -%}{%- endif -%}
+        {%- assign skip_name = section.settings.skip_image.src | split: '?' | first | split: '/' | last -%}
+        {%- for image in product.images -%}
+          {%- assign image_name = image.src | split: '?' | first | split: '/' | last -%}
+          {%- if skip_name != blank and image_name == skip_name -%}{%- continue -%}{%- endif -%}
+          {%- assign other_pack = false -%}
+          {%- if section.settings.pack_photos and image.id != hero_key -%}{%- for v in product.variants -%}{%- if v.image.id == image.id -%}{%- assign other_pack = true -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+          <button type="button" aria-label="Image {{ forloop.index }}"{% if image.id == hero_key %} aria-current="true"{% endif %}{% if other_pack %} hidden{% endif %} data-image="{{ image.id }}" data-src="{{ image | image_url: width: 1200 }}" data-alt="{{ image.alt | default: product.title | escape }}"><img src="{{ image | image_url: width: 200 }}" alt="" width="100" height="100" loading="lazy"></button>{%- endfor -%}
       </div>
       {%- endif -%}
       {%- if float_src != blank -%}
@@ -204,6 +210,12 @@
       "label": "Show each pack's own photo",
       "info": "Uses the variant photo, or a Pack photo block if there is one",
       "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "skip_image",
+      "label": "Gallery photo to leave out",
+      "info": "Use it when a product photo shows the same thing as a pack photo"
     },
     {
       "type": "video",

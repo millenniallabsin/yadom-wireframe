@@ -187,7 +187,8 @@
         "offer_prices": "SPECIAL, JODI350, 45633360068661, 350\nSPECIAL, HUSTLE600, 45633360101429, 600",
         "subline": "15 botanicals · 100% herbal · 6 g",
         "why_heading": "Why you'll love it",
-        "pack_photos": true
+        "pack_photos": true,
+        "skip_image": "shopify://shop_images/5_06f1e97d-3b54-40e9-8b04-22e1a86f460a.png"
       }
     },
     "strip": {

@@ -16,7 +16,8 @@
     main.src = b.dataset.src; main.alt = b.dataset.alt;
   }
   thumbs.forEach(function (b, k) { b.addEventListener("click", function () { show(k); }); });
-  if ($("#gp")) { $("#gp").addEventListener("click", function () { show(slide - 1); }); $("#gn").addEventListener("click", function () { show(slide + 1); }); }
+  function step(d) { var i = slide; do { i = (i + d + thumbs.length) % thumbs.length; } while (thumbs[i].hidden && i !== slide); show(i); }
+  if ($("#gp")) { $("#gp").addEventListener("click", function () { step(-1); }); $("#gn").addEventListener("click", function () { step(1); }); }
 
   /* packs */
   var idEl = $("#variant-id"), add = $("#add"), box = $("#product-price"), now = $("[data-price]", box), mrp = $("[data-compare]", box), save = $("[data-save]", box);
@@ -28,11 +29,16 @@
     $$("[data-pack-name]").forEach(function (el) { el.textContent = v.title; });
     add.disabled = !v.available; add.textContent = v.available ? "Add to cart" : "Sold out";
   }
+  var packPics = $$(".variant-options input").map(function (r) { return r.dataset.image; }).filter(Boolean);
   $$(".variant-options input").forEach(function (r) {
     r.addEventListener("change", function () {
       idEl.value = r.dataset.id; paint();
-      var pic = r.dataset.image ? thumbs.findIndex(function (b) { return b.dataset.image === r.dataset.image; }) : -1;
-      if (pic > -1) show(pic);
+      if (thumbs.length) {
+        /* only the picked pack's own photo stays in the row; photos that are not about a pack always stay */
+        thumbs.forEach(function (b) { if (packPics.indexOf(b.dataset.image) > -1) b.hidden = b.dataset.image !== r.dataset.image; });
+        var pic = r.dataset.image ? thumbs.findIndex(function (b) { return b.dataset.image === r.dataset.image; }) : -1;
+        if (pic > -1) { show(pic); $("#thumbs").scrollLeft = 0; } else if (thumbs[slide].hidden) step(1);
+      }
       var u = new URL(location.href); u.searchParams.set("variant", r.dataset.id); history.replaceState(history.state, "", u);
     });
   });
