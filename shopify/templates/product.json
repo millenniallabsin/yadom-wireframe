@@ -188,6 +188,7 @@
         "subline": "15 botanicals · 100% herbal · 6 g",
         "why_heading": "Why you'll love it",
         "pack_photos": true,
+        "icons_below": true,
         "skip_image": "shopify://shop_images/5_06f1e97d-3b54-40e9-8b04-22e1a86f460a.png"
       }
     },
