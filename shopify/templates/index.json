@@ -1,0 +1,237 @@
+{
+  "sections": {
+    "hero": {
+      "type": "v5-hero",
+      "settings": {
+        "heading": "Yadom Life. 100% Herbal. 200% Refreshing."
+      }
+    },
+    "news": {
+      "type": "v5-strip",
+      "settings": {
+        "text": "New: Magnesium Body Lotion|Free shipping on every order|Made in India|Herbal & loud",
+        "look": "thin"
+      }
+    },
+    "welcome": {
+      "type": "v5-welcome",
+      "settings": {
+        "line_1": "Welcome to Yadom.",
+        "line_2": "Grab a seat."
+      }
+    },
+    "strip_1": {
+      "type": "v5-strip",
+      "settings": {
+        "text": "Welcome to Yadom|Grab a seat|Herbal & loud|Pocket-sized|Made in India",
+        "look": "black"
+      }
+    },
+    "loud": {
+      "type": "v5-loud",
+      "settings": {
+        "small": "Made for",
+        "line_1": "every mood",
+        "line_2": "of your day"
+      }
+    },
+    "launch_banner": {
+      "type": "v5-banner",
+      "settings": {
+        "alt": "Magnesium Body Lotion is here",
+        "link": "shopify://products/magnesium-body-lotion",
+        "look": "cream"
+      }
+    },
+    "moods": {
+      "type": "v5-moods",
+      "blocks": {
+        "mood_1": {
+          "type": "mood",
+          "settings": {
+            "title": "Reset",
+            "sub": "Foggy to sharp.",
+            "product": "herbal-inhaler",
+            "button": "Herbal Inhaler",
+            "look": "green"
+          }
+        },
+        "mood_2": {
+          "type": "mood",
+          "settings": {
+            "title": "Relax",
+            "sub": "Wired to calm.",
+            "product": "magnesium-body-lotion",
+            "button": "Magnesium Lotion",
+            "look": "maroon"
+          }
+        }
+      },
+      "block_order": [
+        "mood_1",
+        "mood_2"
+      ],
+      "settings": {
+        "heading": "Pick your",
+        "heading_2": "mood"
+      }
+    },
+    "strip_2": {
+      "type": "v5-strip",
+      "settings": {
+        "text": "Pick your mood|Reset|Relax|Foggy to sharp|Wired to calm",
+        "look": "yellow"
+      }
+    },
+    "trail": {
+      "type": "v5-videos",
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {
+            "url": "https://cdn.shopify.com/videos/c/o/v/ace9590817f2420286303b5624fef13f.webm"
+          }
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {
+            "url": "https://cdn.shopify.com/videos/c/o/v/ec71afbaa6c04d7d8e0381776260b455.mp4"
+          }
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {
+            "url": "https://cdn.shopify.com/videos/c/o/v/fba085ac9f66483a9d643f8f8d17e4a1.mp4"
+          }
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {
+            "url": "https://cdn.shopify.com/videos/c/o/v/8c57048186ae4cb58b120379d6db934b.webm"
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4"
+      ],
+      "settings": {
+        "heading": "On the trail",
+        "anchor": "trail",
+        "instagram": "https://www.instagram.com/yadom_life",
+        "linkedin": "https://www.linkedin.com/company/yadomlife/"
+      }
+    },
+    "game": {
+      "type": "v5-game",
+      "settings": {
+        "heading": "Keep the Sun up.",
+        "text": "Dodge the city noise. Grab inhalers and lotions. The tortoise slows you down, yellow metal speeds you up.",
+        "shop_link": "/#shop"
+      }
+    },
+    "strip_3": {
+      "type": "v5-strip",
+      "settings": {
+        "text": "Open. Inhale. Reset.|Rub it in. Slow it down.|Herbal & loud|Made in India",
+        "look": "black"
+      }
+    },
+    "stores": {
+      "type": "v5-stores",
+      "blocks": {
+        "store_1": {
+          "type": "store",
+          "settings": {
+            "logo": "instamart"
+          }
+        },
+        "store_2": {
+          "type": "store",
+          "settings": {
+            "logo": "blinkit"
+          }
+        },
+        "store_3": {
+          "type": "store",
+          "settings": {
+            "logo": "amazon",
+            "link": "https://www.amazon.in/dp/B0HCZZ3QWS"
+          }
+        },
+        "store_4": {
+          "type": "store",
+          "settings": {
+            "logo": "flipkart",
+            "link": "https://www.flipkart.com/yadom-life-herbal-inhaler-traditional-ingredients/p/itmf14f4c55a8411?pid=BPRHPY2FRZKMQS2X"
+          }
+        }
+      },
+      "block_order": [
+        "store_1",
+        "store_2",
+        "store_3",
+        "store_4"
+      ],
+      "settings": {
+        "heading": "Also available on Amazon, Flipkart and your instant delivery apps.",
+        "text": "Same jar, same ritual."
+      }
+    },
+    "story": {
+      "type": "v5-story",
+      "settings": {
+        "heading": "India doesn't come with a volume knob.",
+        "heading_2": "So we made a switch.",
+        "text": "<p>Every Indian home has that one cupboard. Camphor, mint, tulsi, and whatever your grandmother swore by.</p><p>We took those rituals out of the cupboard and made them small enough to carry and loud enough to notice.</p>"
+      }
+    },
+    "strip_4": {
+      "type": "v5-strip",
+      "settings": {
+        "text": "Loved by the loud|Pocket reset|Carry the calm|Made in India",
+        "look": "black"
+      }
+    },
+    "reviews": {
+      "type": "v5-reviews",
+      "settings": {
+        "heading": "Reviews",
+        "product": "herbal-inhaler"
+      },
+      "blocks": {
+        "judge_me_reviews_review_widget_mTxmBm": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": true,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_mTxmBm"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "news",
+    "welcome",
+    "strip_1",
+    "loud",
+    "launch_banner",
+    "moods",
+    "strip_2",
+    "trail",
+    "game",
+    "strip_3",
+    "stores",
+    "story",
+    "strip_4",
+    "reviews"
+  ]
+}

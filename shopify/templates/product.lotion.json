@@ -1,0 +1,415 @@
+{
+  "sections": {
+    "main": {
+      "type": "v5-product",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "night",
+            "label": "Night unwind"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "relax",
+            "label": "Relaxation"
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "body",
+            "label": "Legs, feet & neck"
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "workout",
+            "label": "Post-workout"
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon": "bedtime",
+            "label": "Bedtime ritual"
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "icon": "massage",
+            "label": "Body massage"
+          }
+        },
+        "why_7": {
+          "type": "why",
+          "settings": {
+            "text": "Magnesium and arnica for the legs that carried you, the feet that stood all day and the neck that stared at a screen."
+          }
+        },
+        "why_8": {
+          "type": "why",
+          "settings": {
+            "text": "Three rich butters, zero stickiness, so your sheets stay happy."
+          }
+        },
+        "why_9": {
+          "type": "why",
+          "settings": {
+            "text": "Lavender and chamomile that smell like “do not disturb”."
+          }
+        },
+        "why_10": {
+          "type": "why",
+          "settings": {
+            "text": "Paraben free and proudly made in India."
+          }
+        },
+        "highlight_11": {
+          "type": "highlight",
+          "settings": {
+            "text": "Supports sleep & muscle relaxation"
+          }
+        },
+        "highlight_12": {
+          "type": "highlight",
+          "settings": {
+            "text": "Magnesium + Arnica"
+          }
+        },
+        "highlight_13": {
+          "type": "highlight",
+          "settings": {
+            "text": "3 nourishing butters"
+          }
+        },
+        "highlight_14": {
+          "type": "highlight",
+          "settings": {
+            "text": "Made in India"
+          }
+        },
+        "accordion_15": {
+          "type": "accordion",
+          "settings": {
+            "title": "What is this lotion?",
+            "text": "<p>It is the end of a long day and everything feels a little tight. This is your slow-down ritual before sleep. A rich body lotion with magnesium, the mineral in bath salts, and arnica flower extract, made for a slow, soothing massage. Shea, mango and cocoa butters keep skin soft, while lavender and chamomile bring the calm. A light, cool tingle tells you it is working its way in. Massage, breathe out, unwind slowly, and drift into your sleep routine.</p>"
+          }
+        },
+        "accordion_16": {
+          "type": "accordion",
+          "settings": {
+            "title": "Full ingredients",
+            "text": "<p>Aqua, Glycerin, Cetearyl Alcohol, Cetyl Alcohol, Glyceryl Stearate SE, Ceteareth-20, C12-15 Alkyl Benzoate, Coco-Caprylate/Caprate, Butyrospermum Parkii (Shea) Butter, Magnesium Chloride, Mangifera Indica (Mango) Seed Butter, Aloe Barbadensis Leaf Juice, Propanediol, Magnesium Sulfate, Theobroma Cacao (Cocoa) Seed Butter, Tocopherol, Phenoxyethanol, Sodium Benzoate, Arnica Montana Flower Extract, Menthol, Lavandula Angustifolia (Lavender) Oil, Chamomilla Recutita (Matricaria) Flower Oil, Disodium EDTA.</p>"
+          }
+        },
+        "accordion_17": {
+          "type": "accordion",
+          "settings": {
+            "title": "Do note this",
+            "text": "<p>For external use only. Try a little on your inner arm first. Keep away from eyes, cuts and just-shaved skin. Stop if skin turns red or itchy. A light, cool tingle is normal and fades. Keep out of reach of children. Store in a cool, dry place.</p><p>This is a cosmetic, not a medicine, and is not intended to diagnose, treat, cure or prevent any condition.</p>"
+          }
+        },
+        "accordion_18": {
+          "type": "accordion",
+          "settings": {
+            "title": "Product details",
+            "text": "<p>Net volume: 250 ml<br/>MRP: ₹565 (incl. of all taxes)<br/>Unit price: ₹2.26 per ml<br/>Use before: 24 months from manufacturing date<br/>Country of origin: India</p><p>Manufactured by: Bo International, Plot No. 1A, Street-2, Sector-4, Reliance Met City, Dadri Toy, Jhajjar, Haryana, India 124103. Licence No. COS8HR2025000015</p><p>Marketed by: Vamayra Global Pvt. Ltd., 9th Floor, Alt F Coworking, Joy Tower, Sector 62, Noida 201309</p><p>Queries: care@yadom.life · Ph: 9319403111</p>"
+          }
+        },
+        "accordion_19": {
+          "type": "accordion",
+          "settings": {
+            "title": "Shipping & returns",
+            "text": "<p>Shipping is free on every order, across India. We usually dispatch within 1 business day. Delivery takes 3 to 5 business days in metro cities and 5 to 8 elsewhere. Prepaid orders only, no COD.</p><p>We do not accept returns of opened or used products. If something arrives damaged, defective, wrong or missing, write to us within 7 days of delivery at care@yadom.life or on WhatsApp at +91 93194 03111. You can cancel any time before your order is dispatched.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6",
+        "why_7",
+        "why_8",
+        "why_9",
+        "why_10",
+        "highlight_11",
+        "highlight_12",
+        "highlight_13",
+        "highlight_14",
+        "accordion_15",
+        "accordion_16",
+        "accordion_17",
+        "accordion_18",
+        "accordion_19"
+      ],
+      "settings": {
+        "subline": "Lavender & Chamomile with Arnica Extract · 250 ml",
+        "lede": "A rich magnesium body lotion for your sleep routine. Massage in before bed, breathe out, unwind slowly.",
+        "default_pack": "Pack of 2",
+        "best_pack": "Pack of 2",
+        "unit": "bottle",
+        "note": "Free shipping · Prepaid orders only",
+        "why_heading": "Why you'll love it"
+      }
+    },
+    "nudges": {
+      "type": "v5-nudges",
+      "blocks": {
+        "pack_1": {
+          "type": "pack",
+          "settings": {
+            "title": "Make it a pack of 2",
+            "text": "One for the nightstand, one for the gym bag.",
+            "button": "Pick the pack of 2",
+            "pack": "Pack of 2",
+            "look": "yellow"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "title": "Pair it with the Herbal Inhaler",
+            "text": "The inhaler for your day, the lotion for your bedtime routine.",
+            "button": "See the inhaler",
+            "product": "herbal-inhaler",
+            "look": "green"
+          }
+        }
+      },
+      "block_order": [
+        "pack_1",
+        "product_2"
+      ],
+      "settings": {}
+    },
+    "strip": {
+      "type": "v5-strip",
+      "settings": {
+        "text": "Unwind slowly|Your sleep routine|Massage, breathe out|Paraben free|Non-sticky|Made in India",
+        "look": "black"
+      }
+    },
+    "steps": {
+      "type": "v5-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Recovery",
+            "text": "Gym, run, badminton, a long walk, a yoga class. Whatever your body did today, take two to three pumps and work it into the muscles that did the most, slowly, in circles. Magnesium and arnica, worked in properly. Then sit for a minute. You earned it."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Unwind",
+            "text": "Nine hours at a desk. A whole day on your feet. A commute that felt longer than the meeting. When your neck, shoulders, legs or feet feel tight, massage it in slowly and breathe out. It’s non-sticky, so you can get straight back to your evening."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Sleep routine",
+            "text": "Lights low, phone face down. Two to three pumps on your legs, feet and neck, in slow circles, one breath at a time. Lavender and chamomile set the mood, and a light, cool tingle tells you it’s working its way in. Then lights out."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "heading": "When to use"
+      }
+    },
+    "inside": {
+      "type": "v5-inside",
+      "blocks": {
+        "note_1": {
+          "type": "note",
+          "settings": {
+            "title": "The mineral soak",
+            "names": "Magnesium chloride · Magnesium sulfate",
+            "text": "The same minerals you find in a bath-salt soak, in a lotion you can take anywhere. The main event."
+          }
+        },
+        "note_2": {
+          "type": "note",
+          "settings": {
+            "title": "The mountain flower",
+            "names": "Arnica montana flower extract",
+            "text": "A bright yellow mountain flower that has been part of massage rituals for generations. Paired with magnesium for tight, tired spots."
+          }
+        },
+        "note_3": {
+          "type": "note",
+          "settings": {
+            "title": "The cool tingle",
+            "names": "Menthol",
+            "text": "The light, cool feeling you notice first. Gentle, normal, and it fades as you massage it in."
+          }
+        },
+        "note_4": {
+          "type": "note",
+          "settings": {
+            "title": "The soft finish",
+            "names": "Shea butter · Mango butter · Cocoa butter",
+            "text": "Three rich butters that melt in and leave skin soft, never sticky. Your sheets will thank you."
+          }
+        },
+        "note_5": {
+          "type": "note",
+          "settings": {
+            "title": "The slow exhale",
+            "names": "Lavender oil · Chamomile oil",
+            "text": "The last thing you notice. A calm, floral scent that tells your body the day is done."
+          }
+        }
+      },
+      "block_order": [
+        "note_1",
+        "note_2",
+        "note_3",
+        "note_4",
+        "note_5"
+      ],
+      "settings": {
+        "heading": "What's inside",
+        "lead": "Five ingredients, one slow ritual. Here is what each one brings.",
+        "fine": "Ingredient descriptions are general and not test results for this product."
+      }
+    },
+    "reviews": {
+      "type": "v5-reviews",
+      "settings": {
+        "heading": "Reviews"
+      },
+      "blocks": {
+        "judge_me_reviews_review_widget_mTxmBm": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": true,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_mTxmBm"
+      ]
+    },
+    "videos": {
+      "type": "v5-videos",
+      "settings": {
+        "heading": "In your hands",
+        "lead": "Real people, real bottles. Tag @yadom_life and you might end up here.",
+        "anchor": "videos",
+        "instagram": "https://www.instagram.com/yadom_life",
+        "linkedin": "https://www.linkedin.com/company/yadomlife/"
+      }
+    },
+    "faq": {
+      "type": "v5-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "What is the Yadom Magnesium Body Lotion?",
+            "answer": "<p>A rich body lotion with magnesium, arnica, three nourishing butters and lavender and chamomile oils, made for a slow, soothing massage as part of your sleep routine.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Why does it feel cool on my skin?",
+            "answer": "<p>It contains menthol, which gives a light, cool tingle. This is normal and fades.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Is it sticky or greasy?",
+            "answer": "<p>No. It has a non-sticky, non-greasy finish.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "How much should I use?",
+            "answer": "<p>2 to 3 pumps, massaged in slow circles wherever your body feels tight.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "When should I use it?",
+            "answer": "<p>Best before sleep, as part of your night routine. Also great after a long day on your feet or after a workout.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use it on my face?",
+            "answer": "<p>No. It is for the body only. Keep away from eyes, cuts and just-shaved skin.</p>"
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "Is it paraben free?",
+            "answer": "<p>Yes.</p>"
+          }
+        },
+        "question_8": {
+          "type": "question",
+          "settings": {
+            "question": "Shipping & returns",
+            "answer": "<p>Shipping is free on every order, across India. We usually dispatch within 1 business day. Delivery takes 3 to 5 business days in metro cities and 5 to 8 elsewhere. Prepaid orders only, no COD.</p><p>We do not accept returns of opened or used products. If something arrives damaged, defective, wrong or missing, write to us within 7 days of delivery at care@yadom.life or on WhatsApp at +91 93194 03111. You can cancel any time before your order is dispatched.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6",
+        "question_7",
+        "question_8"
+      ],
+      "settings": {
+        "heading": "Questions"
+      }
+    },
+    "banner": {
+      "type": "v5-banner",
+      "settings": {
+        "alt": "Pair it with the Herbal Inhaler",
+        "link": "shopify://products/herbal-inhaler",
+        "look": "cream"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "nudges",
+    "strip",
+    "steps",
+    "inside",
+    "reviews",
+    "videos",
+    "faq",
+    "banner"
+  ]
+}

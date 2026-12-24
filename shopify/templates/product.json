@@ -1,0 +1,398 @@
+{
+  "sections": {
+    "main": {
+      "type": "v5-product",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "herbal",
+            "label": "100% herbal"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "non-addictive",
+            "label": "Non-addictive"
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "pocket-size",
+            "label": "Pocket-sized"
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "cooling",
+            "label": "Cooling"
+          }
+        },
+        "store_5": {
+          "type": "store",
+          "settings": {
+            "logo": "instamart"
+          }
+        },
+        "store_6": {
+          "type": "store",
+          "settings": {
+            "logo": "blinkit"
+          }
+        },
+        "store_7": {
+          "type": "store",
+          "settings": {
+            "logo": "amazon",
+            "link": "https://www.amazon.in/dp/B0HCZZ3QWS"
+          }
+        },
+        "store_8": {
+          "type": "store",
+          "settings": {
+            "logo": "flipkart",
+            "link": "https://www.flipkart.com/yadom-life-herbal-inhaler-traditional-ingredients/p/itmf14f4c55a8411?pid=BPRHPY2FRZKMQS2X"
+          }
+        },
+        "stat_9": {
+          "type": "stat",
+          "settings": {
+            "big": "500+",
+            "label": "Inhales a jar"
+          }
+        },
+        "stat_10": {
+          "type": "stat",
+          "settings": {
+            "big": "15",
+            "label": "Botanicals"
+          }
+        },
+        "stat_11": {
+          "type": "stat",
+          "settings": {
+            "big": "1",
+            "label": "Pocket"
+          }
+        },
+        "stat_12": {
+          "type": "stat",
+          "settings": {
+            "big": "IN",
+            "label": "Made in India"
+          }
+        },
+        "accordion_13": {
+          "type": "accordion",
+          "settings": {
+            "title": "What is Yadom?",
+            "text": "<p>It is 4pm and you have read the same line four times. Coffee is not the answer. Your breathing is.</p><p>Twist the cap. Hold it a couple of centimetres from your nose. Breathe in. Instant cooling calm. Eyes wide. Then a pause, short and quiet. Welcome back to yourself.</p><p>It lives in your pocket, on the desk, or in the gym bag. Not caffeine. Not nicotine. Nothing synthetic.</p><p><strong>A small jar. A bold herbal aroma. A very real \"wait, what is that?\" object.</strong></p>"
+          }
+        },
+        "accordion_14": {
+          "type": "accordion",
+          "settings": {
+            "title": "Do note this",
+            "text": "<p>Yadom is a herbal aroma product, not a medicine. It is not intended to diagnose, treat, cure or prevent any condition, and it is not a substitute for medical advice.</p><p>For external aromatic use only. Never swallow the contents. Keep the jar closed and out of reach of children. Keep it away from your eyes. Store it cool, dark and capped.</p>"
+          }
+        },
+        "accordion_15": {
+          "type": "accordion",
+          "settings": {
+            "title": "Shipping & returns",
+            "text": "<p>Shipping is free on every order, across India. We usually dispatch within 1 business day. Delivery takes 3 to 5 business days in metro cities and 5 to 8 elsewhere. Prepaid orders only, no COD.</p><p>We do not accept returns of opened or used products. If something arrives damaged, defective, wrong or missing, write to us within 7 days of delivery at care@yadom.life or on WhatsApp at +91 93194 03111. You can cancel any time before your order is dispatched.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "store_5",
+        "store_6",
+        "store_7",
+        "store_8",
+        "stat_9",
+        "stat_10",
+        "stat_11",
+        "stat_12",
+        "accordion_13",
+        "accordion_14",
+        "accordion_15"
+      ],
+      "settings": {
+        "lede": "A pocket-sized herbal aroma inhaler for quick, cooling resets. Open, inhale, reset. 100% herbal. No artificial stimulants.",
+        "sold": "50,000+ sold",
+        "default_pack": "Pack of 4",
+        "best_pack": "Pack of 4",
+        "unit": "jar",
+        "note": "Free shipping · Prepaid orders only",
+        "show_3d": true,
+        "video_url": "https://cdn.shopify.com/videos/c/o/v/55f986b1d3594b5e896344b08015250b.mp4",
+        "offer_prices": "SPECIAL, JODI350, 45633360068661, 350\nSPECIAL, HUSTLE600, 45633360101429, 600"
+      }
+    },
+    "nudges": {
+      "type": "v5-nudges",
+      "blocks": {
+        "pack_1": {
+          "type": "pack",
+          "settings": {
+            "title": "Make it a pack of 4",
+            "text": "One for the desk, one for the bag, one for the car, one to share.",
+            "button": "Pick the pack of 4",
+            "pack": "Pack of 4",
+            "look": "yellow"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "title": "Pair it with Magnesium Body Lotion",
+            "text": "The inhaler for your day, the lotion for your bedtime routine.",
+            "button": "See the lotion",
+            "product": "magnesium-body-lotion",
+            "look": "maroon"
+          }
+        }
+      },
+      "block_order": [
+        "pack_1",
+        "product_2"
+      ],
+      "settings": {}
+    },
+    "strip": {
+      "type": "v5-strip",
+      "settings": {
+        "text": "Open. Inhale. Reset.|Pocket reset|Carry the calm|Herbal & loud|Made in India",
+        "look": "black"
+      }
+    },
+    "steps": {
+      "type": "v5-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Open",
+            "text": "Twist the cap off. Do not tip it, do not shake it. Everything stays where it is."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Inhale",
+            "text": "Hold the jar two to five centimetres from one nostril. Near it, never inside it. Breathe in slowly, once or twice. Then the other side. Go gentle on the first go. It is stronger than it looks."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Reset",
+            "text": "Take the pause. That is the whole thing. Then get on with your day."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "heading": "How to use"
+      }
+    },
+    "inside": {
+      "type": "v5-inside",
+      "blocks": {
+        "note_1": {
+          "type": "note",
+          "settings": {
+            "title": "The cold hit",
+            "names": "Menthol · Camphor · Borneol · Bhimsen camphor",
+            "text": "Four cooling aromatics layered so the cold arrives sharp and then holds. The part that widens your eyes."
+          }
+        },
+        "note_2": {
+          "type": "note",
+          "settings": {
+            "title": "The clearing",
+            "names": "Eucalyptus leaf oil · Peppermint leaf",
+            "text": "The wide, green, open-window note. Your nose knows it before your brain does."
+          }
+        },
+        "note_3": {
+          "type": "note",
+          "settings": {
+            "title": "The Indian floor",
+            "names": "Tulsi · Ginger · Lemongrass",
+            "text": "The reason Yadom smells like something rather than just cold."
+          }
+        },
+        "note_4": {
+          "type": "note",
+          "settings": {
+            "title": "The warm edge",
+            "names": "Clove · Cinnamon bark · Star anise · Bay leaf",
+            "text": "Spice-rack aromatics that round the sharpness off, so a deep inhale feels full."
+          }
+        },
+        "note_5": {
+          "type": "note",
+          "settings": {
+            "title": "The soft landing",
+            "names": "Lavender · Orange peel",
+            "text": "The last thing you notice after the cold. Bright, then quiet."
+          }
+        }
+      },
+      "block_order": [
+        "note_1",
+        "note_2",
+        "note_3",
+        "note_4",
+        "note_5"
+      ],
+      "settings": {
+        "heading": "What's inside",
+        "lead": "15 botanicals. Here is what you smell, in the order you notice it."
+      }
+    },
+    "reviews": {
+      "type": "v5-reviews",
+      "settings": {
+        "heading": "Reviews"
+      },
+      "blocks": {
+        "judge_me_reviews_review_widget_mTxmBm": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": true,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_mTxmBm"
+      ]
+    },
+    "videos": {
+      "type": "v5-videos",
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {
+            "url": "https://cdn.shopify.com/videos/c/o/v/ace9590817f2420286303b5624fef13f.webm"
+          }
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {
+            "url": "https://cdn.shopify.com/videos/c/o/v/ec71afbaa6c04d7d8e0381776260b455.mp4"
+          }
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {
+            "url": "https://cdn.shopify.com/videos/c/o/v/fba085ac9f66483a9d643f8f8d17e4a1.mp4"
+          }
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {
+            "url": "https://cdn.shopify.com/videos/c/o/v/8c57048186ae4cb58b120379d6db934b.webm"
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4"
+      ],
+      "settings": {
+        "heading": "In your hands",
+        "lead": "Real people, real jars. Tag @yadom_life and you might end up here.",
+        "anchor": "videos",
+        "instagram": "https://www.instagram.com/yadom_life",
+        "linkedin": "https://www.linkedin.com/company/yadomlife/"
+      }
+    },
+    "faq": {
+      "type": "v5-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Does it stop working after some time?",
+            "answer": "<p>Your nose adapts. It is supposed to. If your jar starts feeling weaker after a few weeks, it has not gone bad. Your receptors have simply got used to it. Leave it a day and it comes back sharp. Keep two jars in two places and alternate, and it stays sharp for far longer.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Why is this inhaler a jar?",
+            "answer": "<p>Nothing goes into your nose. That is deliberate. Yadom is an open jar held at a distance. Nothing touches you. Nothing touches anyone else. You can hand it to a friend on a metro platform and hand it back without either of you thinking about it.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "How do I get the best experience?",
+            "answer": "<p>Shut the cap properly and keep it away from direct sunlight, every time. Aromatics are volatile and the smell will walk out of an open jar. It has not gone weak. It evaporated.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Is it safe to use every day?",
+            "answer": "<p>It contains only natural herbal aromatics, with no nicotine, alcohol or synthetic additives, and is made for daily use.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Shipping & returns",
+            "answer": "<p>Shipping is free on every order, across India. We usually dispatch within 1 business day. Delivery takes 3 to 5 business days in metro cities and 5 to 8 elsewhere. Prepaid orders only, no COD.</p><p>We do not accept returns of opened or used products. If something arrives damaged, defective, wrong or missing, write to us within 7 days of delivery at care@yadom.life or on WhatsApp at +91 93194 03111. You can cancel any time before your order is dispatched.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5"
+      ],
+      "settings": {
+        "heading": "Questions"
+      }
+    },
+    "banner": {
+      "type": "v5-banner",
+      "settings": {
+        "alt": "Pair it with Magnesium Body Lotion",
+        "link": "shopify://products/magnesium-body-lotion",
+        "look": "cream"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "nudges",
+    "strip",
+    "steps",
+    "inside",
+    "reviews",
+    "videos",
+    "faq",
+    "banner"
+  ]
+}

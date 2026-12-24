@@ -1,0 +1,24 @@
+<section class="scene grid-paper" id="scene" aria-labelledby="scene-title">
+  <div class="roll" id="roll"><h2 id="scene-title"><span class="ln">{{ section.settings.line_1 | escape }}</span> <span class="ln">{{ section.settings.line_2 | escape }}</span></h2></div>
+  <div class="nani" id="nani" role="img" aria-label="Nani listening to the radio" data-webm="{{ 'v5-nani.webm' | asset_url }}" data-webp="{{ 'v5-nani.webp' | asset_url }}" data-mp4="{{ 'v5-nani.mp4' | asset_url }}"></div>
+</section>
+
+{% schema %}
+{
+  "name": "Welcome",
+  "settings": [
+    {
+      "type": "text",
+      "id": "line_1",
+      "label": "First line",
+      "default": "Welcome to Yadom."
+    },
+    {
+      "type": "text",
+      "id": "line_2",
+      "label": "Second line",
+      "default": "Grab a seat."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,355 @@
+{{ 'v5-product.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign current = product.selected_variant
+  if current == blank
+    for v in product.variants
+      if section.settings.default_pack != blank and v.title contains section.settings.default_pack and v.available
+        assign current = v
+        break
+      endif
+    endfor
+  endif
+  if current == blank
+    assign current = product.selected_or_first_available_variant
+  endif
+  assign features = section.blocks | where: 'type', 'feature'
+  assign whys = section.blocks | where: 'type', 'why'
+  assign stats = section.blocks | where: 'type', 'stat'
+  assign highlights = section.blocks | where: 'type', 'highlight'
+  assign accs = section.blocks | where: 'type', 'accordion'
+  assign stores = section.blocks | where: 'type', 'store'
+  assign float_src = section.settings.video_url
+  if section.settings.video != blank
+    assign float_src = section.settings.video.sources | where: 'format', 'mp4' | last | map: 'url' | first
+  endif
+-%}
+<section class="buy" id="buy">
+  <div class="wrap buy-grid">
+    <div class="gal">
+      <div class="gmain" id="gmain">
+        {%- if product.featured_image != blank -%}
+          <img id="gimg" src="{{ product.featured_image | image_url: width: 1200 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="1200" height="1200" fetchpriority="high">
+        {%- else -%}
+          <div class="nophoto"><span>Photos coming soon</span></div>
+        {%- endif -%}
+        {%- if section.settings.show_3d -%}
+          <div class="rings" id="g3dbg" hidden></div><canvas id="gcv" hidden aria-label="{{ product.title | escape }} in 3D. Drag to turn." data-module="{{ 'v5-jar3d.js' | asset_url }}"></canvas><span class="tag3d" id="gtag" hidden>Drag to turn</span>
+        {%- endif -%}
+        {%- if product.images.size > 1 -%}<button class="garr p" type="button" id="gp" aria-label="Previous image">←</button><button class="garr n" type="button" id="gn" aria-label="Next image">→</button>{%- endif -%}
+      </div>
+      {%- if product.images.size > 1 or section.settings.show_3d -%}
+      <div class="thumbs" id="thumbs">
+        {%- for image in product.images -%}<button type="button" aria-label="Image {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %} data-src="{{ image | image_url: width: 1200 }}" data-alt="{{ image.alt | default: product.title | escape }}"><img src="{{ image | image_url: width: 200 }}" alt="" width="100" height="100" loading="lazy"></button>{%- endfor -%}
+        {%- if section.settings.show_3d -%}<button type="button" class="t3d" aria-label="See it in 3D">3D</button>{%- endif -%}
+      </div>
+      {%- endif -%}
+      {%- if float_src != blank -%}
+      <figure class="fvid" id="fvid"><video src="{{ float_src }}" muted loop playsinline autoplay preload="metadata" aria-label="Product video"></video><button type="button" class="fo" id="fvo" aria-label="Open the video"></button><button type="button" class="fx" id="fvx" aria-label="Close video">✕</button><button type="button" class="fp" id="fvp" aria-label="Pause video">❚❚</button></figure>
+      {%- endif -%}
+    </div>
+
+    <div class="info">
+      <h1>{{ product.title | escape }}</h1>
+      {%- if section.settings.subline != blank -%}<p class="subl">{{ section.settings.subline | escape }}</p>{%- endif -%}
+      <div class="proof">{% render 'v5-stars', product: product %}{%- if section.settings.sold != blank -%}<span class="sold">{{ section.settings.sold | escape }}</span>{%- endif -%}</div>
+      <p class="lede">{{ section.settings.lede | escape }}</p>
+      {%- if features.size > 0 -%}<ul class="feats{% if features.size > 4 %} six{% endif %}">{%- for block in features -%}<li {{ block.shopify_attributes }}>{% render 'v5-icon', name: block.settings.icon %}{{ block.settings.label | escape }}</li>{%- endfor -%}</ul>{%- endif -%}
+
+      <div class="pricebox" id="product-price"><span class="now" data-price>{% render 'v5-inr', cents: current.price %}</span><s data-compare{% unless current.compare_at_price > current.price %} hidden{% endunless %}>{% render 'v5-inr', cents: current.compare_at_price %}</s><span data-badge hidden></span><span class="save" data-save{% unless current.compare_at_price > current.price %} hidden{% endunless %}>Save {% assign save = current.compare_at_price | default: current.price | minus: current.price %}{% render 'v5-inr', cents: save %}</span></div>
+
+      {%- if whys.size > 0 -%}<div class="why"><h2>{{ section.settings.why_heading | escape }}</h2><ul>{%- for block in whys -%}<li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>{%- endfor -%}</ul></div>{%- endif -%}
+
+      {%- form 'product', product, id: 'product-form', class: 'pform' -%}
+        <input type="hidden" name="id" id="variant-id" value="{{ current.id }}">
+        {%- unless product.has_only_default_variant -%}
+        <fieldset class="variant-options">
+          <legend class="packs-h">Pack: <b id="pname">{{ current.title | escape }}</b></legend>
+          <div class="packs{% if product.variants.size == 2 %} two{% endif %}">
+            {%- for v in product.variants -%}
+              {%- assign bits = v.title | split: ' Pack of ' -%}
+              {%- assign units = v.title | split: 'of ' | last | plus: 0 -%}{%- if units < 1 or v.title contains 'Single' -%}{%- assign units = 1 -%}{%- endif -%}
+              <input class="sr" type="radio" name="pack" id="pack-{{ v.id }}" value="{{ v.title | escape }}" data-id="{{ v.id }}"{% if v.id == current.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %}>
+              <label class="pack" for="pack-{{ v.id }}">
+                {%- if section.settings.best_pack != blank and v.title contains section.settings.best_pack -%}<span class="best">Best value</span>{%- endif -%}
+                <span class="pn">{{ bits[0] | escape }}</span>
+                {%- if bits.size > 1 -%}<span class="pc">Pack of {{ bits[1] | escape }}</span>{%- endif -%}
+                <span class="pp">{% render 'v5-inr', cents: v.price %}</span>
+                {%- if units > 1 -%}<span class="pj"><span class="opt-tag__amt">₹{{ v.price | divided_by: units | divided_by: 100.0 | round }}</span> / {{ section.settings.unit | escape }}</span>{%- endif -%}
+                {%- unless v.available -%}<span class="pj">Sold out</span>{%- endunless -%}
+              </label>
+            {%- endfor -%}
+          </div>
+        </fieldset>
+        {%- endunless -%}
+        <div class="cta-row">
+          <div class="qty" role="group" aria-label="Quantity"><button type="button" id="qm" aria-label="Less">−</button><input type="number" name="quantity" id="qv" value="1" min="1" max="9" inputmode="numeric" aria-label="Quantity"><button type="button" id="qp" aria-label="More">+</button></div>
+          <button class="chunk big" type="submit" name="add" id="add"{% unless current.available %} disabled{% endunless %}>{% if current.available %}Add to cart{% else %}Sold out{% endif %}</button>
+          <button class="chunk big green buy-now" type="submit" id="buynow" data-buy{% unless current.available %} disabled{% endunless %}>Buy now</button>
+        </div>
+        <p class="form-msg" id="form-msg" role="alert"></p>
+      {%- endform -%}
+      <p class="note">{{ section.settings.note | escape }}</p>
+      {%- if section.settings.offer_prices != blank -%}{% render 'ydm-offer-price', product: product, offer_lines: section.settings.offer_prices %}{%- endif -%}
+
+      {%- if stores.size > 0 -%}
+      <div class="mk"><span>Also available on</span>
+        {%- for block in stores -%}
+          {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}" target="_blank" rel="noopener" {{ block.shopify_attributes }}>{% render 'v5-markets', logo: block.settings.logo %}</a>{%- else -%}<div {{ block.shopify_attributes }}>{% render 'v5-markets', logo: block.settings.logo %}</div>{%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- endif -%}
+      {%- if stats.size > 0 -%}<div class="stats">{%- for block in stats -%}<div {{ block.shopify_attributes }}><b>{{ block.settings.big | escape }}</b><span>{{ block.settings.label | escape }}</span></div>{%- endfor -%}</div>{%- endif -%}
+      {%- if highlights.size > 0 -%}<div class="hl">{%- for block in highlights -%}<span {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>{%- endfor -%}</div>{%- endif -%}
+      {%- if accs.size > 0 -%}
+      <div class="acc">
+        {%- for block in accs -%}<details{% if forloop.first %} open{% endif %} {{ block.shopify_attributes }}><summary>{{ block.settings.title | escape }}</summary><div class="body">{{ block.settings.text }}</div></details>{%- endfor -%}
+      </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{%- if float_src != blank -%}
+<div class="vpop" id="vpop" hidden role="dialog" aria-modal="true" aria-label="Product video">
+  <div class="vcard">
+    <button type="button" class="vx" id="vpx" aria-label="Close">✕</button>
+    <video id="vpv" src="{{ float_src }}" loop playsinline preload="none"></video>
+    <div class="vbuy"><div><p class="vn">{{ product.title | escape }} · <span data-pack-name>{{ current.title | escape }}</span></p><p class="vp"><span data-price-copy></span></p></div><button class="chunk" type="submit" form="product-form" id="vpa">Add to cart</button></div>
+  </div>
+</div>
+{%- endif -%}
+<div class="sbar" id="sbar"><div class="p"><span data-price-copy></span><small data-pack-name>{{ current.title | escape }}</small></div><button class="chunk" type="submit" form="product-form">Add to cart</button></div>
+
+<script type="application/json" id="v5-variants">[{%- for v in product.variants -%}{"id":{{ v.id }},"title":{{ v.title | json }},"price":{{ v.price }},"compare":{{ v.compare_at_price | default: 0 }},"available":{{ v.available }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+<script src="{{ 'v5-product.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subline",
+      "label": "Line under the name"
+    },
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "sold",
+      "label": "Sold badge"
+    },
+    {
+      "type": "text",
+      "id": "default_pack",
+      "label": "Pack picked first (name contains)"
+    },
+    {
+      "type": "text",
+      "id": "best_pack",
+      "label": "Best value pack (name contains)"
+    },
+    {
+      "type": "text",
+      "id": "unit",
+      "label": "Price per",
+      "default": "jar"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Line under the buttons",
+      "default": "Free shipping · Prepaid orders only"
+    },
+    {
+      "type": "text",
+      "id": "why_heading",
+      "label": "Reasons heading",
+      "default": "Why you'll love it"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_3d",
+      "label": "Show the 3D jar",
+      "default": false
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Floating video (9:16)"
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Or a video link"
+    },
+    {
+      "type": "textarea",
+      "id": "offer_prices",
+      "label": "Special link prices",
+      "info": "One per line: link tag, discount code, variant ID, price"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Icon",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "herbal",
+              "label": "Herbal"
+            },
+            {
+              "value": "non-addictive",
+              "label": "Non-addictive"
+            },
+            {
+              "value": "pocket-size",
+              "label": "Pocket"
+            },
+            {
+              "value": "cooling",
+              "label": "Cooling"
+            },
+            {
+              "value": "night",
+              "label": "Night"
+            },
+            {
+              "value": "relax",
+              "label": "Relax"
+            },
+            {
+              "value": "body",
+              "label": "Body"
+            },
+            {
+              "value": "workout",
+              "label": "Workout"
+            },
+            {
+              "value": "bedtime",
+              "label": "Bedtime"
+            },
+            {
+              "value": "massage",
+              "label": "Massage"
+            }
+          ],
+          "default": "herbal"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "100% herbal"
+        }
+      ]
+    },
+    {
+      "type": "why",
+      "name": "Reason",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Reason"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "name": "Number",
+      "settings": [
+        {
+          "type": "text",
+          "id": "big",
+          "label": "Number",
+          "default": "15"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Botanicals"
+        }
+      ]
+    },
+    {
+      "type": "highlight",
+      "name": "Highlight",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Made in India"
+        }
+      ]
+    },
+    {
+      "type": "store",
+      "name": "Other store",
+      "settings": [
+        {
+          "type": "select",
+          "id": "logo",
+          "label": "Store",
+          "options": [
+            {
+              "value": "instamart",
+              "label": "Instamart"
+            },
+            {
+              "value": "blinkit",
+              "label": "Blinkit"
+            },
+            {
+              "value": "amazon",
+              "label": "Amazon"
+            },
+            {
+              "value": "flipkart",
+              "label": "Flipkart"
+            }
+          ],
+          "default": "amazon"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Drop-down",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Text</p>"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

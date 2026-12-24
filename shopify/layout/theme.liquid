@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta name="facebook-domain-verification" content="wtg33d4z957otwifo0pdbwduhx4dc4" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FFE8A2">
+
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  {%- else -%}
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ 'favicon.png' | asset_url }}">
+  {%- endif -%}
+  <link rel="apple-touch-icon" href="{{ 'favicon.png' | asset_url }}">
+
+  <title>{{ page_title }}{% if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif %}{% if current_page != 1 %} &ndash; Page {{ current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
+  {%- if page_description -%}
+    <meta name="description" content="{{ page_description | escape }}">
+  {%- endif -%}
+
+  <meta property="og:site_name" content="{{ shop.name }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:type" content="{% if template.name == 'product' %}product{% else %}website{% endif %}">
+  <meta property="og:description" content="{{ page_description | default: '100% Herbal. 200% Refreshing.' | escape }}">
+  {%- if page_image -%}
+    <meta property="og:image" content="{{ page_image | image_url: width: 1200 }}">
+  {%- else -%}
+    <meta property="og:image" content="https://cdn.shopify.com/s/files/1/0715/1458/7189/files/yadom-lockup.png?v=1787223535">
+  {%- endif -%}
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  <link rel="preload" href="{{ 'v5-shoulders-900.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+  {{ content_for_header }}
+
+  {%- comment -%} The new site styles these pages itself. Search, blog and account pages still use the older base styles underneath. {%- endcomment -%}
+  {%- assign own_styles = false -%}
+  {%- case template.name -%}{%- when 'index', 'product', 'cart', 'page' -%}{%- assign own_styles = true -%}{%- endcase -%}
+  {%- unless own_styles -%}
+    {{ 'yadom-base.css' | asset_url | stylesheet_tag }}
+    <style>
+      :root {
+        --color-primary: {{ settings.color_primary }}; --color-accent: {{ settings.color_accent }}; --color-secondary: {{ settings.color_secondary }};
+        --color-body-bg: {{ settings.color_body_bg }}; --color-body-text: {{ settings.color_body_text }};
+        --color-button-bg: {{ settings.color_button_bg }}; --color-button-text: {{ settings.color_button_text }};
+        --font-heading-scale: {{ settings.font_heading_scale | divided_by: 100.0 }}; --font-body-scale: {{ settings.font_body_scale | divided_by: 100.0 }};
+        --font-display: "Shoulders", "Arial Narrow", Impact, sans-serif; --font-body: "Shobhika", Georgia, serif;
+      }
+    </style>
+  {%- endunless -%}
+  {{ 'v5.css' | asset_url | stylesheet_tag }}
+
+  <!-- Gokwik theme code start -->
+  <link rel="dns-prefetch" href="https://pdp.gokwik.co/">
+  <link rel="dns-prefetch" href="https://api.gokwik.co">
+  {% render 'gokwik' %}
+  <!-- Gokwik theme code End -->
+</head>
+
+<body class="template-{{ template.name | handle }}{% if template.suffix != blank %} template-{{ template.name | handle }}-{{ template.suffix | handle }}{% endif %}">
+  <a class="skip" href="#MainContent">{{ 'general.skip_content' | t }}</a>
+
+  {% sections 'header-group' %}
+
+  <main id="MainContent" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+
+  <script src="{{ 'v5.js' | asset_url }}" defer></script>
+  {%- unless own_styles -%}
+    <script>window.YDM_CURSOR_ENABLED = false;</script>
+    <script src="{{ 'yadom-cursor.js' | asset_url }}" defer></script>
+  {%- endunless -%}
+</body>
+</html>

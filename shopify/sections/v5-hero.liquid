@@ -1,0 +1,52 @@
+{{ 'v5-home.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign poster_d = 'v5-hero-desktop.jpg' | asset_url
+  assign poster_m = 'v5-hero-mobile.jpg' | asset_url
+  assign video_d = 'v5-hero-desktop.mp4' | asset_url
+  assign video_m = 'v5-hero-mobile.mp4' | asset_url
+  if section.settings.video_desktop != blank
+    assign video_d = section.settings.video_desktop.sources | where: 'format', 'mp4' | last | map: 'url' | first
+    assign poster_d = section.settings.video_desktop.preview_image | image_url: width: 1920
+  endif
+  if section.settings.video_mobile != blank
+    assign video_m = section.settings.video_mobile.sources | where: 'format', 'mp4' | last | map: 'url' | first
+    assign poster_m = section.settings.video_mobile.preview_image | image_url: width: 1080
+  endif
+-%}
+<section class="hero" id="hero" aria-label="{{ shop.name | escape }}">
+  <h1 class="sr">{{ section.settings.heading | escape }}</h1>
+  <div class="stage" id="stage"><div class="dots k" aria-hidden="true"></div>
+    <div class="vbox" id="vbox">
+      <picture><source media="(max-width: 960px)" srcset="{{ poster_m }}"><img id="hero-poster" src="{{ poster_d }}" alt="" fetchpriority="high"></picture>
+      <video id="hero-video" muted loop playsinline preload="none" aria-hidden="true" data-desktop="{{ video_d }}" data-mobile="{{ video_m }}"></video>
+    </div>
+    <div class="hero-cue" id="hero-cue" aria-hidden="true"><i></i>Scroll</div>
+  </div>
+</section>
+<script src="{{ 'v5-home.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Home video",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Page heading for search engines",
+      "default": "Yadom Life. 100% Herbal. 200% Refreshing."
+    },
+    {
+      "type": "video",
+      "id": "video_desktop",
+      "label": "Desktop video",
+      "info": "Leave empty to use the current video."
+    },
+    {
+      "type": "video",
+      "id": "video_mobile",
+      "label": "Phone video",
+      "info": "Leave empty to use the current video."
+    }
+  ]
+}
+{% endschema %}

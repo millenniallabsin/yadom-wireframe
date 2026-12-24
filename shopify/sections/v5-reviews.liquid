@@ -1,0 +1,39 @@
+<section class="reviews has-dots" id="reviews" aria-labelledby="rev-title"><div class="dots y" aria-hidden="true"></div>
+  <h2 class="sec-h" id="rev-title">{{ section.settings.heading | escape }}</h2>
+  <div class="wrap">
+    {%- assign rated = product -%}
+    {%- if rated == blank -%}{%- assign rated = section.settings.product -%}{%- endif -%}
+    {%- render 'v5-stars', product: rated, style: 'big' -%}
+    {%- if section.blocks.size > 0 -%}<div class="jdgm-box">{%- for block in section.blocks -%}{% render block %}{%- endfor -%}</div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Reviews"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product for the star rating",
+      "info": "Used on the home page."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reviews"
+    }
+  ]
+}
+{% endschema %}

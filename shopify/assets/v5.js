@@ -1,0 +1,65 @@
+/* Yadom: menu, bag count, message bar, footer groups, videos. Used on every page. */
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var Yadom = window.Yadom = {
+    inr: function (cents) { var r = cents / 100; return "₹" + r.toLocaleString("en-IN", { minimumFractionDigits: r % 1 ? 2 : 0, maximumFractionDigits: 2 }); },
+    badge: function (n) { $$(".cart-n").forEach(function (el) { el.textContent = n; el.hidden = !n; }); },
+    refreshBadge: function () { return fetch("/cart.js", { headers: { Accept: "application/json" } }).then(function (r) { return r.json(); }).then(function (c) { Yadom.badge(c.item_count); return c; }).catch(function () {}); },
+    toast: function (msg, link) {
+      var t = $("#toast");
+      if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+      t.textContent = "";
+      var s = document.createElement("span"); s.textContent = msg; t.appendChild(s);
+      if (link) { var a = document.createElement("a"); a.className = "chunk"; a.href = link; a.textContent = "View bag →"; t.appendChild(a); }
+      requestAnimationFrame(function () { t.classList.add("show"); });
+      clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 3600);
+    }
+  };
+
+  /* menu */
+  var btn = $("#menu-btn"), menu = $("#menu");
+  if (btn && menu) {
+    var setMenu = function (open) { menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
+    btn.addEventListener("click", function (e) { e.stopPropagation(); setMenu(menu.hidden); });
+    document.addEventListener("click", function (e) { if (!menu.hidden && (!menu.contains(e.target) || e.target.closest("a"))) setMenu(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { setMenu(false); btn.focus(); } });
+  }
+
+  /* phone footer: link groups open on tap */
+  var narrow = window.matchMedia("(max-width: 960px)");
+  $$(".fcols h4").forEach(function (h) {
+    function sync() {
+      if (narrow.matches) { h.setAttribute("role", "button"); h.setAttribute("tabindex", "0"); h.setAttribute("aria-expanded", String(h.parentNode.classList.contains("open"))); }
+      else { h.removeAttribute("role"); h.removeAttribute("tabindex"); h.removeAttribute("aria-expanded"); }
+    }
+    function toggle() { if (narrow.matches) { h.parentNode.classList.toggle("open"); sync(); } }
+    h.addEventListener("click", toggle);
+    h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    narrow.addEventListener("change", sync); sync();
+  });
+
+  /* customer videos: load and play only while on screen */
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var tiles = $$(".vtile video");
+  if (tiles.length) {
+    var load = function (v) { if (!v.src) v.src = v.getAttribute("data-src"); };
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { load(v); if (!reduce) v.play().catch(function () {}); } else v.pause(); }); }, { threshold: .25 });
+      tiles.forEach(function (v) { io.observe(v); });
+    } else tiles.forEach(load);
+    $$(".vtile .snd").forEach(function (b) {
+      var v = $("video", b.parentNode);
+      b.addEventListener("click", function () {
+        var on = v.muted;
+        tiles.forEach(function (o) { o.muted = true; var ob = $(".snd", o.parentNode); ob.textContent = "Sound on"; ob.setAttribute("aria-pressed", "false"); });
+        if (on) { v.muted = false; b.textContent = "Sound off"; b.setAttribute("aria-pressed", "true"); load(v); v.play().catch(function () {}); }
+      });
+    });
+  }
+
+  /* coming back with the browser's back button: the count may be old */
+  window.addEventListener("pageshow", function (e) { if (e.persisted) Yadom.refreshBadge(); });
+})();

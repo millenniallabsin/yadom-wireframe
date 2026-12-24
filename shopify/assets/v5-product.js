@@ -1,0 +1,95 @@
+/* Yadom product page: pictures, packs, add to cart, floating video */
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var Y = window.Yadom, form = $("#product-form"); if (!form) return;
+  var variants = JSON.parse($("#v5-variants").textContent);
+
+  /* pictures, plus the 3D jar which only loads when asked for */
+  var thumbs = $$("#thumbs button"), main = $("#gimg"), cv = $("#gcv"), slide = 0, jar = null;
+  function show(i) {
+    slide = (i + thumbs.length) % thumbs.length;
+    var b = thumbs[slide], is3d = b.classList.contains("t3d");
+    thumbs.forEach(function (o, k) { o.setAttribute("aria-current", String(k === slide)); });
+    if (main) main.hidden = is3d;
+    if (cv) { cv.hidden = !is3d; $("#g3dbg").hidden = !is3d; $("#gtag").hidden = !is3d; }
+    if (!is3d) { main.src = b.dataset.src; main.alt = b.dataset.alt; if (jar) jar.stop(); return; }
+    if (jar) { jar.start(); return; }
+    import(cv.dataset.module).then(function () { if (!jar) jar = window.YJar.mount(cv); if (!cv.hidden) jar.start(); }).catch(function () { show(0); });
+  }
+  thumbs.forEach(function (b, k) { b.addEventListener("click", function () { show(k); }); });
+  if ($("#gp")) { $("#gp").addEventListener("click", function () { show(slide - 1); }); $("#gn").addEventListener("click", function () { show(slide + 1); }); }
+
+  /* packs */
+  var idEl = $("#variant-id"), add = $("#add"), box = $("#product-price"), now = $("[data-price]", box), mrp = $("[data-compare]", box), save = $("[data-save]", box);
+  function current() { return variants.filter(function (v) { return String(v.id) === idEl.value; })[0]; }
+  function paint() {
+    var v = current(), off = v.compare - v.price;
+    now.textContent = Y.inr(v.price); mrp.textContent = Y.inr(v.compare); mrp.hidden = off <= 0; save.textContent = "Save " + Y.inr(off); save.hidden = off <= 0;
+    if ($("#pname")) $("#pname").textContent = v.title;
+    $$("[data-pack-name]").forEach(function (el) { el.textContent = v.title; });
+    add.disabled = !v.available; add.textContent = v.available ? "Add to cart" : "Sold out";
+  }
+  $$(".variant-options input").forEach(function (r) {
+    r.addEventListener("change", function () {
+      idEl.value = r.dataset.id; paint();
+      var u = new URL(location.href); u.searchParams.set("variant", r.dataset.id); history.replaceState(history.state, "", u);
+    });
+  });
+  /* the phone bar and the video card always repeat the price shown above, including special link prices */
+  function copyPrice() { $$("[data-price-copy]").forEach(function (el) { el.textContent = now.textContent; }); }
+  new MutationObserver(copyPrice).observe(now, { childList: true, characterData: true, subtree: true }); copyPrice();
+  $$("[data-pack]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var r = $$(".variant-options input").filter(function (x) { return x.value.indexOf(b.dataset.pack) > -1; })[0];
+      if (r) { r.click(); $("#buy .info").scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
+  });
+
+  /* quantity */
+  var qty = $("#qv");
+  function setQty(n) { qty.value = Math.max(1, Math.min(9, n || 1)); }
+  $("#qm").addEventListener("click", function () { setQty(+qty.value - 1); });
+  $("#qp").addEventListener("click", function () { setQty(+qty.value + 1); });
+  qty.addEventListener("change", function () { setQty(+qty.value); });
+
+  /* add to cart. Buy now is taken over by GoKwik; if that is not there, it goes to the bag */
+  var msg = $("#form-msg"), busy = false;
+  form.addEventListener("submit", function (e) {
+    var buy = e.submitter && e.submitter.hasAttribute("data-buy");
+    e.preventDefault(); if (busy) return; busy = true; msg.textContent = "";
+    var label = add.textContent; add.setAttribute("aria-busy", "true"); add.textContent = "Adding...";
+    var data = new FormData(form); data.delete("pack");
+    fetch("/cart/add.js", { method: "POST", headers: { Accept: "application/json" }, body: data })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.description || j.message); return j; }); })
+      .then(function () {
+        if (buy) { location.href = "/cart"; return; }
+        closePop(); Y.toast("Added to your bag", "/cart"); return Y.refreshBadge();
+      })
+      .catch(function (err) { msg.textContent = err.message || "That didn't work. Please try again."; closePop(); msg.scrollIntoView({ block: "center" }); })
+      .then(function () { busy = false; add.removeAttribute("aria-busy"); add.textContent = label; });
+  });
+
+  /* floating video */
+  var fv = $("#fvid"), pop = $("#vpop");
+  function closePop() { if (!pop || pop.hidden) return; pop.hidden = true; $("#vpv").pause(); if (fv && !fv.hidden) { $("#fvo").focus(); if ($("#fvp").dataset.on !== "0") $("video", fv).play().catch(function () {}); } }
+  if (fv) {
+    var v = $("video", fv), pb = $("#fvp"), big = $("#vpv");
+    var play = function (on) { pb.dataset.on = on ? "1" : "0"; pb.textContent = on ? "❚❚" : "▶"; pb.setAttribute("aria-label", on ? "Pause video" : "Play video"); if (on) v.play().catch(function () {}); else v.pause(); };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) play(false);
+    $("#fvx").addEventListener("click", function () { v.pause(); fv.hidden = true; });
+    pb.addEventListener("click", function () { play(v.paused); });
+    $("#fvo").addEventListener("click", function () { pop.hidden = false; v.pause(); big.currentTime = v.currentTime || 0; big.muted = false; big.play().catch(function () { big.muted = true; big.play().catch(function () {}); }); $("#vpx").focus(); });
+    $("#vpx").addEventListener("click", closePop);
+    pop.addEventListener("click", function (e) { if (e.target === pop) closePop(); });
+    document.addEventListener("keydown", function (e) {
+      if (pop.hidden) return;
+      if (e.key === "Escape") closePop();
+      if (e.key === "Tab") { var a = $("#vpx"), z = $("#vpa"); if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+    });
+  }
+
+  /* phone bar once the main button has scrolled away */
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { $("#sbar").classList.toggle("show", !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(add);
+})();

@@ -1,0 +1,70 @@
+{%- unless template.name == 'index' -%}
+  {%- if section.settings.ticker != blank -%}<div class="ann" role="region" aria-label="Announcements">{% render 'v5-tick', text: section.settings.ticker %}</div>{%- endif -%}
+{%- endunless -%}
+<header class="nav{% if template.name == 'index' %} hide{% endif %}" id="nav">
+  <div class="l">
+    <button class="chunk" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Menu</button>
+    <nav class="menu" id="menu" hidden aria-label="Main">
+      {%- for block in section.blocks -%}
+        <a href="{{ block.settings.link | default: '/' }}" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
+      {%- endfor -%}
+    </nav>
+  </div>
+  <a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home"><img src="{{ 'v5-logo-lockup.png' | asset_url }}" alt="{{ shop.name | escape }}" width="284" height="190"></a>
+  <div class="r">
+    <a class="chunk shop-btn" href="{{ section.settings.shop_link | default: '/#shop' }}">{{ section.settings.shop_label | escape }}</a>
+    <a class="chunk sq white bag-btn" href="{{ routes.cart_url }}" aria-label="Your bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.4 11h10.2L21 8H7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="10" cy="19.5" r="1.6"/><circle cx="17" cy="19.5" r="1.6"/></svg><span class="cart-n"{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span></a>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Yadom header",
+  "class": "v5-head",
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "ticker",
+      "label": "Moving strip (separate with |)",
+      "default": "Free shipping on every order|Prepaid orders only|Made in India|Herbal & loud",
+      "info": "Shows above the menu on every page except the home page."
+    },
+    {
+      "type": "text",
+      "id": "shop_label",
+      "label": "Shop button",
+      "default": "Shop"
+    },
+    {
+      "type": "url",
+      "id": "shop_link",
+      "label": "Shop button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Menu link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Link"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8
+}
+{% endschema %}

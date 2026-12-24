@@ -1,0 +1,2 @@
+{%- comment -%} Price in rupees, without empty paise: ₹1,130 {%- endcomment -%}
+{%- assign rupees = cents | money_without_currency | split: '.' -%}₹{{ rupees[0] }}{% if rupees[1] != blank and rupees[1] != '00' %}.{{ rupees[1] }}{% endif -%}

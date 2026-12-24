@@ -1,0 +1,12 @@
+{{ 'v5-page.css' | asset_url | stylesheet_tag }}
+<section class="pg grid-paper"><div class="wrap">
+  <h1>{{ page.title | escape }}</h1>
+  <div class="rte">{{ page.content }}</div>
+</div></section>
+
+{% schema %}
+{
+  "name": "Page",
+  "settings": []
+}
+{% endschema %}

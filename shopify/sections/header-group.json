@@ -1,0 +1,61 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "header": {
+      "type": "v5-header",
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Herbal inhaler",
+            "link": "shopify://products/herbal-inhaler"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Magnesium lotion",
+            "link": "shopify://products/magnesium-body-lotion"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Our story",
+            "link": "/#story"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Play",
+            "link": "/#sun-game"
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "label": "Reviews",
+            "link": "/#reviews"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "link_5"
+      ],
+      "settings": {
+        "ticker": "Free shipping on every order|Prepaid orders only|Made in India|Herbal & loud",
+        "shop_label": "Shop",
+        "shop_link": "/#shop"
+      }
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

@@ -1,0 +1,46 @@
+<section class="story has-dots" id="story" aria-labelledby="story-title"><div class="dots k" aria-hidden="true"></div>
+  <div class="wrap story-grid{% if section.settings.image == blank %} solo{% endif %}">
+    <div class="txt">
+      <h2 id="story-title" data-words>{{ section.settings.heading | escape }} <span class="hl">{{ section.settings.heading_2 | escape }}</span></h2>
+      <div class="body">{{ section.settings.text }}</div>
+      {%- if section.settings.link != blank -%}<a class="chunk big" href="{{ section.settings.link }}">Read our story</a>{%- endif -%}
+    </div>
+    {%- if section.settings.image != blank -%}<div class="story-illo">{{ section.settings.image | image_url: width: 1100 | image_tag: loading: 'lazy' }}</div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Our story",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "India doesn't come with a volume knob."
+    },
+    {
+      "type": "text",
+      "id": "heading_2",
+      "label": "Heading, maroon part",
+      "default": "So we made a switch."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Every Indian home has that one cupboard. Camphor, mint, tulsi, and whatever your grandmother swore by.</p><p>We took those rituals out of the cupboard and made them small enough to carry and loud enough to notice.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Picture"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Read our story link"
+    }
+  ]
+}
+{% endschema %}

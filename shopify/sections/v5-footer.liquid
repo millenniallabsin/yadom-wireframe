@@ -1,0 +1,120 @@
+<footer class="foot" id="footer">
+  <div class="burst" aria-hidden="true"></div>
+  <div class="fpanel">
+    <div class="fcols">
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}><h4>{{ block.settings.heading | escape }}</h4><ul>
+          {%- assign lines = block.settings.links | newline_to_br | split: '<br />' -%}
+          {%- for line in lines -%}
+            {%- assign parts = line | strip | split: '|' -%}
+            {%- if parts.size > 1 -%}<li><a href="{{ parts[1] | strip | escape }}">{{ parts[0] | strip | escape }}</a></li>{%- endif -%}
+          {%- endfor -%}
+        </ul></div>
+      {%- endfor -%}
+    </div>
+    <div class="fright">
+      <div class="socials">{% render 'v5-socials', instagram: section.settings.instagram, linkedin: section.settings.linkedin, whatsapp: section.settings.whatsapp %}</div>
+      <h4>{{ section.settings.signup_heading | escape }}</h4>
+      <p>{{ section.settings.signup_text | escape }}</p>
+      {%- form 'customer', class: 'signup-form', id: 'signup' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="signup"><label class="sr" for="em">Email</label><input id="em" name="contact[email]" type="email" placeholder="Enter email" autocomplete="email" required><button type="submit">Sign up</button></div>
+        <small id="signup-msg" role="status">
+          {%- if form.posted_successfully? -%}You're in. Welcome to the loud crew.{%- elsif form.errors -%}That email didn't go through. Please check it and try again.{%- endif -%}
+        </small>
+      {%- endform -%}
+    </div>
+    <div class="fbottom">
+      <a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home"><img src="{{ 'v5-logo-lockup.png' | asset_url }}" alt="{{ shop.name | escape }}" width="284" height="190" loading="lazy"></a>
+      <div class="legal">
+        {%- assign lines = section.settings.policies | newline_to_br | split: '<br />' -%}
+        {%- for line in lines -%}
+          {%- assign parts = line | strip | split: '|' -%}
+          {%- if parts.size > 1 -%}<a href="{{ parts[1] | strip | escape }}">{{ parts[0] | strip | escape }}</a>{%- endif -%}
+        {%- endfor -%}
+        <span>© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</span>
+      </div>
+      {%- if section.settings.address != blank -%}<div class="faddr">{{ section.settings.address }}</div>{%- endif -%}
+    </div>
+  </div>
+</footer>
+{%- if template.name == 'index' -%}
+  <div class="crew" id="crew"><button type="button" class="x" id="crew-x" aria-label="Hide">✕</button><button type="button" id="crew-go"><span class="cl">{{ section.settings.crew_label | escape }}</span><span class="cs">Join the crew</span></button></div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Yadom footer",
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "url",
+      "id": "instagram",
+      "label": "Instagram link"
+    },
+    {
+      "type": "url",
+      "id": "linkedin",
+      "label": "LinkedIn link"
+    },
+    {
+      "type": "url",
+      "id": "whatsapp",
+      "label": "WhatsApp link"
+    },
+    {
+      "type": "text",
+      "id": "signup_heading",
+      "label": "Signup heading",
+      "default": "Join the loud crew"
+    },
+    {
+      "type": "text",
+      "id": "signup_text",
+      "label": "Signup text",
+      "default": "New drops, restocks and the odd surprise. Straight to your inbox."
+    },
+    {
+      "type": "text",
+      "id": "crew_label",
+      "label": "Home page signup button",
+      "default": "Join the loud crew!"
+    },
+    {
+      "type": "textarea",
+      "id": "policies",
+      "label": "Policy links (one per line: Label | link)"
+    },
+    {
+      "type": "richtext",
+      "id": "address",
+      "label": "Company details"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Link column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Shop"
+        },
+        {
+          "type": "textarea",
+          "id": "links",
+          "label": "Links (one per line: Label | link)",
+          "default": "Home | /"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3
+}
+{% endschema %}

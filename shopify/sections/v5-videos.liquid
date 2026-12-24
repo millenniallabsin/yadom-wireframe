@@ -1,0 +1,78 @@
+{%- if section.blocks.size > 0 -%}
+<section class="ugc has-dots" id="{{ section.settings.anchor | default: 'trail' | handle }}" aria-label="{{ section.settings.heading | escape }}"><div class="dots y" aria-hidden="true"></div>
+  <h2 class="sec-h">{{ section.settings.heading | escape }}</h2>
+  {%- if section.settings.lead != blank -%}<p class="lead">{{ section.settings.lead | escape }}</p>{%- endif -%}
+  <div class="vrow">
+    {%- for block in section.blocks -%}
+      {%- assign src = block.settings.url -%}
+      {%- if block.settings.video != blank -%}{%- assign src = block.settings.video.sources | where: 'format', 'mp4' | last | map: 'url' | first -%}{%- endif -%}
+      {%- if src != blank -%}
+        <div class="vtile" {{ block.shopify_attributes }}><video muted loop playsinline preload="none" data-src="{{ src }}" aria-label="Customer video {{ forloop.index }}"{% if block.settings.video != blank %} poster="{{ block.settings.video.preview_image | image_url: width: 600 }}"{% endif %}></video><button type="button" class="snd" aria-pressed="false">Sound on</button></div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  <div class="cta">
+    {%- if section.settings.instagram != blank -%}<a class="chunk cream big" href="{{ section.settings.instagram }}" target="_blank" rel="noopener">Instagram · @yadom_life</a>{%- endif -%}
+    {%- if section.settings.linkedin != blank -%}<a class="chunk cream big" href="{{ section.settings.linkedin }}" target="_blank" rel="noopener">LinkedIn · Yadom Life</a>{%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Customer videos",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "On the trail"
+    },
+    {
+      "type": "text",
+      "id": "lead",
+      "label": "Text under the heading"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Link name",
+      "default": "trail"
+    },
+    {
+      "type": "url",
+      "id": "instagram",
+      "label": "Instagram link"
+    },
+    {
+      "type": "url",
+      "id": "linkedin",
+      "label": "LinkedIn link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video (9:16)"
+        },
+        {
+          "type": "text",
+          "id": "url",
+          "label": "Or a video link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Customer videos"
+    }
+  ]
+}
+{% endschema %}

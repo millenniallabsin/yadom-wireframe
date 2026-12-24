@@ -1,0 +1,42 @@
+{%- if section.settings.text != blank -%}
+<div class="{% if section.settings.look == 'thin' %}ann{% elsif section.settings.look == 'yellow' %}strip y{% else %}strip{% endif %}">{% render 'v5-tick', text: section.settings.text %}</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Moving strip",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text (separate with |)",
+      "default": "Herbal & loud|Made in India"
+    },
+    {
+      "type": "select",
+      "id": "look",
+      "label": "Look",
+      "options": [
+        {
+          "value": "black",
+          "label": "Black"
+        },
+        {
+          "value": "yellow",
+          "label": "Yellow"
+        },
+        {
+          "value": "thin",
+          "label": "Thin black"
+        }
+      ],
+      "default": "black"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Moving strip"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,100 @@
+<section class="shop has-dots" id="shop" aria-labelledby="shop-title"><div class="dots y" aria-hidden="true"></div>
+  <h2 class="sec-h" id="shop-title">{{ section.settings.heading | escape }} <span>{{ section.settings.heading_2 | escape }}</span></h2>
+  <div class="cards">
+    {%- for block in section.blocks -%}
+      {%- assign p = block.settings.product -%}
+      {%- assign fallback = 'v5-illo-reset.webp' -%}{%- if block.settings.look == 'maroon' -%}{%- assign fallback = 'v5-illo-relax.webp' -%}{%- endif -%}
+      <article class="pcard" style="--c:var(--{{ block.settings.look }})" {{ block.shopify_attributes }}>
+        <div class="ill">
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400,700,1000', sizes: '(max-width: 960px) 90vw, 500px' }}
+          {%- else -%}
+            <img src="{{ fallback | asset_url }}" alt="{{ block.settings.title | escape }} illustration" width="1000" height="1250" loading="lazy">
+          {%- endif -%}
+        </div>
+        <div class="pt"><h3>{{ block.settings.title | escape }}</h3><p class="sub">{{ block.settings.sub | escape }}</p></div>
+        <div class="pacts below">
+          {%- if p != blank and p.available -%}
+            <a class="fill" href="{{ p.url }}"><span>Shop {{ block.settings.button | default: p.title | escape }}</span><span>from {% render 'v5-inr', cents: p.price_min %}</span></a>
+          {%- else -%}
+            <span class="fill"><span>{{ block.settings.button | escape }}</span><span>Coming soon</span></span>
+          {%- endif -%}
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Pick your mood",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Pick your"
+    },
+    {
+      "type": "text",
+      "id": "heading_2",
+      "label": "Heading, yellow word",
+      "default": "mood"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mood",
+      "name": "Mood",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Mood",
+          "default": "Reset"
+        },
+        {
+          "type": "text",
+          "id": "sub",
+          "label": "Line",
+          "default": "Foggy to sharp."
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "button",
+          "label": "Product name on the button",
+          "default": "Herbal Inhaler"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Artwork (4:5)",
+          "info": "Leave empty to use the current artwork."
+        },
+        {
+          "type": "select",
+          "id": "look",
+          "label": "Colour",
+          "options": [
+            {
+              "value": "green",
+              "label": "Green"
+            },
+            {
+              "value": "maroon",
+              "label": "Maroon"
+            }
+          ],
+          "default": "green"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 2
+}
+{% endschema %}

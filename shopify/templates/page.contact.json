@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "v5-page",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

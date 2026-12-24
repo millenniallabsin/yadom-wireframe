@@ -1,0 +1,7 @@
+{%- comment -%} Moving strip of text. text: phrases separated by "|" {%- endcomment -%}
+{%- assign phrases = text | split: '|' -%}
+<div class="tick">
+  {%- for loop in (1..2) -%}
+    {%- for phrase in phrases -%}<span{% if loop == 2 %} aria-hidden="true"{% endif %}>{{ phrase | strip | escape }}</span><span aria-hidden="true">✦</span>{%- endfor -%}
+  {%- endfor -%}
+</div>

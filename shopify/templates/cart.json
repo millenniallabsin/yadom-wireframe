@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "main": {
+      "type": "v5-cart",
+      "settings": {
+        "product": "herbal-inhaler",
+        "ship": "Free shipping on every order",
+        "note": "Prepaid orders only · Free shipping across India"
+      }
+    },
+    "strip": {
+      "type": "v5-strip",
+      "settings": {
+        "text": "Open. Inhale. Reset.|Rub it in. Slow it down.|Herbal & loud|Made in India",
+        "look": "black"
+      }
+    },
+    "cross": {
+      "type": "v5-cross",
+      "blocks": {
+        "mood_1": {
+          "type": "mood",
+          "settings": {
+            "title": "Reset",
+            "text": "Herbal Inhaler. Foggy to sharp.",
+            "product": "herbal-inhaler",
+            "look": "green"
+          }
+        },
+        "mood_2": {
+          "type": "mood",
+          "settings": {
+            "title": "Relax",
+            "text": "Magnesium Body Lotion. Wired to calm.",
+            "product": "magnesium-body-lotion",
+            "look": "maroon"
+          }
+        }
+      },
+      "block_order": [
+        "mood_1",
+        "mood_2"
+      ],
+      "settings": {
+        "heading": "Pick your mood"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "strip",
+    "cross"
+  ]
+}

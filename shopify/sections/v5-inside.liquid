@@ -1,0 +1,68 @@
+<section class="inside has-dots" id="inside"><div class="dots y" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="sec-h">{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.lead != blank -%}<p class="lead">{{ section.settings.lead | escape }}</p>{%- endif -%}
+    <div class="notes">
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}><h3>{{ block.settings.title | escape }}</h3><p class="ing">{{ block.settings.names | escape }}</p><p>{{ block.settings.text | escape }}</p>
+          {%- if block.settings.image != blank -%}<div class="ipic">{{ block.settings.image | image_url: width: 500 | image_tag: loading: 'lazy' }}</div>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.fine != blank -%}<p class="fine">{{ section.settings.fine | escape }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "What's inside",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What's inside"
+    },
+    {
+      "type": "text",
+      "id": "lead",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "fine",
+      "label": "Small note"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "note",
+      "name": "Ingredient group",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "The cold hit"
+        },
+        {
+          "type": "text",
+          "id": "names",
+          "label": "Ingredients"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Ingredient photo"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5
+}
+{% endschema %}

@@ -1,0 +1,54 @@
+{%- assign photos = 0 -%}
+{%- for block in section.blocks -%}{%- if block.settings.photo != blank -%}{%- assign photos = photos | plus: 1 -%}{%- endif -%}{%- endfor -%}
+<section class="loud{% if photos == 0 %} still{% endif %}" id="loud" aria-labelledby="loud-title">
+  <div class="pin">
+    <div class="txt"><h2 id="loud-title"><span class="small">{{ section.settings.small | escape }}</span> <span>{{ section.settings.line_1 | escape }}</span> <span>{{ section.settings.line_2 | escape }}</span></h2></div>
+    {%- if photos > 0 -%}
+      <div id="flies">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.photo != blank -%}<div class="fly" {{ block.shopify_attributes }}>{{ block.settings.photo | image_url: width: 700 | image_tag: loading: 'lazy', widths: '300,500,700', sizes: '260px' }}</div>{%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Every mood",
+  "settings": [
+    {
+      "type": "text",
+      "id": "small",
+      "label": "Small line",
+      "default": "Made for"
+    },
+    {
+      "type": "text",
+      "id": "line_1",
+      "label": "First line",
+      "default": "every mood"
+    },
+    {
+      "type": "text",
+      "id": "line_2",
+      "label": "Second line",
+      "default": "of your day"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Photo of a real person (3:4)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4
+}
+{% endschema %}
