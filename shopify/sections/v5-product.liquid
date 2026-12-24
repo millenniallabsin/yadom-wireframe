@@ -12,6 +12,10 @@
   if current == blank
     assign current = product.selected_or_first_available_variant
   endif
+  assign hero_image = product.featured_image
+  if section.settings.pack_photos and current.image != blank
+    assign hero_image = current.image
+  endif
   assign features = section.blocks | where: 'type', 'feature'
   assign whys = section.blocks | where: 'type', 'why'
   assign stats = section.blocks | where: 'type', 'stat'
@@ -28,7 +32,7 @@
     <div class="gal">
       <div class="gmain" id="gmain">
         {%- if product.featured_image != blank -%}
-          <img id="gimg" src="{{ product.featured_image | image_url: width: 1200 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="1200" height="1200" fetchpriority="high">
+          <img id="gimg" src="{{ hero_image | image_url: width: 1200 }}" alt="{{ hero_image.alt | default: product.title | escape }}" width="1200" height="1200" fetchpriority="high">
         {%- else -%}
           <div class="nophoto"><span>Photos coming soon</span></div>
         {%- endif -%}
@@ -36,7 +40,7 @@
       </div>
       {%- if product.images.size > 1 -%}
       <div class="thumbs" id="thumbs">
-        {%- for image in product.images -%}<button type="button" aria-label="Image {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %} data-src="{{ image | image_url: width: 1200 }}" data-alt="{{ image.alt | default: product.title | escape }}"><img src="{{ image | image_url: width: 200 }}" alt="" width="100" height="100" loading="lazy"></button>{%- endfor -%}
+        {%- for image in product.images -%}<button type="button" aria-label="Image {{ forloop.index }}"{% if image.id == hero_image.id %} aria-current="true"{% endif %} data-image="{{ image.id }}" data-src="{{ image | image_url: width: 1200 }}" data-alt="{{ image.alt | default: product.title | escape }}"><img src="{{ image | image_url: width: 200 }}" alt="" width="100" height="100" loading="lazy"></button>{%- endfor -%}
       </div>
       {%- endif -%}
       {%- if float_src != blank -%}
@@ -64,8 +68,9 @@
             {%- for v in product.variants -%}
               {%- assign bits = v.title | split: ' Pack of ' -%}
               {%- assign units = v.title | split: 'of ' | last | plus: 0 -%}{%- if units < 1 or v.title contains 'Single' -%}{%- assign units = 1 -%}{%- endif -%}
-              <input class="sr" type="radio" name="pack" id="pack-{{ v.id }}" value="{{ v.title | escape }}" data-id="{{ v.id }}"{% if v.id == current.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %}>
-              <label class="pack" for="pack-{{ v.id }}">
+              <input class="sr" type="radio" name="pack" id="pack-{{ v.id }}" value="{{ v.title | escape }}" data-id="{{ v.id }}"{% if section.settings.pack_photos and v.image != blank %} data-image="{{ v.image.id }}"{% endif %}{% if v.id == current.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %}>
+              <label class="pack{% if section.settings.pack_photos and v.image != blank %} has-pic{% endif %}" for="pack-{{ v.id }}">
+                {%- if section.settings.pack_photos and v.image != blank -%}<img class="ppic" src="{{ v.image | image_url: width: 240 }}" alt="" width="84" height="84">{%- endif -%}
                 {%- if section.settings.best_pack != blank and v.title contains section.settings.best_pack -%}<span class="best">Best value</span>{%- endif -%}
                 <span class="pn">{{ bits[0] | escape }}</span>
                 {%- if bits.size > 1 -%}<span class="pc">Pack of {{ bits[1] | escape }}</span>{%- endif -%}
@@ -166,6 +171,12 @@
       "id": "why_heading",
       "label": "Reasons heading",
       "default": "Why you'll love it"
+    },
+    {
+      "type": "checkbox",
+      "id": "pack_photos",
+      "label": "Show each pack's own photo",
+      "default": false
     },
     {
       "type": "video",

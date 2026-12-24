@@ -226,3 +226,16 @@
 .xs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
 .ipic img { aspect-ratio: 4/5; object-fit: cover; }
 .spic { margin: 0 0 22px; border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; } .spic img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; }
+/* packs with their own photo, and longer galleries */
+.pack.has-pic { grid-template-columns: 84px minmax(0, 1fr); column-gap: 14px; align-content: center; min-height: 116px; }
+.pack.has-pic .ppic { grid-column: 1; grid-row: 1 / span 4; align-self: center; width: 84px; height: 84px; object-fit: cover; border: 2px solid var(--ink); border-radius: 12px; }
+.pack.has-pic > span:not(.best) { grid-column: 2; grid-row: auto; text-align: left; }
+@media (min-width: 961px) { .thumbs:has(button:nth-child(9)) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 960px) { .thumbs:has(button:nth-child(9)) { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62px; } }
+/* where to massage it in */
+.spots { background: var(--white); padding: 100px 0 110px; border-top: 4px solid var(--ink); }
+.spots .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.spots figure { margin: 0; background: var(--cream); border: 3px solid var(--ink); border-radius: 20px; overflow: hidden; }
+.spots img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; }
+.spots figcaption { border-top: 3px solid var(--ink); padding: 12px; text-align: center; font-family: var(--head); font-weight: 900; font-size: 30px; line-height: 1; text-transform: uppercase; }
+@media (max-width: 960px) { .spots { padding: 64px 0 72px; } .spots .row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .spots figcaption { font-size: 22px; padding: 10px 6px; } }

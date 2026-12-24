@@ -157,7 +157,8 @@
         "best_pack": "Pack of 2",
         "unit": "bottle",
         "note": "Free shipping · Prepaid orders only",
-        "why_heading": "Why you'll love it"
+        "why_heading": "Why you'll love it",
+        "pack_photos": true
       }
     },
     "nudges": {
@@ -407,6 +408,48 @@
         "link": "shopify://products/herbal-inhaler",
         "look": "cream"
       }
+    },
+    "spots": {
+      "type": "v5-spots",
+      "blocks": {
+        "spot_1": {
+          "type": "spot",
+          "settings": {
+            "title": "Neck",
+            "image": "shopify://shop_images/yadom-lotion-spot-neck.jpg"
+          }
+        },
+        "spot_2": {
+          "type": "spot",
+          "settings": {
+            "title": "Shoulders",
+            "image": "shopify://shop_images/yadom-lotion-spot-shoulders.jpg"
+          }
+        },
+        "spot_3": {
+          "type": "spot",
+          "settings": {
+            "title": "Elbows",
+            "image": "shopify://shop_images/yadom-lotion-spot-elbows.jpg"
+          }
+        },
+        "spot_4": {
+          "type": "spot",
+          "settings": {
+            "title": "Legs",
+            "image": "shopify://shop_images/yadom-lotion-spot-legs.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "spot_1",
+        "spot_2",
+        "spot_3",
+        "spot_4"
+      ],
+      "settings": {
+        "heading": "Where to massage it in"
+      }
     }
   },
   "order": [
@@ -414,6 +457,7 @@
     "nudges",
     "strip",
     "steps",
+    "spots",
     "inside",
     "reviews",
     "videos",

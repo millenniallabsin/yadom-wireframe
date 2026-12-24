@@ -7,7 +7,8 @@
   var variants = JSON.parse($("#v5-variants").textContent);
 
   /* pictures */
-  var thumbs = $$("#thumbs button"), main = $("#gimg"), slide = 0;
+  var thumbs = $$("#thumbs button"), main = $("#gimg");
+  var slide = Math.max(0, thumbs.findIndex(function (b) { return b.getAttribute("aria-current") === "true"; }));
   function show(i) {
     slide = (i + thumbs.length) % thumbs.length;
     var b = thumbs[slide];
@@ -30,6 +31,8 @@
   $$(".variant-options input").forEach(function (r) {
     r.addEventListener("change", function () {
       idEl.value = r.dataset.id; paint();
+      var pic = r.dataset.image ? thumbs.findIndex(function (b) { return b.dataset.image === r.dataset.image; }) : -1;
+      if (pic > -1) show(pic);
       var u = new URL(location.href); u.searchParams.set("variant", r.dataset.id); history.replaceState(history.state, "", u);
     });
   });
