@@ -134,7 +134,7 @@
           "type": "accordion",
           "settings": {
             "title": "Do note this",
-            "text": "<p>Yadom is a herbal aroma product, not a medicine. It is not intended to diagnose, treat, cure or prevent any condition, and it is not a substitute for medical advice.</p><p>For external aromatic use only. Never swallow the contents. Keep the jar closed and out of reach of children. Keep it away from your eyes. Store it cool, dark and capped.</p>"
+            "text": "<p>Yadom is a herbal aroma product, not a medicine. It is not intended to diagnose, treat, cure or prevent any condition, and it is not a substitute for medical advice.</p><p>For external aromatic use only. Go gentle on the first go, it is stronger than it looks. Never swallow the contents. Keep the jar closed and out of reach of children. Keep it away from your eyes. Store it cool, dark and capped.</p>"
           }
         },
         "accordion_25": {
@@ -178,7 +178,6 @@
       ],
       "settings": {
         "lede": "A pocket-sized herbal aroma inhaler for quick, cooling resets.",
-        "sold": "50,000+ sold",
         "default_pack": "Pack of 4",
         "best_pack": "Pack of 4",
         "unit": "jar",
@@ -205,7 +204,7 @@
           "type": "step",
           "settings": {
             "title": "Open",
-            "text": "Twist the cap off. Do not tip it, do not shake it. Everything stays where it is.",
+            "text": "Twist the cap off. Do not tip it or shake it.",
             "image": "shopify://shop_images/yadom-inhaler-step-open.jpg"
           }
         },
@@ -213,7 +212,7 @@
           "type": "step",
           "settings": {
             "title": "Inhale",
-            "text": "Hold the jar two to five centimetres from one nostril. Near it, never inside it. Breathe in slowly, once or twice. Then the other side. Go gentle on the first go. It is stronger than it looks.",
+            "text": "Hold it two to five centimetres from one nostril, never inside. Breathe in slowly, then switch sides.",
             "image": "shopify://shop_images/yadom-inhaler-step-inhale.jpg"
           }
         },
@@ -221,7 +220,7 @@
           "type": "step",
           "settings": {
             "title": "Reset",
-            "text": "Take the pause. That is the whole thing. Then get on with your day.",
+            "text": "Take the pause. Then get on with your day.",
             "image": "shopify://shop_images/yadom-inhaler-step-reset.jpg"
           }
         }

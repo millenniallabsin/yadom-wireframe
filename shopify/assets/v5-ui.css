@@ -99,9 +99,11 @@ h1, h2, h3, h4 { line-height: 1.02; word-spacing: 0; text-wrap: balance; }
 
 /* cross-sell, steps, ingredients, spots */
 .xs { gap: var(--s3); } .xc { padding: var(--s4); border-radius: var(--r); } .xc .chunk { background: var(--ink); color: var(--cream); font-size: var(--t2); min-height: 44px; }
-.step { padding: var(--s4); border-radius: var(--r); } .step h3 { margin: 0 0 var(--s2); }
+/* steps: small picture on the left, name and words beside it, so all three are seen at once on any screen */
+.steps { gap: var(--s2); } .step { padding: var(--s3); border-radius: var(--r); } .step h3 { margin: 0 0 var(--s1); } .step p { line-height: 1.4; }
+.step:has(.spic) { display: grid; grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: var(--s4); } .step:has(.spic) > h3 { grid-area: 2 / 2; } .step:has(.spic) > p { grid-area: 3 / 2; }
 .step b { display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: var(--s3); border-radius: 50%; background: var(--green); color: var(--white); font-size: var(--t2); line-height: 1; } .step:has(.spic) b { display: none; }
-.spic { margin: 0 0 var(--s4); border-radius: var(--r-s); } .spic img { aspect-ratio: 1; }
+.spic { grid-area: 1 / 1 / -1 / 2; align-self: center; margin: 0; border-radius: var(--r-s); } .spic img { aspect-ratio: 4/5; }
 .notes { gap: var(--s2); }
 /* ingredient cards. Phones: picture, name and ingredients on one line, the words full width below. Laptops: picture on top, and every row lines up across the cards */
 .notes > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 2px var(--s4); align-items: center; padding: var(--s4); border-radius: var(--r); }
@@ -163,8 +165,6 @@ body.template-product { --mood: var(--green); --mood-d: var(--green-d); } body.t
   .roll h2 { font-size: 42px; } .game-head { text-align: center; } .game-head > * { width: 100%; max-width: 36ch; margin: 0 auto; } .item .pr s { display: inline; margin-left: 6px; }
   .hero { height: 170vh; } .loud { height: auto; }
   /* swipe rows: the next card peeks in, so it is clear there is more */
-  .steps { display: flex; gap: var(--s2); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gut); margin: 0 calc(var(--gut) * -1); padding: 0 var(--gut); scrollbar-width: none; } .steps::-webkit-scrollbar { display: none; }
-  .step { flex: 0 0 min(80%, 340px); scroll-snap-align: start; }
   .vrow { padding: 0 var(--gut); scroll-padding: 0 var(--gut); scrollbar-width: none; } .vrow::-webkit-scrollbar { display: none; } .vtile { flex: 0 0 58%; scroll-snap-align: start; }
   /* both moods side by side, so they can be compared without scrolling */
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); } .pcard { display: flex; flex-direction: column; padding: var(--s2); } .ill { border-radius: var(--r-s); }
@@ -197,7 +197,7 @@ body.template-product { --mood: var(--green); --mood-d: var(--green-d); } body.t
   .packs:has(.best) { padding-top: 6px; } .pack .best, .pack:not(:has(.pc)) .best { position: absolute; grid-area: auto; top: auto; right: auto; bottom: 100%; left: var(--s4); border-radius: 6px 6px 0 0; }
   .cta-row { grid-template-columns: 124px minmax(0, 1fr) minmax(0, 1fr); } .cta-row .buy-now, .gokwik-marge.buy-now { grid-column: auto; }
   .note { text-align: left; } .stats, .info .hl { grid-template-columns: repeat(4, minmax(0, 1fr)); } .info .hl span { font-size: var(--t1); line-height: 1.2; }
-  .steps { gap: var(--s4); } .step { padding: var(--s5); } .spic img { aspect-ratio: 4/5; } .notes { gap: var(--s3); } .notes > div { grid-template: subgrid / minmax(0, 1fr); grid-row: span 4; align-items: start; gap: 0; } .notes > div:has(.ipic) > h3, .notes > div:has(.ipic) > .ing { grid-column: 1; align-self: start; } .notes > div > .ipic { grid-row: 1; margin-bottom: var(--s4); } .notes .ing { margin-top: 6px; }
+  .steps { gap: var(--s3); } .step:has(.spic) { grid-template-columns: 124px minmax(0, 1fr); } .notes { gap: var(--s3); } .notes > div { grid-template: subgrid / minmax(0, 1fr); grid-row: span 4; align-items: start; gap: 0; } .notes > div:has(.ipic) > h3, .notes > div:has(.ipic) > .ing { grid-column: 1; align-self: start; } .notes > div > .ipic { grid-row: 1; margin-bottom: var(--s4); } .notes .ing { margin-top: 6px; }
   .spots .row { gap: var(--s4); } .xc { padding: var(--s5); }
   .roll h2, .loud h2 { font-size: clamp(72px, 9vw, 132px); } .loud h2 .small { font-size: var(--t5); } .loud.still .pin { padding: 104px var(--gut); }
   .shop { padding: 56px 0; } .pcard > .pacts.below .fill { font-size: var(--t3); }

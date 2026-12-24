@@ -147,7 +147,7 @@
           "type": "step",
           "settings": {
             "title": "Recovery",
-            "text": "Gym, run, badminton, a long walk, a yoga class. Whatever your body did today, take two to three pumps and work it into the muscles that did the most, slowly, in circles. Magnesium and arnica, worked in properly. Then sit for a minute. You earned it.",
+            "text": "After a workout or a long walk, massage two to three pumps into tired muscles, in slow circles.",
             "image": "shopify://shop_images/yadom-lotion-step-recovery.jpg"
           }
         },
@@ -155,7 +155,7 @@
           "type": "step",
           "settings": {
             "title": "Unwind",
-            "text": "Nine hours at a desk. A whole day on your feet. A commute that felt longer than the meeting. When your neck, shoulders, legs or feet feel tight, massage it in slowly and breathe out. It’s non-sticky, so you can get straight back to your evening.",
+            "text": "After a long day at a desk or on your feet, massage it into your neck, shoulders and legs.",
             "image": "shopify://shop_images/yadom-lotion-step-unwind.jpg"
           }
         },
@@ -163,7 +163,7 @@
           "type": "step",
           "settings": {
             "title": "Sleep routine",
-            "text": "Lights low, phone face down. Two to three pumps on your legs, feet and neck, in slow circles, one breath at a time. Lavender and chamomile set the mood, and a light, cool tingle tells you it’s working its way in. Then lights out.",
+            "text": "Lights low, phone face down. Two to three pumps on your legs, feet and neck, then lights out.",
             "image": "shopify://shop_images/yadom-lotion-step-sleep.jpg"
           }
         }
