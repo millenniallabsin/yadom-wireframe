@@ -23,7 +23,7 @@
           "type": "column",
           "settings": {
             "heading": "Get to know us",
-            "links": "Our story | /#story\nBlogs | /blogs/news"
+            "links": "Our story | /?view=our-story\nBlogs | /blogs/news"
           }
         },
         "column_4": {

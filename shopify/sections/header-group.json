@@ -23,7 +23,7 @@
           "type": "link",
           "settings": {
             "label": "Our story",
-            "link": "/#story"
+            "link": "/?view=our-story"
           }
         },
         "link_5": {

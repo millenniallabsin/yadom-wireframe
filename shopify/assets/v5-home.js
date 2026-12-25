@@ -68,6 +68,7 @@
 
   /* join the crew button */
   var crew = $("#crew"), crewOff = false, foot = $("#footer");
+  if (crew && narrow) { crew.remove(); crew = null; } /* on phones it covered the page; the footer has the same form */
   if (crew) {
     $("#crew-x").addEventListener("click", function () { crewOff = true; crew.classList.remove("show"); });
     $("#crew-go").addEventListener("click", function () { $("#em").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); setTimeout(function () { $("#em").focus({ preventScroll: true }); }, 700); });
@@ -77,6 +78,7 @@
   function frame() {
     queued = false;
     var y = window.scrollY, vh = window.innerHeight;
+    document.body.classList.toggle("past-hero", y > hero.offsetHeight - 90);
     loudFrame();
     if (words.length) {
       var n = Math.round(Math.min(1, Math.max(0, (vh * .85 - story.getBoundingClientRect().top) / (vh * .7))) * words.length);

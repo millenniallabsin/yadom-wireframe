@@ -46,6 +46,21 @@
     acc.addEventListener("toggle", function (e) { if (e.target.open) $$("details[open]", acc).forEach(function (d) { if (d !== e.target) d.open = false; }); }, true);
   });
 
+  /* reviews: Judge.me fills the row, these arrows move it one card at a time */
+  $$(".rnav").forEach(function (nav) {
+    var box = nav.previousElementSibling;
+    var row = function () { return $(".jdgm-carousel__item-container, .jdgm-masonry-grid__container", box); };
+    var sync = function () { var r = row(); nav.hidden = !r || r.scrollWidth <= r.clientWidth + 4; };
+    nav.addEventListener("click", function (e) {
+      var b = e.target.closest("button"), r = row(); if (!b || !r) return;
+      var card = $(".jdgm-carousel-item, .jdgm-masonry-grid__masonry-item", r);
+      r.scrollBy({ left: Number(b.getAttribute("data-rev")) * (card.offsetWidth + 16), behavior: "smooth" });
+    });
+    sync();
+    if (window.ResizeObserver) new ResizeObserver(sync).observe(box);
+    if (window.MutationObserver) new MutationObserver(sync).observe(box, { childList: true, subtree: true });
+  });
+
   /* customer videos: start loading well before they are on screen, play only while on screen */
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var tiles = $$(".vtile video");

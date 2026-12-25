@@ -1,19 +1,19 @@
-{%- comment -%} Round feature icons. name: herbal, non-addictive, pocket-size, cooling, night, relax, body, workout, bedtime, massage, botanicals, share {%- endcomment -%}
+{%- comment -%} Round feature icons, one thin line style. Some drawings are from Tabler Icons (MIT). name: herbal, non-addictive, pocket-size, cooling, night, relax, body, workout, bedtime, massage, botanicals, share {%- endcomment -%}
 {%- case name -%}
   {%- when 'herbal', 'non-addictive', 'pocket-size', 'cooling' -%}
     {%- assign file = 'v5-icon-' | append: name | append: '.svg' -%}
     <img src="{{ file | asset_url }}" alt="" width="64" height="64">
   {%- else -%}
-    <svg viewBox="0 0 100 100" width="64" height="64" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="var(--mood, #06911B)"/><g fill="none" stroke="#F7F5F5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <svg viewBox="0 0 100 100" width="64" height="64" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="var(--mood, #06911B)"/><g fill="none" stroke="#F7F5F5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
     {%- case name -%}
-      {%- when 'night' -%}<path d="M58 30a22 22 0 1 0 12 40A26 26 0 0 1 58 30z"/>
-      {%- when 'relax' -%}<path d="M50 72c-10-8-14-18-10-30 6 4 10 10 10 18 0-8 4-14 10-18 4 12 0 22-10 30z"/><path d="M50 72c-12 0-22-6-26-16 8-1 15 2 20 8M50 72c12 0 22-6 26-16-8-1-15 2-20 8"/>
-      {%- when 'body' -%}<circle cx="50" cy="26" r="7"/><path d="M50 33v22M38 42h24M50 55l-9 20M50 55l9 20M41 75h-4M59 75h4"/>
+      {%- when 'night' -%}<g transform="translate(22 22) scale(2.33)" stroke-width="1.1"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008"/><path d="M17 4a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2"/><path d="M19 11h2m-1 -1v2"/></g>
+      {%- when 'relax' -%}<path d="M50 70c-9-9-12-22 0-40 12 18 9 31 0 40z"/><path d="M42 62c-10-5-14-13-13-24 6 1 10 4 13 8M58 62c10-5 14-13 13-24-6 1-10 4-13 8"/><path d="M34 52c-6-1-11 0-15 3 6 11 17 16 31 15 14 1 25-4 31-15-4-3-9-4-15-3"/>
+      {%- when 'body' -%}<g transform="translate(22 22) scale(2.33)" stroke-width="1.1"><path d="M4 16.5a2.5 2.5 0 0 0 5 0a1.5 1.5 0 0 0 -1.5 -1.5h-2a1.5 1.5 0 0 0 -1.5 1.5"/><path d="M15 18.5a2.5 2.5 0 0 0 5 0a1.5 1.5 0 0 0 -1.5 -1.5h-2a1.5 1.5 0 0 0 -1.5 1.5"/><path d="M8.52 12h-4.04c-.348 0 -.678 -.179 -.823 -.496c-1.326 -2.904 -.774 -8.504 2.843 -8.504s4.17 5.6 2.843 8.504c-.145 .317 -.475 .496 -.824 .496"/><path d="M19.52 14h-4.04c-.348 0 -.678 -.179 -.823 -.496c-1.326 -2.904 -.774 -8.504 2.843 -8.504s4.17 5.6 2.843 8.504c-.145 .317 -.475 .496 -.824 .496"/></g>
       {%- when 'botanicals' -%}<path d="M50 80V34"/><path d="M50 34c-7-5-7-12 0-18 7 6 7 13 0 18zM50 52c-3-10-10-14-20-13 1 10 9 15 20 13zM50 52c3-10 10-14 20-13-1 10-9 15-20 13zM50 70c-3-10-10-14-20-13 1 10 9 15 20 13zM50 70c3-10 10-14 20-13-1 10-9 15-20 13z"/>
-      {%- when 'share' -%}<circle cx="35" cy="38" r="8"/><circle cx="65" cy="38" r="8"/><path d="M21 70c0-10 5-16 14-16s14 6 14 16M51 70c0-10 5-16 14-16s14 6 14 16"/>
-      {%- when 'workout' -%}<path d="M30 50h40M24 38v24M18 42v16M76 38v24M82 42v16"/>
-      {%- when 'bedtime' -%}<path d="M50 80V36"/><path d="M50 36c-3-3-3-7 0-10 3 3 3 7 0 10zM44 46c-3-2-4-6-2-9 3 2 4 6 2 9zM56 46c3-2 4-6 2-9-3 2-4 6-2 9zM44 56c-3-2-4-6-2-9 3 2 4 6 2 9zM56 56c3-2 4-6 2-9-3 2-4 6-2 9z"/><path d="M50 66c-6 0-10-4-12-8M50 66c6 0 10-4 12-8"/>
-      {%- else -%}<path d="M30 70c0-14 4-24 10-30l4 4-4 10M70 70c0-14-4-24-10-30l-4 4 4 10M40 54c4 6 8 10 10 16M60 54c-4 6-8 10-10 16"/>
+      {%- when 'share' -%}<g transform="translate(22 22) scale(2.33)" stroke-width="1.1"><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></g>
+      {%- when 'workout' -%}<g transform="translate(22 22) scale(2.33)" stroke-width="1.1"><path d="M2 12h1"/><path d="M6 8h-2a1 1 0 0 0 -1 1v6a1 1 0 0 0 1 1h2"/><path d="M6 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1"/><path d="M9 12h6"/><path d="M15 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1"/><path d="M18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-2"/><path d="M22 12h-1"/></g>
+      {%- when 'bedtime' -%}<g transform="translate(22 22) scale(2.33)" stroke-width="1.1"><path d="M5 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M22 17v-3h-20"/><path d="M2 8v9"/><path d="M12 14h10v-2a3 3 0 0 0 -3 -3h-7v5"/></g>
+      {%- else -%}<g transform="translate(22 22) scale(2.33)" stroke-width="1.1"><path d="M3 16a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M8 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 22l4 -2v-3h12"/><path d="M11 20h9"/><path d="M8 14l3 -2l1 -4c3 1 3 4 3 6"/></g>
     {%- endcase -%}
     </g></svg>
 {%- endcase -%}

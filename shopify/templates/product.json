@@ -270,7 +270,7 @@
             "title": "The warm edge",
             "names": "Clove · Cinnamon bark · Star anise · Bay leaf",
             "text": "Spice-rack aromatics that round the sharpness off, so a deep inhale feels full.",
-            "image": "shopify://shop_images/yadom-inhaler-note-warm.jpg"
+            "image": "shopify://shop_images/yadom-inhaler-note-warm-flat.jpg"
           }
         },
         "note_5": {
@@ -279,7 +279,7 @@
             "title": "The soft landing",
             "names": "Lavender · Orange peel",
             "text": "The last thing you notice after the cold. Bright, then quiet.",
-            "image": "shopify://shop_images/yadom-inhaler-note-soft.jpg"
+            "image": "shopify://shop_images/yadom-inhaler-note-soft-flat.jpg"
           }
         }
       },
@@ -460,11 +460,11 @@
   "order": [
     "main",
     "strip",
-    "steps",
     "spots",
+    "videos",
+    "steps",
     "inside",
     "reviews",
-    "videos",
     "faq",
     "banner"
   ]

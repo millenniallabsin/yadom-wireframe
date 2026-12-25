@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "story": {
+      "type": "v5-our-story",
+      "settings": {
+        "heading": "The souvenir that came home with an idea",
+        "text": "<p>Ask anyone back from Bangkok what's in their bag, and somewhere between the magnets and the dried mango there's usually a little herbal inhaler. On a trip to Thailand, Sambit and Ayush saw them everywhere, at every 7-Eleven and in the hands of taxi drivers between rides.</p><p>It took Sambit straight back to his Nani, who tied herbs into little cloth potlis for the grandkids whenever one of them wasn't feeling great. The habit had always been ours. We had simply stopped carrying it.</p><p>So they made one for India, with Indian herbs, in a jar straight out of the 1980s. The sun on every jar has watched over every Nani and every potli.</p><p>Back home, they noticed something else. Friends who used to party till sunrise were now waking up at sunrise for run clubs and Hyrox training. People had stopped waiting to fall sick before looking after themselves. India was moving from cure to care, and Yadom decided to grow with it.</p><p>The inhaler is still our favourite child. Its first sibling is a magnesium body lotion for tired legs and calmer nights, and there's more on the way.</p><p>So the next time someone near you is having a long day, you won't need a flight to Bangkok.</p><p><strong>Sambit and Ayush, Founders</strong></p>"
+      }
+    }
+  },
+  "order": [
+    "story"
+  ]
+}

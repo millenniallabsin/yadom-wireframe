@@ -396,11 +396,11 @@
   "order": [
     "main",
     "strip",
-    "steps",
     "spots",
+    "videos",
+    "steps",
     "inside",
     "reviews",
-    "videos",
     "faq",
     "banner"
   ]
