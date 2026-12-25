@@ -52,7 +52,7 @@
     var row = function () { return $(".jdgm-carousel__item-container, .jdgm-masonry-grid__container", box); };
     var sync = function () { var r = row(); nav.hidden = !r || r.scrollWidth <= r.clientWidth + 4; };
     nav.addEventListener("click", function (e) {
-      var b = e.target.closest("button"), r = row(); if (!b || !r) return;
+      var b = e.target.closest("button[data-rev]"), r = row(); if (!b || !r) return;
       var card = $(".jdgm-carousel-item, .jdgm-masonry-grid__masonry-item", r);
       r.scrollBy({ left: Number(b.getAttribute("data-rev")) * (card.offsetWidth + 16), behavior: "smooth" });
     });
@@ -62,6 +62,25 @@
       var more = $(".jdgm-masonry-grid__btn, .jdgm-paginate__load-more, .jm-load-more button", box);
       if (more && r.scrollLeft + r.clientWidth * 2 > r.scrollWidth && r._n !== r.children.length) { r._n = r.children.length; more.click(); }
     }, true);
+    /* home page: the row moves by itself. It waits while someone touches, hovers or tabs into it, and never starts for people who asked for less motion */
+    var stop = $("[data-pause]", nav);
+    if (stop && window.matchMedia("(prefers-reduced-motion: reduce)").matches) stop.hidden = true;
+    else if (stop) {
+      var off = false, seen = false, over = false, held = 0;
+      var hold = function () { held = Date.now(); };
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; }, { threshold: .4 }).observe(box); else seen = true;
+      box.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") over = true; });
+      box.addEventListener("pointerleave", function () { over = false; });
+      ["pointerdown", "touchstart", "touchmove", "touchend", "wheel"].forEach(function (n) { box.addEventListener(n, hold, { passive: true }); });
+      nav.addEventListener("click", hold);
+      stop.addEventListener("click", function () { off = !off; stop.setAttribute("aria-pressed", off); stop.setAttribute("aria-label", off ? "Play reviews" : "Pause reviews"); });
+      setInterval(function () {
+        var r = row(); if (!r || off || over || !seen || document.hidden || Date.now() - held < 6000 || box.contains(document.activeElement)) return;
+        var card = $(".jdgm-carousel-item", r); if (!card) return;
+        if (r.scrollLeft + r.clientWidth >= r.scrollWidth - 8) r.scrollTo({ left: 0, behavior: "smooth" });
+        else r.scrollBy({ left: card.offsetWidth + 16, behavior: "smooth" });
+      }, 3200);
+    }
     sync();
     if (window.ResizeObserver) new ResizeObserver(sync).observe(box);
     if (window.MutationObserver) new MutationObserver(sync).observe(box, { childList: true, subtree: true });

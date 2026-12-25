@@ -1,0 +1,19 @@
+{%- comment -%} Holds the place of the sun catching game on the home page. Replace with the game section before going live {%- endcomment -%}
+<section class="gslot" aria-label="Game placeholder">
+  <div class="gslot-in">
+    <img src="{{ 'v5-sun.png' | asset_url }}" alt="" width="160" height="160" loading="lazy">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <p>{{ section.settings.text | escape }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Game placeholder",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The game goes here" },
+    { "type": "text", "id": "text", "label": "Line", "default": "Placeholder for the sun catching game." }
+  ],
+  "presets": [{ "name": "Game placeholder" }]
+}
+{% endschema %}
