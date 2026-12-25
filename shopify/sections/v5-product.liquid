@@ -137,7 +137,7 @@
       {%- if highlights.size > 0 -%}<div class="hl">{%- for block in highlights -%}<span {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>{%- endfor -%}</div>{%- endif -%}
       {%- if accs.size > 0 -%}
       <div class="acc">
-        {%- for block in accs -%}<details{% if forloop.first %} open{% endif %} {{ block.shopify_attributes }}><summary>{{ block.settings.title | escape }}</summary><div class="body">{{ block.settings.text }}</div></details>{%- endfor -%}
+        {%- for block in accs -%}<details name="info" {{ block.shopify_attributes }}><summary>{{ block.settings.title | escape }}</summary><div class="body">{{ block.settings.text }}</div></details>{%- endfor -%}
       </div>
       {%- endif -%}
     </div>

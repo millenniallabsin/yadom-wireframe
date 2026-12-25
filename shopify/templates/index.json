@@ -9,7 +9,7 @@
     "news": {
       "type": "v5-strip",
       "settings": {
-        "text": "New: Magnesium Body Lotion|Free shipping on every order|Made in India|Herbal & loud",
+        "text": "New: Magnesium Body Lotion|Free shipping on every order|Prepaid orders only",
         "look": "thin"
       }
     },
@@ -23,7 +23,7 @@
     "strip_1": {
       "type": "v5-strip",
       "settings": {
-        "text": "Welcome to Yadom|Grab a seat|Herbal & loud|Pocket-sized|Made in India",
+        "text": "Big sun, small jar|Pull up a chair|Stay a while|Nani picked the song",
         "look": "black"
       }
     },
@@ -33,12 +33,48 @@
         "small": "Made for",
         "line_1": "every mood",
         "line_2": "of your day"
-      }
+      },
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "photo": "shopify://shop_images/yadom-inhaler-step-reset.jpg"
+          }
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {
+            "photo": "shopify://shop_images/yadom-lotion-step-recovery.jpg"
+          }
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {
+            "photo": "shopify://shop_images/yadom-inhaler-look-pocket.jpg"
+          }
+        },
+        "photo_4": {
+          "type": "photo",
+          "settings": {
+            "photo": "shopify://shop_images/yadom-lotion-step-unwind.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4"
+      ]
     },
     "launch_banner": {
       "type": "v5-banner",
       "settings": {
         "alt": "Magnesium Body Lotion is here",
+        "heading": "Magnesium Body Lotion is here.",
+        "text": "Lavender, chamomile and arnica for slow evenings. Massage it in, breathe out.",
+        "button": "Shop the lotion",
+        "photo": "shopify://shop_images/yadom-lotion-studio-maroon.jpg",
         "link": "shopify://products/magnesium-body-lotion",
         "look": "cream"
       }
@@ -79,7 +115,7 @@
     "strip_2": {
       "type": "v5-strip",
       "settings": {
-        "text": "Pick your mood|Reset|Relax|Foggy to sharp|Wired to calm",
+        "text": "Foggy? Reset|Wired? Relax|Two moods, one sun",
         "look": "yellow"
       }
     },
@@ -89,25 +125,25 @@
         "video_1": {
           "type": "video",
           "settings": {
-            "url": "https://cdn.shopify.com/videos/c/o/v/ace9590817f2420286303b5624fef13f.webm"
+            "file": "v5-ugc-1"
           }
         },
         "video_2": {
           "type": "video",
           "settings": {
-            "url": "https://cdn.shopify.com/videos/c/o/v/ec71afbaa6c04d7d8e0381776260b455.mp4"
+            "file": "v5-ugc-2"
           }
         },
         "video_3": {
           "type": "video",
           "settings": {
-            "url": "https://cdn.shopify.com/videos/c/o/v/fba085ac9f66483a9d643f8f8d17e4a1.mp4"
+            "file": "v5-ugc-3"
           }
         },
         "video_4": {
           "type": "video",
           "settings": {
-            "url": "https://cdn.shopify.com/videos/c/o/v/8c57048186ae4cb58b120379d6db934b.webm"
+            "file": "v5-ugc-4"
           }
         }
       },
@@ -123,18 +159,10 @@
         "instagram": "https://www.instagram.com/yadom_life"
       }
     },
-    "game": {
-      "type": "v5-game",
-      "settings": {
-        "heading": "Keep the Sun up.",
-        "text": "Dodge the city noise. Grab inhalers and lotions. The tortoise slows you down, yellow metal speeds you up.",
-        "shop_link": "/#shop"
-      }
-    },
     "strip_3": {
       "type": "v5-strip",
       "settings": {
-        "text": "Open. Inhale. Reset.|Rub it in. Slow it down.|Herbal & loud|Made in India",
+        "text": "Seen in gym bags|Seen at 4pm desks|Seen on night buses|Where is yours?",
         "look": "black"
       }
     },
@@ -175,8 +203,7 @@
         "store_4"
       ],
       "settings": {
-        "heading": "Also available on Amazon, Flipkart and your instant delivery apps.",
-        "text": "Same jar, same ritual."
+        "heading": "Also available on your favourite e-commerce and instant delivery apps."
       }
     },
     "story": {
@@ -190,7 +217,7 @@
     "strip_4": {
       "type": "v5-strip",
       "settings": {
-        "text": "Loved by the loud|Pocket reset|Carry the calm|Made in India",
+        "text": "Your words, not ours|Straight from your bags and bedsides",
         "look": "black"
       }
     },
@@ -199,20 +226,28 @@
       "settings": {
         "heading": "Reviews",
         "product": "herbal-inhaler"
-      }
+      },
+      "blocks": {
+        "judgeme": {
+          "type": "shopify://apps/judge-me-reviews/blocks/featured_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "judgeme"
+      ]
     }
   },
   "order": [
     "hero",
+    "launch_banner",
     "news",
     "welcome",
     "strip_1",
     "loud",
-    "launch_banner",
     "moods",
     "strip_2",
     "trail",
-    "game",
     "strip_3",
     "stores",
     "story",

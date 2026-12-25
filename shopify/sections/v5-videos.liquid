@@ -4,10 +4,27 @@
   {%- if section.settings.lead != blank -%}<p class="lead">{{ section.settings.lead | escape }}</p>{%- endif -%}
   <div class="vrow">
     {%- for block in section.blocks -%}
-      {%- assign src = block.settings.url -%}
-      {%- if block.settings.video != blank -%}{%- assign src = block.settings.video.sources | where: 'format', 'mp4' | last | map: 'url' | first -%}{%- endif -%}
+      {%- liquid
+        assign src = block.settings.url
+        assign poster = ''
+        if block.settings.file != blank
+          assign src = block.settings.file | append: '.mp4' | asset_url
+          assign poster = block.settings.file | append: '.jpg' | asset_url
+        endif
+        if block.settings.video != blank
+          assign mp4s = block.settings.video.sources | where: 'format', 'mp4' | sort: 'height'
+          assign src = mp4s.last.url
+          for source in mp4s
+            if source.height >= 720
+              assign src = source.url
+              break
+            endif
+          endfor
+          assign poster = block.settings.video.preview_image | image_url: width: 600
+        endif
+      -%}
       {%- if src != blank -%}
-        <div class="vtile" {{ block.shopify_attributes }}><video muted loop playsinline preload="none" data-src="{{ src }}" aria-label="Customer video {{ forloop.index }}"{% if block.settings.video != blank %} poster="{{ block.settings.video.preview_image | image_url: width: 600 }}"{% endif %}></video><button type="button" class="snd" aria-pressed="false">Sound on</button></div>
+        <div class="vtile" {{ block.shopify_attributes }}><video muted loop playsinline preload="none" data-src="{{ src }}" aria-label="Customer video {{ forloop.index }}"{% if poster != blank %} poster="{{ poster }}"{% endif %}></video><button type="button" class="snd" aria-pressed="false">Sound on</button></div>
       {%- endif -%}
     {%- endfor -%}
   </div>
@@ -58,12 +75,19 @@
         {
           "type": "video",
           "id": "video",
-          "label": "Video (9:16)"
+          "label": "Video (9:16)",
+          "info": "Pick or upload a video here to replace the current one."
         },
         {
           "type": "text",
           "id": "url",
           "label": "Or a video link"
+        },
+        {
+          "type": "text",
+          "id": "file",
+          "label": "Current built-in video",
+          "info": "Used until a video is picked above."
         }
       ]
     }

@@ -119,7 +119,7 @@
         "accordion_22": {
           "type": "accordion",
           "settings": {
-            "title": "What is Yadom?",
+            "title": "What is the Herbal Inhaler?",
             "text": "<p>It is 4pm and you have read the same line four times. Coffee is not the answer. Your breathing is.</p><p>Twist the cap. Hold it a couple of centimetres from your nose. Breathe in. Instant cooling calm. Eyes wide. Then a pause, short and quiet. Welcome back to yourself.</p><p>It lives in your pocket, on the desk, or in the gym bag. Not caffeine. Not nicotine. Nothing synthetic.</p><p><strong>A small jar. A bold herbal aroma. A very real \"wait, what is that?\" object.</strong></p>"
           }
         },
@@ -182,7 +182,7 @@
         "best_pack": "Pack of 4",
         "unit": "jar",
         "note": "Free shipping · Prepaid orders only",
-        "video_url": "https://cdn.shopify.com/videos/c/o/v/55f986b1d3594b5e896344b08015250b.mp4",
+        "video_url": "https://cdn.shopify.com/videos/c/vp/55f986b1d3594b5e896344b08015250b/55f986b1d3594b5e896344b08015250b.HD-720p-1.6Mbps-90752979.mp4",
         "offer_prices": "SPECIAL, JODI350, 45633360068661, 350\nSPECIAL, HUSTLE600, 45633360101429, 600",
         "subline": "15 botanicals · 100% herbal · 6 g",
         "why_heading": "Why you'll love it",
@@ -193,7 +193,7 @@
     "strip": {
       "type": "v5-strip",
       "settings": {
-        "text": "Open. Inhale. Reset.|Pocket reset|Carry the calm|Herbal & loud|Made in India",
+        "text": "Twist, breathe, carry on|Fits the smallest pocket|15 botanicals, one jar|Good company at 4pm",
         "look": "black"
       }
     },
@@ -321,25 +321,25 @@
         "video_1": {
           "type": "video",
           "settings": {
-            "url": "https://cdn.shopify.com/videos/c/o/v/ace9590817f2420286303b5624fef13f.webm"
+            "file": "v5-ugc-1"
           }
         },
         "video_2": {
           "type": "video",
           "settings": {
-            "url": "https://cdn.shopify.com/videos/c/o/v/ec71afbaa6c04d7d8e0381776260b455.mp4"
+            "file": "v5-ugc-2"
           }
         },
         "video_3": {
           "type": "video",
           "settings": {
-            "url": "https://cdn.shopify.com/videos/c/o/v/fba085ac9f66483a9d643f8f8d17e4a1.mp4"
+            "file": "v5-ugc-3"
           }
         },
         "video_4": {
           "type": "video",
           "settings": {
-            "url": "https://cdn.shopify.com/videos/c/o/v/8c57048186ae4cb58b120379d6db934b.webm"
+            "file": "v5-ugc-4"
           }
         }
       },

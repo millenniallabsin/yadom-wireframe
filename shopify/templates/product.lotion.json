@@ -72,7 +72,7 @@
         "accordion_15": {
           "type": "accordion",
           "settings": {
-            "title": "What is this lotion?",
+            "title": "What is the Magnesium Body Lotion?",
             "text": "<p>It is the end of a long day and everything feels a little tight. This is your slow-down ritual before sleep. A rich body lotion with magnesium, the mineral in bath salts, and arnica flower extract, made for a slow, soothing massage. Shea, mango and cocoa butters keep skin soft, while lavender and chamomile bring the calm. A light, cool tingle tells you it is working its way in. Massage, breathe out, unwind slowly, and drift into your sleep routine.</p>"
           }
         },
@@ -136,7 +136,7 @@
     "strip": {
       "type": "v5-strip",
       "settings": {
-        "text": "Unwind slowly|Your sleep routine|Massage, breathe out|Paraben free|Non-sticky|Made in India",
+        "text": "Two pumps, slow circles|Lights low, phone down|Paraben free|Your sheets stay happy",
         "look": "black"
       }
     },

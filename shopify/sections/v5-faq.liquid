@@ -3,7 +3,7 @@
     <h2 class="sec-h">{{ section.settings.heading | escape }}</h2>
     <div class="acc">
       {%- for block in section.blocks -%}
-        <details {{ block.shopify_attributes }}><summary>{{ block.settings.question | escape }}</summary><div class="body">{{ block.settings.answer }}</div></details>
+        <details name="faq" {{ block.shopify_attributes }}><summary>{{ block.settings.question | escape }}</summary><div class="body">{{ block.settings.answer }}</div></details>
       {%- endfor -%}
     </div>
   </div>

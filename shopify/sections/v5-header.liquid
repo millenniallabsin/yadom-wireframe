@@ -1,7 +1,7 @@
 {%- unless template.name == 'index' -%}
   {%- if section.settings.ticker != blank -%}<div class="ann" role="region" aria-label="Announcements">{% render 'v5-tick', text: section.settings.ticker %}</div>{%- endif -%}
 {%- endunless -%}
-<header class="nav{% if template.name == 'index' %} hide{% endif %}" id="nav">
+<header class="nav" id="nav">
   <div class="l">
     <button class="chunk" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Menu</button>
     <nav class="menu" id="menu" hidden aria-label="Main">

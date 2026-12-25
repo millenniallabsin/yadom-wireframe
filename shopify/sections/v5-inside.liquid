@@ -1,8 +1,7 @@
 <section class="inside has-dots" id="inside"><div class="dots y" aria-hidden="true"></div>
   <div class="wrap">
-    <h2 class="sec-h">{{ section.settings.heading | escape }}</h2>
-    {%- if section.settings.lead != blank -%}<p class="lead">{{ section.settings.lead | escape }}</p>{%- endif -%}
     <div class="notes">
+      <header><h2 class="sec-h">{{ section.settings.heading | escape }}</h2>{%- if section.settings.lead != blank -%}<p class="lead">{{ section.settings.lead | escape }}</p>{%- endif -%}</header>
       {%- for block in section.blocks -%}
         <div {{ block.shopify_attributes }}><h3>{{ block.settings.title | escape }}</h3><p class="ing">{{ block.settings.names | replace: ' · ', ', ' | escape }}</p><p>{{ block.settings.text | escape }}</p>
           {%- if block.settings.image != blank -%}<div class="ipic">{{ block.settings.image | image_url: width: 500 | image_tag: loading: 'lazy' }}</div>{%- endif -%}

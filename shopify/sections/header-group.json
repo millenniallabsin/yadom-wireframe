@@ -26,13 +26,6 @@
             "link": "/#story"
           }
         },
-        "link_4": {
-          "type": "link",
-          "settings": {
-            "label": "Play",
-            "link": "/#sun-game"
-          }
-        },
         "link_5": {
           "type": "link",
           "settings": {
@@ -45,11 +38,10 @@
         "link_1",
         "link_2",
         "link_3",
-        "link_4",
         "link_5"
       ],
       "settings": {
-        "ticker": "Free shipping on every order|Prepaid orders only|Made in India|Herbal & loud",
+        "ticker": "Free shipping on every order|Prepaid orders only|New: Magnesium Body Lotion",
         "shop_label": "Shop",
         "shop_link": "/#shop"
       }

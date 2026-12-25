@@ -14,10 +14,11 @@
         </div>
         <div class="pt"><h3>{{ block.settings.title | escape }}</h3><p class="sub">{{ block.settings.sub | escape }}</p></div>
         <div class="pacts below">
+          <p class="pw"><b>{{ block.settings.button | default: p.title | escape }}</b>{%- if p != blank and p.available -%}<span>From {% render 'v5-inr', cents: p.price_min %}</span>{%- endif -%}</p>
           {%- if p != blank and p.available -%}
-            <a class="fill" href="{{ p.url }}"><span>Shop {{ block.settings.button | default: p.title | escape }}</span><span>from {% render 'v5-inr', cents: p.price_min %}</span></a>
+            <a class="fill" href="{{ p.url }}" aria-label="Shop {{ block.settings.button | default: p.title | escape }}">Shop now</a>
           {%- else -%}
-            <span class="fill"><span>{{ block.settings.button | escape }}</span><span>Coming soon</span></span>
+            <span class="fill">Coming soon</span>
           {%- endif -%}
         </div>
       </article>
@@ -67,7 +68,7 @@
         {
           "type": "text",
           "id": "button",
-          "label": "Product name on the button",
+          "label": "Product name",
           "default": "Herbal Inhaler"
         },
         {

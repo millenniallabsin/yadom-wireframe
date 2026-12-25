@@ -1,34 +1,20 @@
-/* Yadom home page: video that grows, welcome scene, photos, story words, header */
+/* Yadom home page: first video, welcome scene, photos, story words */
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var narrow = window.matchMedia("(max-width: 960px)").matches;
-  var hero = $("#hero"), stage = $("#stage"), vbox = $("#vbox"), cue = $("#hero-cue"), nav = $("#nav"), menu = $("#menu");
-  if (!hero || !nav) return;
+  var hero = $("#hero");
+  if (!hero) return;
 
-  /* first video */
+  /* first video: plays by itself; this only covers phones that wait for a touch, and people who asked for less motion */
   (function () {
-    var v = $("#hero-video");
-    v.poster = $("#hero-poster").currentSrc || $("#hero-poster").src;
+    var v = $("#hero-video"); if (!v) return;
     if (reduce) { v.remove(); return; }
-    v.src = narrow ? v.dataset.mobile : v.dataset.desktop;
     var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
     play(); document.addEventListener("touchstart", play, { once: true, passive: true });
   })();
-
-  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-  function heroFrame() {
-    var vw = stage.clientWidth, vh = stage.clientHeight, range = hero.offsetHeight - vh;
-    var p = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / range)), e = ease(Math.min(1, p / .8));
-    var h0 = narrow ? vh * .74 : Math.min(vh * .64, vw * .62 * 4 / 3), w0 = narrow ? Math.min(vw - 32, h0 * .75) : h0 * .75;
-    var bw = Math.round(w0 + (vw - w0) * e), bh = Math.round(h0 + (vh - h0) * e);
-    vbox.style.width = bw + "px"; vbox.style.height = bh + "px";
-    vbox.style.left = Math.round((vw - bw) / 2) + "px"; vbox.style.top = Math.round((vh - bh) / 2) + "px";
-    vbox.style.borderRadius = (22 * (1 - e)) + "px";
-    cue.style.opacity = Math.max(0, 1 - p * 6); cue.style.visibility = p > .16 ? "hidden" : "";
-  }
 
   /* welcome scene. Safari and iOS cannot show a see-through video, so they get the animated picture */
   (function () {
@@ -81,30 +67,25 @@
   }
 
   /* join the crew button */
-  var crew = $("#crew"), crewOff = false, foot = $("#footer"), game = $("#game");
+  var crew = $("#crew"), crewOff = false, foot = $("#footer");
   if (crew) {
     $("#crew-x").addEventListener("click", function () { crewOff = true; crew.classList.remove("show"); });
     $("#crew-go").addEventListener("click", function () { $("#em").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); setTimeout(function () { $("#em").focus({ preventScroll: true }); }, 700); });
   }
 
-  var lastY = window.scrollY, queued = false;
+  var queued = false;
   function frame() {
     queued = false;
-    var y = window.scrollY, vh = window.innerHeight, heroEnd = hero.getBoundingClientRect().bottom + y - vh;
-    heroFrame(); loudFrame();
-    if (y < heroEnd) { if (menu.hidden) nav.classList.add("hide"); lastY = y; }
-    else if (Math.abs(y - lastY) > 6) { nav.classList.toggle("hide", y > lastY && menu.hidden); lastY = y; }
-    nav.classList.toggle("solid", y >= heroEnd);
+    var y = window.scrollY, vh = window.innerHeight;
+    loudFrame();
     if (words.length) {
       var n = Math.round(Math.min(1, Math.max(0, (vh * .85 - story.getBoundingClientRect().top) / (vh * .7))) * words.length);
       words.forEach(function (w, i) { w.classList.toggle("on", reduce || i < n); });
     }
-    if (crew && !crewOff) crew.classList.toggle("show", y > hero.offsetHeight && foot.getBoundingClientRect().top > vh * .8 && !(game && game.getBoundingClientRect().top < vh * .5 && game.getBoundingClientRect().bottom > vh * .5) && (window.innerWidth > 960 || !nav.classList.contains("hide")));
+    if (crew && !crewOff) crew.classList.toggle("show", y > hero.offsetHeight && foot.getBoundingClientRect().top > vh * .8);
   }
   function onScroll() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
-  /* keyboard users can always reach the menu, even while the header is tucked away */
-  nav.addEventListener("focusin", function () { nav.classList.remove("hide"); nav.classList.add("solid"); });
   frame();
 })();

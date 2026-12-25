@@ -16,21 +16,29 @@
           "type": "column",
           "settings": {
             "heading": "Info",
-            "links": "FAQ | /products/herbal-inhaler#faq\nContact us | /pages/contact\nShipping | /pages/shipping-policy\nReturns | /pages/returns-refunds-and-cancellation-policy"
+            "links": "FAQ | /products/herbal-inhaler#faq\nContact us | /pages/contact\nReviews | /#reviews"
           }
         },
         "column_3": {
           "type": "column",
           "settings": {
             "heading": "Get to know us",
-            "links": "Our story | /#story\nBlogs | /blogs/news\nPlay the game | /#sun-game\nReviews | /#reviews"
+            "links": "Our story | /#story\nBlogs | /blogs/news"
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "heading": "Policies",
+            "links": "Privacy policy | /pages/privacy-policy\nTerms & conditions | /pages/terms-and-conditions\nShipping policy | /pages/shipping-policy\nReturns & refunds | /pages/returns-refunds-and-cancellation-policy\nContent use | /pages/usage-of-content-and-information"
           }
         }
       },
       "block_order": [
         "column_1",
         "column_2",
-        "column_3"
+        "column_3",
+        "column_4"
       ],
       "settings": {
         "instagram": "https://www.instagram.com/yadom_life",
@@ -39,7 +47,6 @@
         "signup_heading": "Join the loud crew",
         "signup_text": "New drops, restocks and the odd surprise. Straight to your inbox.",
         "crew_label": "Join the loud crew!",
-        "policies": "Privacy policy | /pages/privacy-policy\nTerms & conditions | /pages/terms-and-conditions\nShipping policy | /pages/shipping-policy\nReturns & refunds | /pages/returns-refunds-and-cancellation-policy\nContent use | /pages/usage-of-content-and-information",
         "address": "<p>Yadom Life is a subsidiary of Vamayra Global Private Limited. 9th Floor, ALT F, Sector-62, Noida - 201309</p><p><a href=\"mailto:care@yadom.life\">care@yadom.life</a> · WhatsApp <a href=\"https://wa.me/919319403111\">+91 93194 03111</a></p>"
       }
     }
