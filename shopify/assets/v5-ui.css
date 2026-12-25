@@ -322,3 +322,5 @@ body.template-product { --mood: var(--green); --mood-d: var(--green-d); } body.t
 .gslot { background: var(--cream); padding: var(--s5) var(--gut); } .gslot-in { display: grid; place-content: center; justify-items: center; gap: var(--s3); min-height: 68svh; padding: var(--s5); border: 2px dashed rgba(8, 0, 11, .35); border-radius: var(--r); text-align: center; } .gslot img { width: 120px; height: auto; } .gslot h2 { font-size: 44px; line-height: 1; margin: 0; } .gslot p { margin: 0; }
 @media (min-width: 961px) { .gslot { padding: 40px var(--gut); } .gslot-in { width: min(1200px, 100%); margin: 0 auto; min-height: 460px; } .gslot h2 { font-size: 64px; } }
 .offer .burst { display: none; }
+/* lotion page has no customer videos yet, so the yellow section above would run into this one */
+.template-product-lotion .how { background: var(--cream); }
