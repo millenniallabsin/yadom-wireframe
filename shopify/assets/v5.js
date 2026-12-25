@@ -56,6 +56,12 @@
       var card = $(".jdgm-carousel-item, .jdgm-masonry-grid__masonry-item", r);
       r.scrollBy({ left: Number(b.getAttribute("data-rev")) * (card.offsetWidth + 16), behavior: "smooth" });
     });
+    /* Judge.me gives 15 reviews at a time: ask for the next ones when the end of the row is near */
+    box.addEventListener("scroll", function (e) {
+      var r = e.target; if (!r.classList || !r.classList.contains("jdgm-masonry-grid__container")) return;
+      var more = $(".jdgm-masonry-grid__btn, .jdgm-paginate__load-more, .jm-load-more button", box);
+      if (more && r.scrollLeft + r.clientWidth * 2 > r.scrollWidth && r._n !== r.children.length) { r._n = r.children.length; more.click(); }
+    }, true);
     sync();
     if (window.ResizeObserver) new ResizeObserver(sync).observe(box);
     if (window.MutationObserver) new MutationObserver(sync).observe(box, { childList: true, subtree: true });
