@@ -46,7 +46,8 @@
     <div class="gal">
       <div class="gmain" id="gmain">
         {%- if product.featured_image != blank -%}
-          <img id="gimg" src="{{ hero_image | image_url: width: 1200 }}" srcset="{{ hero_image | image_url: width: 600 }} 600w, {{ hero_image | image_url: width: 900 }} 900w, {{ hero_image | image_url: width: 1200 }} 1200w" sizes="(max-width: 960px) 80vw, 640px" alt="{{ hero_image.alt | default: product.title | escape }}" width="1200" height="1200" fetchpriority="high">
+          {%- assign hero_alt = hero_image.alt | default: product.title -%}
+          {{ hero_image | image_url: width: 1200 | image_tag: id: 'gimg', alt: hero_alt, width: 1200, height: 1200, widths: '600,900,1200', sizes: '(max-width: 960px) 80vw, 640px', loading: 'eager', fetchpriority: 'high', preload: true }}
         {%- else -%}
           <div class="nophoto"><span>Photos coming soon</span></div>
         {%- endif -%}

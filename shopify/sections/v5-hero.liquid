@@ -12,6 +12,13 @@
     assign poster_m = section.settings.video_mobile.preview_image | image_url: width: 1080
   endif
 -%}
+{%- if section.settings.video_desktop == blank and section.settings.video_mobile == blank %}
+<style>
+  /* a tiny soft copy of the first frame, shown at once while the real picture arrives */
+  .hero { background: var(--yellow) url("data:image/webp;base64,UklGRiYBAABXRUJQVlA4IBoBAADwCQCdASpAACQAPtFYokyoJSMiNVgMAQAaCWgAw+XA2T6NFDg076NvjuPGh0xHdoADZH189UuTnOeqqM/M28h8cYEmreBYVREodJp9v8PuIZxeyPIzaAkAAP7DQORbfhzdQ6NbOmv87Sl/nfURvM2ANxXmbev18HH4km/zZ3aq7YBrVRxj/A2kbzGc8BCx6YQ1TcepergzTV5k3Mcgv4aneJ/Yst8rZ8HltD+FAd+2vDt43njwUnJNeC4vDKPg2paHXN3TVLcHDeuzpB4A1MAUGoQEUSUYp9fZfdhj5BX7I/MHUplfv2cCJzQ0B4TKOPmsIgsifJm2jMuHBiZf4KBu2udhGKnwV1+is1/9BJB76TOdaoD9NS57yAA=") center / cover !important; }
+  @media (max-width: 960px) { .hero { background-image: url("data:image/webp;base64,UklGRhQBAABXRUJQVlA4IAgBAACwCQCdASokAEAAPtVYokyoJSMitVYMAQAaiWIAv3HsfmfUGX1vP1dCWE3jUaQjCuQ+9V1uCL3ySphGl8YUj3xsS0/2QmEW87AyjpEpLZbWX1NNXKfb5AD+6qlI8/M//A/8FOt6qr/wo8nU5EeB8MGNNOplkw2/VHrBUYj3u7cEZLb9rwSB/2EWVa6dR2R0TxiaYXVqq6Hfo2aVQJcFIbx/xKC7xO8T+2mbxTSG7KRVf+q0FwvkJSkErIjBFe0Y6Vgoae63n3bqD8lD3lkJ2azDtKVscFu5fHN8LSH54bmG2bygMjXKoByEt1DlzlvctZDaTjpkahGimmc46iEThj0I1HR8cZ+AAAA=") !important; } }
+</style>
+{%- endif %}
 <section class="hero" id="hero" aria-label="{{ shop.name | escape }}">
   <h1 class="sr">{{ section.settings.heading | escape }}</h1>
   <picture><source media="(max-width: 960px)" srcset="{{ poster_m }}"><img src="{{ poster_d }}" alt="" fetchpriority="high"></picture>
