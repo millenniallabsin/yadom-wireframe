@@ -1,7 +1,13 @@
 {%- comment -%} Moving strip of text. text: phrases separated by "|" {%- endcomment -%}
-{%- assign phrases = text | split: '|' -%}
+{%- liquid
+  assign phrases = text | split: '|'
+  comment
+    Short lists are repeated, so the strip has no gap on wide screens
+  endcomment
+  assign rounds = 10.0 | divided_by: phrases.size | ceil
+-%}
 <div class="tick">
   {%- for loop in (1..2) -%}
-    {%- for phrase in phrases -%}<span{% if loop == 2 %} aria-hidden="true"{% endif %}>{{ phrase | strip | escape }}</span><span aria-hidden="true">✦</span>{%- endfor -%}
+    {%- for round in (1..rounds) -%}{%- for phrase in phrases -%}<span{% if loop == 2 or round > 1 %} aria-hidden="true"{% endif %}>{{ phrase | strip | escape }}</span><span aria-hidden="true">✦</span>{%- endfor -%}{%- endfor -%}
   {%- endfor -%}
 </div>
