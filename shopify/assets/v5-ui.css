@@ -231,3 +231,11 @@ body.template-product { --mood: var(--green); --mood-d: var(--green-d); } body.t
 @media (min-width: 961px) and (max-width: 1150px) { .packs:not(.two) .pack { grid-template-columns: minmax(0, 1fr); } .packs:not(.two) .pack .ppic { grid-row: auto; justify-self: start; } .packs:not(.two) .pack > * { grid-column: 1; } .feats, .feats.six { grid-template-columns: repeat(2, auto); justify-content: start; gap: var(--s2) var(--s5); } }
 /* short laptop windows: a slimmer header leaves more room for the page */
 @media (min-width: 961px) and (max-height: 800px) { .hero { height: calc(100svh - 64px); } .template-index main { padding-top: 64px; } .nav, .nav.solid { height: 64px; } .nav .logo img, .nav .lockup { height: 52px; } .menu { top: 52px; } }
+
+/* Marketplace logos: official artwork on white, Blinkit on its own yellow. Instamart asks for 100px or wider */
+.offer .mkt, .mk a, .mk div { background: #fff; } .offer .mkt.blinkit, .mk .blinkit { background: #F8CB46; }
+.offer .mkt > .lg:first-child, .mk .lg { flex: 0 0 auto; width: auto; margin: 0; }
+.offer .mkt .ins { height: 46px; } .offer .mkt .blk { height: 27px; } .offer .mkt .amz { height: 34px; margin-top: 8px; } .offer .mkt .fkt { height: 32px; }
+.mk { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mk a, .mk div { height: 56px; }
+.mk .ins { height: 41px; } .mk .blk { height: 22px; } .mk .amz { height: 28px; margin-top: 6px; } .mk .fkt { height: 28px; }
+@media (min-width: 900px) { .offer .mkt .ins { height: 60px; } .offer .mkt .blk { height: 36px; } .offer .mkt .amz { height: 44px; } .offer .mkt .fkt { height: 42px; } }

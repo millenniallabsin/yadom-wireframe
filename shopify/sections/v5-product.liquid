@@ -129,7 +129,7 @@
       {%- if stores.size > 0 -%}
       <div class="mk"><span>Also available on</span>
         {%- for block in stores -%}
-          {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}" target="_blank" rel="noopener" {{ block.shopify_attributes }}>{% render 'v5-markets', logo: block.settings.logo %}</a>{%- else -%}<div {{ block.shopify_attributes }}>{% render 'v5-markets', logo: block.settings.logo %}</div>{%- endif -%}
+          {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}" target="_blank" rel="noopener" class="{{ block.settings.logo }}" {{ block.shopify_attributes }}>{% render 'v5-markets', logo: block.settings.logo %}</a>{%- else -%}<div class="{{ block.settings.logo }}" {{ block.shopify_attributes }}>{% render 'v5-markets', logo: block.settings.logo %}</div>{%- endif -%}
         {%- endfor -%}
       </div>
       {%- endif -%}
