@@ -304,12 +304,14 @@ body.template-product { --mood: var(--green); --mood-d: var(--green-d); } body.t
   .pcard > .pacts.below { padding: var(--s4); } .pcard > .pacts.below .fill { flex-direction: row; gap: 6px; min-height: 56px; font-size: 18px; }
 }
 
-/* also available on: one quiet box, logos of even weight */
-.offer .fbox { padding: var(--s5) var(--s4) var(--s4); gap: var(--s4); } .offer h2 { font-size: 22px; line-height: 1.1; max-width: 24ch; } .offer .mkts { gap: var(--s2); } .offer .mkt { min-height: 64px; border-radius: var(--r-s); }
-.offer .mkt .ins { width: 116px; } .offer .mkt .blk { width: 88px; } .offer .mkt .amz { width: 88px; margin-top: 6px; } .offer .mkt .fkt { width: 104px; }
+/* also available on: heading and four even boxes straight on red (on yellow the Blinkit box disappears), on the same edges as every other section */
+.offer { background-color: var(--red); padding: 40px 0; } .offer .burst { display: none; }
+.offer .fbox { background: none; border-radius: 0; padding: 0; gap: var(--s5); overflow: visible; } .offer h2 { color: var(--cream); font-size: 26px; line-height: 1.1; max-width: 22ch; }
+.offer .mkts { width: 100%; gap: var(--s3); } .offer .mkt { min-height: 76px; border-radius: var(--r-s); }
+.offer .mkt .ins { width: 124px; } .offer .mkt .blk { width: 96px; } .offer .mkt .amz { width: 96px; margin-top: 6px; } .offer .mkt .fkt { width: 112px; }
 @media (min-width: 961px) {
-  .offer .fbox { padding: var(--s6) var(--s7); gap: var(--s5); } .offer h2 { font-size: 36px; max-width: none; } .offer .mkts { gap: var(--s3); } .offer .mkt { min-height: 96px; }
-  .offer .mkt .ins { width: 164px; } .offer .mkt .blk { width: 124px; } .offer .mkt .amz { width: 124px; } .offer .mkt .fkt { width: 146px; }
+  .offer { padding: 56px 0; } .offer h2 { font-size: 40px; max-width: none; } .offer .mkts { gap: var(--s4); } .offer .mkt { min-height: 112px; }
+  .offer .mkt .ins { width: 176px; } .offer .mkt .blk { width: 136px; } .offer .mkt .amz { width: 136px; } .offer .mkt .fkt { width: 158px; }
 }
 
 /* reviews that move by themselves: pause button, also on phones */
@@ -321,6 +323,5 @@ body.template-product { --mood: var(--green); --mood-d: var(--green-d); } body.t
 /* game placeholder */
 .gslot { background: var(--cream); padding: var(--s5) var(--gut); } .gslot-in { display: grid; place-content: center; justify-items: center; gap: var(--s3); min-height: 68svh; padding: var(--s5); border: 2px dashed rgba(8, 0, 11, .35); border-radius: var(--r); text-align: center; } .gslot img { width: 120px; height: auto; } .gslot h2 { font-size: 44px; line-height: 1; margin: 0; } .gslot p { margin: 0; }
 @media (min-width: 961px) { .gslot { padding: 40px var(--gut); } .gslot-in { width: min(1200px, 100%); margin: 0 auto; min-height: 460px; } .gslot h2 { font-size: 64px; } }
-.offer .burst { display: none; }
 /* lotion page has no customer videos yet, so the yellow section above would run into this one */
 .template-product-lotion .how { background: var(--cream); }
