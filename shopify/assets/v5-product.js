@@ -13,7 +13,7 @@
     slide = (i + thumbs.length) % thumbs.length;
     var b = thumbs[slide];
     thumbs.forEach(function (o, k) { o.setAttribute("aria-current", String(k === slide)); });
-    main.src = b.dataset.src; main.alt = b.dataset.alt;
+    main.removeAttribute("srcset"); main.src = b.dataset.src; main.alt = b.dataset.alt;
     /* keep the picked thumbnail in view, in a row on phones and a column on laptops */
     var t = $("#thumbs"); t.scrollLeft = b.offsetLeft - t.offsetLeft - (t.clientWidth - b.offsetWidth) / 2; t.scrollTop = b.offsetTop - t.offsetTop - (t.clientHeight - b.offsetHeight) / 2;
   }
@@ -83,8 +83,11 @@
   function closePop() { if (!pop || pop.hidden) return; pop.hidden = true; $("#vpv").pause(); if (fv && !fv.hidden) { $("#fvo").focus(); if ($("#fvp").dataset.on !== "0") $("video", fv).play().catch(function () {}); } }
   if (fv) {
     var v = $("video", fv), pb = $("#fvp"), big = $("#vpv");
-    var play = function (on) { pb.dataset.on = on ? "1" : "0"; pb.textContent = on ? "❚❚" : "▶"; pb.setAttribute("aria-label", on ? "Pause video" : "Play video"); if (on) v.play().catch(function () {}); else v.pause(); };
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) play(false);
+    var play = function (on) { pb.dataset.on = on ? "1" : "0"; pb.textContent = on ? "❚❚" : "▶"; pb.setAttribute("aria-label", on ? "Pause video" : "Play video"); if (on) { if (!v.src) v.src = v.dataset.src; v.play().catch(function () { fv.classList.add("on"); }); } else v.pause(); };
+    ["loadeddata", "error"].forEach(function (n) { v.addEventListener(n, function () { fv.classList.add("on"); }); });
+    /* the small video waits until the page itself has arrived */
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.preload = "metadata"; v.src = v.dataset.src; play(false); }
+    else { var begin = function () { if (!fv.hidden && pop.hidden && pb.dataset.on !== "0") play(true); }; if (document.readyState === "complete") begin(); else { window.addEventListener("load", begin); setTimeout(begin, 6000); } }
     $("#fvx").addEventListener("click", function () { v.pause(); fv.hidden = true; });
     pb.addEventListener("click", function () { play(v.paused); });
     $("#fvo").addEventListener("click", function () { pop.hidden = false; v.pause(); big.currentTime = v.currentTime || 0; big.muted = false; big.play().catch(function () { big.muted = true; big.play().catch(function () {}); }); $("#vpx").focus(); });

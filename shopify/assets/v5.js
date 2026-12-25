@@ -91,11 +91,13 @@
   var tiles = $$(".vtile video");
   if (tiles.length) {
     var load = function (v) { if (!v.src) { v.preload = "auto"; v.src = v.getAttribute("data-src"); } };
+    var look = function (v) { var p = v.getAttribute("data-poster"); if (p && !v.poster) v.poster = p; };
     if ("IntersectionObserver" in window) {
+      var stills = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { stills.unobserve(e.target); look(e.target); } }); }, { rootMargin: "2000px 600px" });
       var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { load(v); if (!reduce) v.play().catch(function () {}); } else v.pause(); }); }, { threshold: .25 });
-      var ahead = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { ahead.unobserve(e.target); load(e.target); } }); }, { rootMargin: "1600px 600px" });
-      tiles.forEach(function (v) { io.observe(v); ahead.observe(v); });
-    } else tiles.forEach(load);
+      var ahead = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { ahead.unobserve(e.target); load(e.target); } }); }, { rootMargin: window.innerWidth <= 960 ? "700px 0px" : "1600px 600px" });
+      tiles.forEach(function (v) { stills.observe(v); io.observe(v); ahead.observe(v); });
+    } else tiles.forEach(function (v) { look(v); load(v); });
     $$(".vtile .snd").forEach(function (b) {
       var v = $("video", b.parentNode);
       b.addEventListener("click", function () {

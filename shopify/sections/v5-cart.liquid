@@ -2,7 +2,7 @@
   <div class="wrap">
     <h1>Your <span>bag</span></h1>
     {%- if cart.item_count == 0 -%}
-      <div class="empty"><img src="{{ 'v5-sun.png' | asset_url }}" alt="" width="140" height="140"><h2>Your bag is quiet</h2><p>Nothing in here yet. The Sun is waiting.</p><a class="chunk big red" href="{{ section.settings.product.url | default: '/#shop' }}">Shop the inhaler →</a></div>
+      <div class="empty"><img src="{{ 'v5-sun.webp' | asset_url }}" alt="" width="140" height="140"><h2>Your bag is quiet</h2><p>Nothing in here yet. The Sun is waiting.</p><a class="chunk big red" href="{{ section.settings.product.url | default: '/#shop' }}">Shop the inhaler →</a></div>
     {%- else -%}
     {%- assign mrp = 0 -%}
     <div class="bag-grid">

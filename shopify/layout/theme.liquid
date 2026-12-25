@@ -32,6 +32,11 @@
   <link rel="canonical" href="{{ canonical_url }}">
 
   <link rel="preload" href="{{ 'v5-shoulders-900.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ 'v5-shobhika-regular-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+  {% render 'v5-fonts' %}
+  {%- if template.name == 'index' and template.suffix == blank %}
+  <link rel="preload" as="image" href="{{ 'v5-hero-mobile.webp' | asset_url }}" media="(max-width: 960px)" fetchpriority="high">
+  {%- endif %}
   {{ content_for_header }}
 
   {%- comment -%} The new site styles these pages itself. Search, blog and account pages still use the older base styles underneath. {%- endcomment -%}

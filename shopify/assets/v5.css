@@ -1,8 +1,4 @@
 /* Shared Yadom styles for the product and cart pages (the homepage adds v5-home.css) */
-@font-face { font-family: "Shoulders"; src: url("v5-shoulders-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "Shoulders"; src: url("v5-shoulders-900.woff2") format("woff2"); font-weight: 900; font-display: swap; }
-@font-face { font-family: "Shobhika"; src: url("v5-shobhika-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Shobhika"; src: url("v5-shobhika-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 :root {
   --yellow: #FFD300; --green: #06911B; --green-d: #046312; --red: #BB1B1B;
   --cream: #FFE8A2; --white: #F7F5F5; --ink: #08000B; --maroon: #7B1E2B; --maroon-d: #571320;

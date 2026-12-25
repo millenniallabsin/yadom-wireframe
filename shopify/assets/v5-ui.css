@@ -144,7 +144,7 @@ body.template-product { --mood: var(--green); --mood-d: var(--green-d); } body.t
 .loud .fly { padding: 10px 10px 44px; border-radius: 3px; background: #fff; box-shadow: 0 10px 24px rgba(8, 0, 11, .2); } .loud .fly img { display: block; height: auto; aspect-ratio: 1; border-radius: 1px; }
 .nb { white-space: nowrap; }
 .scene { padding-top: var(--sec); } .roll h2, .loud h2 { font-size: var(--t7); line-height: .98; } .loud h2 .small { font-size: var(--t4); margin-bottom: var(--s2); } .loud.still .pin { padding: var(--sec) var(--gut); }
-.cards { width: min(1200px, 100% - var(--gut) * 2); } .pcard { border-radius: var(--r); background: linear-gradient(color-mix(in srgb, var(--c) 72%, transparent) 0 0), url("v5-paper.webp") 0 0 / 512px, var(--c); }
+.cards { width: min(1200px, 100% - var(--gut) * 2); } .pcard { border-radius: var(--r); background: var(--c); } .past-hero .pcard { background: linear-gradient(color-mix(in srgb, var(--c) 72%, transparent) 0 0), url("v5-paper.webp") 0 0 / 512px, var(--c); } /* the texture waits until someone scrolls */
 .pcard:hover { --ty: 0; --rot: 0deg; } .pcard:nth-child(2):hover { --rot: 0deg; } .pt .sub { letter-spacing: .02em; }
 .hud .score { font-size: var(--t7); } .g-over h3 { font-size: var(--t6); }
 .offer .fbox { background: var(--maroon); border-radius: var(--r); padding: var(--s5) var(--s4); gap: var(--s4); } .offer h2 { margin-bottom: 0; } .offer p { margin-top: var(--s2); }
@@ -325,3 +325,5 @@ body.template-product { --mood: var(--green); --mood-d: var(--green-d); } body.t
 @media (min-width: 961px) { .gslot { padding: 40px var(--gut); } .gslot-in { width: min(1200px, 100%); margin: 0 auto; min-height: 460px; } .gslot h2 { font-size: 64px; } }
 /* lotion page has no customer videos yet, so the yellow section above would run into this one */
 .template-product-lotion .how { background: var(--cream); }
+/* the small product video shows up once it can play */
+.fvid:not(.on) { visibility: hidden; }

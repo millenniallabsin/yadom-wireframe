@@ -6,7 +6,7 @@
     {%- if photos > 0 -%}
       <div id="flies">
         {%- for block in section.blocks -%}
-          {%- if block.settings.photo != blank -%}<div class="fly" {{ block.shopify_attributes }}>{{ block.settings.photo | image_url: width: 700 | image_tag: loading: 'lazy', widths: '300,500,700', sizes: '260px' }}</div>{%- endif -%}
+          {%- if block.settings.photo != blank -%}<div class="fly" {{ block.shopify_attributes }}>{{ block.settings.photo | image_url: width: 600 | image_tag: loading: 'lazy', widths: '200,300,400,600', sizes: '(max-width: 960px) 130px, 230px' }}</div>{%- endif -%}
         {%- endfor -%}
       </div>
     {%- endif -%}

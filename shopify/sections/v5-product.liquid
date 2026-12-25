@@ -33,8 +33,12 @@
   assign accs = section.blocks | where: 'type', 'accordion'
   assign stores = section.blocks | where: 'type', 'store'
   assign float_src = section.settings.video_url
+  assign float_small = float_src | replace: 'HD-720p-1.6Mbps', 'SD-480p-0.9Mbps'
   if section.settings.video != blank
-    assign float_src = section.settings.video.sources | where: 'format', 'mp4' | last | map: 'url' | first
+    assign float_mp4s = section.settings.video.sources | where: 'format', 'mp4' | sort: 'height'
+    assign float_src = float_mp4s | last | map: 'url' | first
+    assign float_small = float_mp4s.first.url
+    assign float_poster = section.settings.video.preview_image | image_url: width: 200
   endif
 -%}
 <section class="buy" id="buy">
@@ -42,7 +46,7 @@
     <div class="gal">
       <div class="gmain" id="gmain">
         {%- if product.featured_image != blank -%}
-          <img id="gimg" src="{{ hero_image | image_url: width: 1200 }}" alt="{{ hero_image.alt | default: product.title | escape }}" width="1200" height="1200" fetchpriority="high">
+          <img id="gimg" src="{{ hero_image | image_url: width: 1200 }}" srcset="{{ hero_image | image_url: width: 600 }} 600w, {{ hero_image | image_url: width: 900 }} 900w, {{ hero_image | image_url: width: 1200 }} 1200w" sizes="(max-width: 960px) 80vw, 640px" alt="{{ hero_image.alt | default: product.title | escape }}" width="1200" height="1200" fetchpriority="high">
         {%- else -%}
           <div class="nophoto"><span>Photos coming soon</span></div>
         {%- endif -%}
@@ -61,7 +65,7 @@
       </div>
       {%- endif -%}
       {%- if float_src != blank -%}
-      <figure class="fvid" id="fvid"><video src="{{ float_src }}" muted loop playsinline autoplay preload="metadata" aria-label="Product video"></video><button type="button" class="fo" id="fvo" aria-label="Open the video"></button><button type="button" class="fx" id="fvx" aria-label="Close video">✕</button><button type="button" class="fp" id="fvp" aria-label="Pause video">❚❚</button></figure>
+      <figure class="fvid" id="fvid"><video data-src="{{ float_small | default: float_src }}"{% if float_poster != blank %} poster="{{ float_poster }}"{% endif %} muted loop playsinline preload="none" aria-label="Product video"></video><button type="button" class="fo" id="fvo" aria-label="Open the video"></button><button type="button" class="fx" id="fvx" aria-label="Close video">✕</button><button type="button" class="fp" id="fvp" aria-label="Pause video">❚❚</button></figure>
       {%- endif -%}
     </div>
 

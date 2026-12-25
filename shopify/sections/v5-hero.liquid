@@ -1,6 +1,6 @@
 {%- liquid
-  assign poster_d = 'v5-hero-desktop.jpg' | asset_url
-  assign poster_m = 'v5-hero-mobile.jpg' | asset_url
+  assign poster_d = 'v5-hero-desktop.webp' | asset_url
+  assign poster_m = 'v5-hero-mobile.webp' | asset_url
   assign video_d = 'v5-hero-desktop.mp4' | asset_url
   assign video_m = 'v5-hero-mobile.mp4' | asset_url
   if section.settings.video_desktop != blank
@@ -16,7 +16,13 @@
   <h1 class="sr">{{ section.settings.heading | escape }}</h1>
   <picture><source media="(max-width: 960px)" srcset="{{ poster_m }}"><img src="{{ poster_d }}" alt="" fetchpriority="high"></picture>
   <video id="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-  <script>(function (v) { v.src = matchMedia("(max-width: 960px)").matches ? {{ video_m | json }} : {{ video_d | json }}; })(document.getElementById("hero-video"));</script>
+  <script>
+    /* the still picture comes first, then the video starts over it */
+    (function (v, img) {
+      var go = function () { if (!v.src) v.src = matchMedia("(max-width: 960px)").matches ? {{ video_m | json }} : {{ video_d | json }}; };
+      if (img.complete && img.naturalWidth) go(); else { img.addEventListener("load", go, { once: true }); img.addEventListener("error", go, { once: true }); }
+    })(document.getElementById("hero-video"), document.querySelector("#hero picture img"));
+  </script>
   <a class="down" href="#below-video">Scroll down <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 </section>
 <div id="below-video"></div>

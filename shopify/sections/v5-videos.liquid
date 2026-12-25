@@ -9,7 +9,7 @@
         assign poster = ''
         if block.settings.file != blank
           assign src = block.settings.file | append: '.mp4' | asset_url
-          assign poster = block.settings.file | append: '.jpg' | asset_url
+          assign poster = block.settings.file | append: '.webp' | asset_url
         endif
         if block.settings.video != blank
           assign mp4s = block.settings.video.sources | where: 'format', 'mp4' | sort: 'height'
@@ -20,11 +20,11 @@
               break
             endif
           endfor
-          assign poster = block.settings.video.preview_image | image_url: width: 600
+          assign poster = block.settings.video.preview_image | image_url: width: 400
         endif
       -%}
       {%- if src != blank -%}
-        <div class="vtile" {{ block.shopify_attributes }}><video muted loop playsinline preload="none" data-src="{{ src }}" aria-label="Customer video {{ forloop.index }}"{% if poster != blank %} poster="{{ poster }}"{% endif %}></video><button type="button" class="snd" aria-pressed="false">Sound on</button></div>
+        <div class="vtile" {{ block.shopify_attributes }}><video muted loop playsinline preload="none" data-src="{{ src }}" aria-label="Customer video {{ forloop.index }}"{% if poster != blank %} data-poster="{{ poster }}"{% endif %}></video><button type="button" class="snd" aria-pressed="false">Sound on</button></div>
       {%- endif -%}
     {%- endfor -%}
   </div>
