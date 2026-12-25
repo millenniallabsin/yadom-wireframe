@@ -1,11 +1,18 @@
 <section class="story has-dots" id="story" aria-labelledby="story-title"><div class="dots k" aria-hidden="true"></div>
-  <div class="wrap story-grid{% if section.settings.image == blank %} solo{% endif %}">
+  <div class="wrap story-grid">
+    <div class="story-illo{% if section.settings.image == blank %} ph{% endif %}">
+      {%- if section.settings.image != blank -%}
+        {%- assign spot = 'object-position: ' | append: section.settings.image.presentation.focal_point -%}
+        {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400,700,1000,1400', sizes: '(max-width: 960px) 92vw, 560px', style: spot }}
+      {%- else -%}
+        <span>Founders' photo goes here</span>
+      {%- endif -%}
+    </div>
     <div class="txt">
-      <h2 id="story-title" data-words>{{ section.settings.heading | escape }} <span class="hl">{{ section.settings.heading_2 | escape }}</span></h2>
+      <h2 id="story-title" data-words>{{ section.settings.heading | escape }}{% if section.settings.heading_2 != blank %} <span class="hl">{{ section.settings.heading_2 | escape }}</span>{% endif %}</h2>
       <div class="body">{{ section.settings.text }}</div>
       {%- if section.settings.link != blank -%}<a class="chunk big" href="{{ section.settings.link }}">Read our story</a>{%- endif -%}
     </div>
-    {%- if section.settings.image != blank -%}<div class="story-illo">{{ section.settings.image | image_url: width: 1100 | image_tag: loading: 'lazy' }}</div>{%- endif -%}
   </div>
 </section>
 
@@ -34,7 +41,8 @@
     {
       "type": "image_picker",
       "id": "image",
-      "label": "Picture"
+      "label": "Founders' photo (square)",
+      "info": "Shown on the left on laptops and above the text on phones."
     },
     {
       "type": "url",

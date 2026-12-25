@@ -277,10 +277,10 @@ body.template-product { --mood: var(--green); --mood-d: var(--green-d); } body.t
 .template-product-lotion .rnav button { background: var(--maroon); color: var(--cream); }
 
 /* story on the home page and its own page */
-.story .body { max-width: 62ch; } .story-grid.solo { justify-items: stretch; text-align: left; } .story-grid.solo .txt { display: grid; gap: var(--s5); } .story-grid.solo h2, .story-grid.solo .body { margin: 0; } .story .chunk { justify-self: start; background: var(--maroon); color: var(--cream); }
+.story .body { max-width: 62ch; } .story-grid { gap: var(--s5); align-items: center; } .story .txt { display: grid; gap: var(--s4); } .story h2, .story .body { margin: 0; } .story-illo { aspect-ratio: 1; border-radius: var(--r); } .story-illo.ph { display: grid; place-content: center; border: 2px dashed rgba(8, 0, 11, .35); padding: var(--s4); text-align: center; font-family: var(--head); font-weight: 800; font-size: var(--t4); word-spacing: 0; text-transform: uppercase; } .story .chunk { justify-self: start; background: var(--maroon); color: var(--cream); }
 .ours header { background: var(--maroon); color: var(--cream); padding: var(--s7) var(--gut); } .ours h1 { font-size: 44px; line-height: 1; max-width: 16ch; margin: 0 auto; text-align: center; } .ours-in { width: min(680px, 100% - var(--gut) * 2); margin: 0 auto; padding: var(--s6) 0 var(--s7); display: grid; gap: var(--s5); justify-items: start; } .ours .body { display: grid; gap: var(--s4); font-size: 18px; line-height: 1.6; } .ours .body p:first-child { font-size: 21px; line-height: 1.5; } .ours-pic img { width: 100%; height: auto; border-radius: var(--r); }
 @media (min-width: 961px) {
-  .story-grid.solo .txt { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--s5) 64px; align-items: start; } .story-grid.solo .body { grid-column: 2; grid-row: 1 / span 2; } .story-grid.solo .chunk { align-self: start; } .story-grid.solo h2 { font-size: 64px; text-align: left; }
+  .story-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; } .story .txt { gap: var(--s5); } .story h2 { font-size: 52px; }
   .ours header { padding: 88px var(--gut); } .ours h1 { font-size: 88px; } .ours-in { padding: 64px 0 88px; } .ours .body { font-size: 19px; } .ours .body p:first-child { font-size: 24px; }
 }
 
