@@ -234,7 +234,7 @@ body.template-product { --mood: var(--green); --mood-d: var(--green-d); } body.t
 
 /* Marketplace logos: official artwork on white, Blinkit on its own yellow. Instamart asks for 100px or wider */
 .offer .mkt, .mk a, .mk div { background: #fff; } .offer .mkt.blinkit, .mk .blinkit { background: #F8CB46; }
-.offer .mkt > .lg:first-child, .mk .lg { flex: 0 0 auto; width: auto; margin: 0; }
+.offer .mkt > .lg:first-child, .mk .lg { flex: 0 0 auto; width: auto; margin: 0; object-fit: contain; }
 .offer .mkt .ins { height: 46px; } .offer .mkt .blk { height: 27px; } .offer .mkt .amz { height: 34px; margin-top: 8px; } .offer .mkt .fkt { height: 32px; }
 .mk { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mk a, .mk div { height: 56px; }
 .mk .ins { height: 41px; } .mk .blk { height: 22px; } .mk .amz { height: 28px; margin-top: 6px; } .mk .fkt { height: 28px; }
