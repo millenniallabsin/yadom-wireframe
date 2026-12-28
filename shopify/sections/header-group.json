@@ -15,7 +15,7 @@
         "link_2": {
           "type": "link",
           "settings": {
-            "label": "Magnesium lotion",
+            "label": "Yadom Magnesium Lotion",
             "link": "shopify://products/magnesium-body-lotion"
           }
         },
@@ -41,7 +41,7 @@
         "link_5"
       ],
       "settings": {
-        "ticker": "Free shipping on every order|Prepaid orders only|New: Magnesium Body Lotion",
+        "ticker": "Free shipping on every order|Prepaid orders only|New: Yadom Magnesium Lotion",
         "shop_label": "Shop",
         "shop_link": "/#shop"
       }

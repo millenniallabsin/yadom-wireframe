@@ -9,7 +9,7 @@
     "news": {
       "type": "v5-strip",
       "settings": {
-        "text": "New: Magnesium Body Lotion|Free shipping on every order|Prepaid orders only",
+        "text": "New: Yadom Magnesium Lotion|Free shipping on every order|Prepaid orders only",
         "look": "thin"
       }
     },
@@ -71,8 +71,8 @@
       "type": "v5-banner",
       "disabled": true,
       "settings": {
-        "alt": "Magnesium Body Lotion is here",
-        "heading": "Magnesium Body Lotion is here.",
+        "alt": "Yadom Magnesium Lotion is here",
+        "heading": "Yadom Magnesium Lotion is here.",
         "text": "Lavender, chamomile and arnica for slow evenings. Massage it in, breathe out.",
         "button": "Shop the lotion",
         "photo": "shopify://shop_images/yadom-lotion-studio-maroon.jpg",
@@ -99,7 +99,7 @@
             "title": "Relax",
             "sub": "Wired to calm.",
             "product": "magnesium-body-lotion",
-            "button": "Magnesium Lotion",
+            "button": "Yadom Magnesium Lotion",
             "look": "maroon"
           }
         }
@@ -216,7 +216,7 @@
       "settings": {
         "heading": "The souvenir that came home with an idea",
         "heading_2": "",
-        "text": "<p>On a trip to Thailand, Sambit and Ayush kept seeing little herbal inhalers everywhere, at every 7-Eleven and in every taxi. It took Sambit straight back to his Nani, who tied herbs into cloth potlis whenever one of the grandkids wasn't feeling great. The habit had always been ours. We had simply stopped carrying it.</p><p>So they made one for India, with Indian herbs, in a jar straight out of the 1980s.</p><p>Since then, India has started looking after itself every day, and Yadom is growing with it. The inhaler's first sibling is a magnesium body lotion for tired legs and calmer nights.</p><p><strong>Sambit and Ayush, Founders</strong></p>",
+        "text": "<p>On a trip to Thailand, Sambit and Ayush kept seeing little herbal inhalers everywhere, at every 7-Eleven and in every taxi. It took Sambit straight back to his Nani, who tied herbs into cloth potlis whenever one of the grandkids wasn't feeling great. The habit had always been ours. We had simply stopped carrying it.</p><p>So they made one for India, with Indian herbs, in a jar straight out of the 1980s.</p><p>Since then, India has started looking after itself every day, and Yadom is growing with it. The inhaler's first sibling is Yadom Magnesium Lotion, for tired legs and calmer nights.</p><p><strong>Sambit and Ayush, Founders</strong></p>",
         "link": "/?view=our-story"
       }
     },
