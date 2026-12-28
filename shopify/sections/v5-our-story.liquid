@@ -8,7 +8,7 @@
         {%- if section.settings.image != blank -%}
           {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'eager', widths: '500,800,1100,1400', sizes: '(max-width: 760px) 84vw, 580px' }}
         {%- else -%}
-          <div class="ph">{% render 'v5-founders-spot' %}</div>
+          {% render 'v5-founders-spot', sizes: '(max-width: 760px) 84vw, 580px' %}
         {%- endif -%}
         <figcaption>{{ section.settings.names | default: 'Sambit and Ayush' | escape }}</figcaption>
       </figure>
@@ -38,7 +38,7 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "Our story" },
     { "type": "richtext", "id": "text", "label": "Story" },
     { "type": "text", "id": "names", "label": "Names under the photo", "default": "Sambit and Ayush" },
-    { "type": "image_picker", "id": "image", "label": "Founders' photo", "info": "Shown first on the letter, cropped to 4:3." }
+    { "type": "image_picker", "id": "image", "label": "Founders' photo", "info": "Shown first on the letter, cropped to a square." }
   ],
   "presets": [{ "name": "Our story page" }]
 }

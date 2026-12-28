@@ -335,5 +335,4 @@ body.template-product { --mood: var(--green); --mood-d: var(--green-d); } body.t
 .story { background-color: var(--yellow); padding: 40px 0 48px; overflow: clip; }
 .story-grid { position: relative; padding: 24px 20px 32px; gap: var(--s5); } .story-grid::before { content: ""; position: absolute; inset: 0 -2px; background: url("v5-letter-sheet.webp") 0 0 / 100% 100%; filter: drop-shadow(0 1px 5px rgba(87, 19, 32, .3)); } .story-grid > * { position: relative; }
 .story-illo { aspect-ratio: 1; border: 8px solid #fffdf8; border-radius: 0; overflow: hidden; transform: rotate(-1.2deg); box-shadow: 0 0 1px rgba(8, 0, 11, .5), 0 2px 6px rgba(87, 19, 32, .22); }
-.story-illo.ph { background: var(--cream); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s2); font-weight: 700; font-size: var(--t2); } .story-illo.ph svg { width: 34%; }
 @media (min-width: 961px) { .story { padding: 64px 0 72px; } .story-grid { padding: 48px 56px; gap: 56px; } .story-illo { border-width: 12px; } }
