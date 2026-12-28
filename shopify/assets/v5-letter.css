@@ -15,12 +15,12 @@
 .lt-paper { position:relative; z-index:2; width:var(--lw); margin:0 auto; padding:clamp(16px,4.6vw,44px) clamp(18px,7vw,64px) 0; }
 .lt-photo { margin:0 0 clamp(24px,5vw,40px); }
 .lt-photo > :first-child { border:clamp(7px,1.6vw,12px) solid #fffdf8; box-sizing:border-box; transform:rotate(-1.2deg); box-shadow:0 0 1px rgba(8,0,11,.5),0 2px 6px rgba(87,19,32,.22); } /* a photo print laid on the letter */
-.lt-photo img { display:block; width:min(100%,64svh); height:auto; aspect-ratio:1; object-fit:cover; margin-inline:auto; }
+.lt-photo img { display:block; width:min(100%,64svh); height:auto; aspect-ratio:1; object-fit:cover; }
 .lt-photo figcaption { font:900 clamp(18px,4.6vw,24px)/1 "Shoulders",Impact,sans-serif; word-spacing:normal; padding-top:18px; }
 .lt-paper h1 { font:900 clamp(34px,9vw,56px)/.98 "Shoulders",Impact,sans-serif; text-transform:uppercase; color:var(--red); margin:0 0 .6em; text-wrap:balance; }
 .lt-paper p { font:400 clamp(17px,2.4vw,19px)/1.65 "Shobhika Hindi",Shobhika,Georgia,serif; word-spacing:-.18em; margin:0 0 1.15em; text-wrap:pretty; }
 .lt-paper .lt-text p:last-child { margin-bottom:24px; }
-.lt-shop { display:inline-flex; align-items:center; min-height:48px; padding:0 22px; border-radius:12px; background:var(--red); color:var(--white); font:900 18px/1 "Shoulders",Impact,sans-serif; letter-spacing:.02em; text-transform:uppercase; text-decoration:none; }
+.lt-shop { display:inline-flex; align-items:center; min-height:48px; padding:0 22px; border-radius:12px; background:var(--red); color:var(--white); font:900 18px/1 "Shoulders",Impact,sans-serif; letter-spacing:.02em; word-spacing:normal; text-transform:uppercase; text-decoration:none; }
 .lt-paper::after { content:""; display:block; height:calc(var(--eh) * .28 + 28px); } /* this blank end of the sheet stays tucked in the envelope */
 
 /* the envelope: flap behind the letter, front over it. Same worn paper for both */
@@ -48,6 +48,6 @@
 .lt-front .pin i { width:3.7cqw; height:4.5cqw; margin-left:-.16cqw; border:max(.8px,.16cqw) solid rgba(123,30,43,.75); display:grid; place-items:center; box-sizing:border-box; font:400 3.6cqw/1 Kalam,cursive; color:#1d1722; padding-top:.5cqw; }
 .lt-front .fine { left:9cqw; bottom:6.6cqw; width:23cqw; padding-bottom:.8cqw; border-bottom:max(.8px,.14cqw) dashed var(--red); color:var(--red); font-size:2cqw; }
 
-.lt-open { position:absolute; z-index:4; left:50%; top:calc(100svh - var(--bar) - 64px); transform:translateX(-50%); min-height:48px; border:0; border-radius:12px; background:var(--ink); color:var(--cream); font:900 18px/1 "Shoulders",Impact,sans-serif; letter-spacing:.02em; text-transform:uppercase; padding:0 20px; display:none; align-items:center; gap:8px; cursor:pointer; white-space:nowrap; transition:opacity .2s; }
+.lt-open { position:absolute; z-index:4; left:50%; top:calc(100svh - var(--bar) - 64px); transform:translateX(-50%); min-height:48px; border:0; border-radius:12px; background:var(--ink); color:var(--cream); font:900 18px/1 "Shoulders",Impact,sans-serif; letter-spacing:.02em; word-spacing:normal; text-transform:uppercase; padding:0 20px; display:none; align-items:center; gap:8px; cursor:pointer; white-space:nowrap; transition:opacity .2s; }
 .yletter.on .lt-open { display:inline-flex; } .lt-open svg { width:20px; height:20px; }
 .lt-open:focus-visible, .lt-shop:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
