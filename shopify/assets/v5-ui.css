@@ -339,7 +339,7 @@ body.template-product { --mood: var(--green); --mood-d: var(--green-d); } body.t
 @media (min-width: 961px) { .story { padding: 64px 0 72px; } .story-grid { padding: 48px 56px; gap: 56px; } .story-illo { border-width: 12px; } }
 
 /* one mood per section on the home page: the whole 4:5 illustration on the left, words and one button on the right */
-.mood { background: var(--c); color: var(--cream); }
+section.mood[id] { background: var(--c); color: var(--cream); scroll-margin-top: var(--bar); }
 .mood-art img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; }
 .mood-txt { display: grid; justify-items: start; gap: var(--s3); padding: var(--s6) var(--gut) var(--s7); }
 .mood h2 { font-size: 80px; line-height: .9; text-transform: uppercase; } .mood .sub { margin: 0; font-family: var(--head); font-weight: 800; font-size: var(--t5); line-height: 1.1; word-spacing: 0; color: var(--yellow); }

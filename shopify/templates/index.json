@@ -118,7 +118,7 @@
       "type": "v5-strip",
       "settings": {
         "text": "Foggy? Reset|Wired? Relax|Two moods, one sun",
-        "look": "yellow"
+        "look": "black"
       }
     },
     "trail": {
@@ -249,7 +249,7 @@
       "settings": {
         "title": "Reset",
         "sub": "Foggy to sharp.",
-        "text": "<p>For slow mornings, long meetings and the 4 pm slump. Open the jar, take a breath of 15 herbs, and carry on with your day.</p>",
+        "text": "<p>For slow mornings, long meetings and the 4pm slump. Open the jar, take a breath of 15 herbs, and carry on with your day.</p>",
         "product": "herbal-inhaler",
         "button": "Shop Yadom Inhaler",
         "look": "green",
