@@ -69,6 +69,7 @@
     },
     "launch_banner": {
       "type": "v5-banner",
+      "disabled": true,
       "settings": {
         "alt": "Magnesium Body Lotion is here",
         "heading": "Magnesium Body Lotion is here.",

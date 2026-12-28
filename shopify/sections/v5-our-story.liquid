@@ -4,7 +4,7 @@
   <div class="lt-group">
     <div class="lt-flap" aria-hidden="true"><div></div></div>
     <article class="lt-paper">
-      <figure class="lt-photo">
+      <div class="lt-top"><figure class="lt-photo">
         {%- if section.settings.image != blank -%}
           {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'eager', widths: '500,800,1100,1400', sizes: '(max-width: 760px) 84vw, 580px' }}
         {%- else -%}
@@ -12,7 +12,7 @@
         {%- endif -%}
         <figcaption>{{ section.settings.names | default: 'Sambit and Ayush' | escape }}</figcaption>
       </figure>
-      <h1>{{ section.settings.heading | escape }}</h1>
+      <h1>{{ section.settings.heading | escape }}</h1></div>
       <div class="lt-text">{{ section.settings.text | replace: '7-Eleven', '<span class="nb">7-Eleven</span>' }}</div>
       <a class="lt-shop" href="{{ routes.root_url }}#shop">Shop now</a>
     </article>
