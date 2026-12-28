@@ -13,7 +13,7 @@
     slide = (i + thumbs.length) % thumbs.length;
     var b = thumbs[slide];
     thumbs.forEach(function (o, k) { o.setAttribute("aria-current", String(k === slide)); });
-    main.removeAttribute("srcset"); main.src = b.dataset.src; main.alt = b.dataset.alt;
+    main.removeAttribute("srcset"); main.src = b.dataset.src; main.parentNode.style.background = b.dataset.bg || ""; main.alt = b.dataset.alt;
     /* keep the picked thumbnail in view, in a row on phones and a column on laptops */
     var t = $("#thumbs"); t.scrollLeft = b.offsetLeft - t.offsetLeft - (t.clientWidth - b.offsetWidth) / 2; t.scrollTop = b.offsetTop - t.offsetTop - (t.clientHeight - b.offsetHeight) / 2;
   }

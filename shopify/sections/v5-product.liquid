@@ -23,6 +23,7 @@
       if block.settings.image != blank and current.title contains block.settings.pack
         assign hero_image = block.settings.image
         assign hero_key = block.id
+        assign hero_bg = block.settings.background
       endif
     endfor
   endif
@@ -44,7 +45,7 @@
 <section class="buy" id="buy">
   <div class="wrap buy-grid">
     <div class="gal">
-      <div class="gmain" id="gmain">
+      <div class="gmain" id="gmain"{% if hero_bg != blank %} style="background:{{ hero_bg }}"{% endif %}>
         {%- if product.featured_image != blank -%}
           {%- assign hero_alt = hero_image.alt | default: product.title -%}
           {{ hero_image | image_url: width: 1200 | image_tag: id: 'gimg', alt: hero_alt, width: 1200, height: 1200, widths: '600,900,1200', sizes: '(max-width: 960px) 80vw, 640px', loading: 'eager', fetchpriority: 'high' }}
@@ -55,7 +56,7 @@
       </div>
       {%- if product.images.size > 1 -%}
       <div class="thumbs" id="thumbs">
-        {%- if section.settings.pack_photos -%}{%- for block in pack_pics -%}{%- if block.settings.image != blank -%}<button type="button" aria-label="{{ block.settings.pack | escape }}"{% if block.id == hero_key %} aria-current="true"{% else %} hidden{% endif %} data-image="{{ block.id }}" data-src="{{ block.settings.image | image_url: width: 1200 }}" data-alt="{{ block.settings.image.alt | default: product.title | escape }}" {{ block.shopify_attributes }}><img src="{{ block.settings.image | image_url: width: 200 }}" alt="" width="100" height="100" loading="lazy"></button>{%- endif -%}{%- endfor -%}{%- endif -%}
+        {%- if section.settings.pack_photos -%}{%- for block in pack_pics -%}{%- if block.settings.image != blank -%}<button type="button" aria-label="{{ block.settings.pack | escape }}"{% if block.id == hero_key %} aria-current="true"{% else %} hidden{% endif %} data-image="{{ block.id }}" data-bg="{{ block.settings.background }}" data-src="{{ block.settings.image | image_url: width: 1200 }}" data-alt="{{ block.settings.image.alt | default: product.title | escape }}" {{ block.shopify_attributes }}><img src="{{ block.settings.image | image_url: width: 200 }}" alt="" width="100" height="100" loading="lazy"></button>{%- endif -%}{%- endfor -%}{%- endif -%}
         {%- assign skip_name = section.settings.skip_image.src | split: '?' | first | split: '/' | last -%}
         {%- for image in product.images -%}
           {%- assign image_name = image.src | split: '?' | first | split: '/' | last -%}
@@ -331,6 +332,12 @@
           "type": "image_picker",
           "id": "image",
           "label": "Photo (square)"
+        },
+        {
+          "type": "color",
+          "id": "background",
+          "label": "Colour around the photo",
+          "info": "Match it to the photo's own background. Empty means white."
         }
       ]
     },
