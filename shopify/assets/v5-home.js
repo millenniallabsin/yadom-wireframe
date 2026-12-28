@@ -16,19 +16,22 @@
     play(); document.addEventListener("touchstart", play, { once: true, passive: true });
   })();
 
-  /* welcome scene. Safari and iOS cannot show a see-through video, so they get the animated picture */
+  /* welcome scene: upright film on phones, wide film elsewhere. Safari cannot show a see-through video, so there (and on phones) the paper colour is part of the film */
   (function () {
     var box = $("#nani"); if (!box) return;
-    var ua = navigator.userAgent, webkitOnly = /iPad|iPhone|iPod/.test(ua) || /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(ua);
+    var ua = navigator.userAgent, d = box.dataset, phone = window.matchMedia("(max-width: 700px)").matches;
+    var safari = /iPad|iPhone|iPod/.test(ua) || /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(ua);
+    if (phone || safari) box.closest(".scene").classList.add("flat");
     function fill() {
-      if (!narrow && webkitOnly) { box.innerHTML = '<img src="' + box.dataset.webp + '" alt="">'; return; }
-      if (narrow) box.classList.add("mp4");
       var v = document.createElement("video");
-      v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("aria-hidden", "true"); v.preload = reduce ? "metadata" : "auto";
-      v.src = narrow ? box.dataset.mp4 : box.dataset.webm; box.appendChild(v);
-      if (!reduce) { var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); }; play(); document.addEventListener("touchstart", play, { once: true, passive: true }); }
+      v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("aria-hidden", "true"); v.preload = reduce ? "none" : "auto";
+      v.poster = phone ? d.phonePoster : d.poster;
+      v.src = phone ? d.phone : safari ? d.mp4 : d.webm; box.appendChild(v);
+      if (reduce) return;
+      var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+      play(); document.addEventListener("touchstart", play, { once: true, passive: true });
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) play(); else v.pause(); }, { rootMargin: "200px 0px" }).observe(box);
     }
-    if (narrow) box.classList.add("mp4");
     if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); fill(); } }, { rootMargin: "600px 0px" }); io.observe(box); } else fill();
   })();
   var roll = $("#roll");

@@ -346,7 +346,6 @@ button, input { font: inherit; color: inherit; }
 @media (max-width: 960px) {
   /* Nani: MP4 on a flat cream so the video edge never shows */
   .scene { background-image: none; padding-top: 84px; }
-  .nani.mp4 { aspect-ratio: 1080/608; margin-top: 18px; }
   /* compact Join pill, shown only while scrolling up */
   .crew { font-size: 14px; gap: 6px; padding: 6px 12px 6px 6px; border-radius: 10px; left: 10px; bottom: 10px; border-width: 2px; }
   .crew .x { width: 20px; height: 20px; font-size: 12px; }

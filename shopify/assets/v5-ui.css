@@ -350,3 +350,8 @@ section.mood[id] { background: var(--c); color: var(--cream); scroll-margin-top:
   .mood-art img { width: 100%; height: var(--mh); aspect-ratio: auto; } .mood-txt { gap: var(--s4); padding: var(--s6) clamp(48px, 7vw, 120px); }
   .mood h2 { font-size: clamp(120px, 14vw, 200px); } .mood .sub { font-size: 40px; } .mood .body { font-size: 20px; }
 }
+
+/* Welcome film: wide on laptops, upright 4:5 on phones with the heading sitting in its empty sky */
+.scene.flat { background-image: none; } .scene .roll { position: relative; z-index: 1; }
+.scene.flat .nani { -webkit-mask-image: linear-gradient(transparent, #000 8%); mask-image: linear-gradient(transparent, #000 8%); }
+@media (max-width: 700px) { .scene .nani { aspect-ratio: 4/5; margin-top: -16vw; } }
