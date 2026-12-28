@@ -82,6 +82,7 @@
     },
     "moods": {
       "type": "v5-moods",
+      "disabled": true,
       "blocks": {
         "mood_1": {
           "type": "mood",
@@ -242,6 +243,30 @@
       "block_order": [
         "judgeme"
       ]
+    },
+    "reset": {
+      "type": "v5-mood",
+      "settings": {
+        "title": "Reset",
+        "sub": "Foggy to sharp.",
+        "text": "<p>For slow mornings, long meetings and the 4 pm slump. Open the jar, take a breath of 15 herbs, and carry on with your day.</p>",
+        "product": "herbal-inhaler",
+        "button": "Shop Yadom Inhaler",
+        "look": "green",
+        "anchor": "shop"
+      }
+    },
+    "relax": {
+      "type": "v5-mood",
+      "settings": {
+        "title": "Relax",
+        "sub": "Wired to calm.",
+        "text": "<p>For the end of a loud day. Massage it into your legs, neck and shoulders, breathe in the lavender and chamomile, and let the evening slow down.</p>",
+        "product": "magnesium-body-lotion",
+        "button": "Shop Yadom Magnesium Lotion",
+        "look": "maroon",
+        "anchor": "relax"
+      }
     }
   },
   "order": [
@@ -250,15 +275,17 @@
     "news",
     "welcome",
     "strip_1",
-    "loud",
+    "reset",
+    "relax",
     "moods",
     "strip_2",
+    "loud",
     "trail",
-    "game",
     "strip_3",
-    "stores",
-    "story",
+    "game",
     "strip_4",
-    "reviews"
+    "reviews",
+    "stores",
+    "story"
   ]
 }

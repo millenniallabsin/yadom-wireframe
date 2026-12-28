@@ -1,0 +1,36 @@
+{%- comment -%} One mood per section: illustration on the left, then the mood, a few words and one button. Stacked on phones. {%- endcomment -%}
+{%- assign p = section.settings.product -%}
+{%- assign art = 'v5-illo-reset.webp' -%}{%- if section.settings.look == 'maroon' -%}{%- assign art = 'v5-illo-relax.webp' -%}{%- endif -%}
+{%- assign anchor = section.settings.anchor | handleize | default: section.id -%}
+<section class="mood" id="{{ anchor }}" aria-labelledby="{{ anchor }}-title" style="--c:var(--{{ section.settings.look }})">
+  <div class="mood-art">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400,700,1000,1400', sizes: '(max-width: 960px) 100vw, 660px' }}
+    {%- else -%}
+      <img src="{{ art | asset_url }}" alt="{{ section.settings.title | escape }} illustration" width="1000" height="1250" loading="lazy">
+    {%- endif -%}
+  </div>
+  <div class="mood-txt">
+    <h2 id="{{ anchor }}-title">{{ section.settings.title | escape }}</h2>
+    <p class="sub">{{ section.settings.sub | escape }}</p>
+    <div class="body">{{ section.settings.text }}</div>
+    {%- if p != blank -%}<a class="chunk big" href="{{ p.url }}">{{ section.settings.button | escape }}</a>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Mood",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Mood", "default": "Reset" },
+    { "type": "text", "id": "sub", "label": "Line under the mood", "default": "Foggy to sharp." },
+    { "type": "richtext", "id": "text", "label": "Short description", "default": "<p>What this mood is about.</p>" },
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Shop Yadom Inhaler" },
+    { "type": "image_picker", "id": "image", "label": "Illustration (4:5)", "info": "Leave empty to use the current artwork." },
+    { "type": "select", "id": "look", "label": "Colour", "options": [ { "value": "green", "label": "Green" }, { "value": "maroon", "label": "Maroon" } ], "default": "green" },
+    { "type": "text", "id": "anchor", "label": "Link name", "info": "The Shop buttons in the header and on Our story lead to the section named shop." }
+  ],
+  "presets": [ { "name": "Mood" } ]
+}
+{% endschema %}

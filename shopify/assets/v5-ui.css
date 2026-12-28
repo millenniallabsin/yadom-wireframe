@@ -337,3 +337,16 @@ body.template-product { --mood: var(--green); --mood-d: var(--green-d); } body.t
 .story-grid { position: relative; padding: 24px 20px 32px; gap: var(--s5); } .story-grid::before { content: ""; position: absolute; inset: 0 -2px; background: url("v5-letter-sheet.webp") 0 0 / 100% 100%; filter: drop-shadow(0 1px 5px rgba(87, 19, 32, .3)); } .story-grid > * { position: relative; }
 .story-illo { aspect-ratio: 1; border: 8px solid #fffdf8; border-radius: 0; overflow: hidden; transform: rotate(-1.2deg); box-shadow: 0 0 1px rgba(8, 0, 11, .5), 0 2px 6px rgba(87, 19, 32, .22); }
 @media (min-width: 961px) { .story { padding: 64px 0 72px; } .story-grid { padding: 48px 56px; gap: 56px; } .story-illo { border-width: 12px; } }
+
+/* one mood per section on the home page: the whole 4:5 illustration on the left, words and one button on the right */
+.mood { background: var(--c); color: var(--cream); }
+.mood-art img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; }
+.mood-txt { display: grid; justify-items: start; gap: var(--s3); padding: var(--s6) var(--gut) var(--s7); }
+.mood h2 { font-size: 80px; line-height: .9; text-transform: uppercase; } .mood .sub { margin: 0; font-family: var(--head); font-weight: 800; font-size: var(--t5); line-height: 1.1; word-spacing: 0; color: var(--yellow); }
+.mood .body { max-width: 46ch; font-size: var(--t3); line-height: 1.5; } .mood .body p { margin: 0; } .mood .chunk { margin-top: var(--s3); background: var(--yellow); color: var(--ink); }
+@media (max-width: 600px) { .mood .chunk { width: 100%; justify-content: center; } }
+@media (min-width: 961px) {
+  .mood { --mh: clamp(460px, 100svh - var(--bar), 820px); display: grid; grid-template-columns: calc(var(--mh) * .8) minmax(0, 1fr); align-items: center; }
+  .mood-art img { width: 100%; height: var(--mh); aspect-ratio: auto; } .mood-txt { gap: var(--s4); padding: var(--s6) clamp(48px, 7vw, 120px); }
+  .mood h2 { font-size: clamp(120px, 14vw, 200px); } .mood .sub { font-size: 40px; } .mood .body { font-size: 20px; }
+}
