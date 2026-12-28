@@ -1,7 +1,7 @@
 /* Scroll drives the opening: the flap lifts, the letter slides up out of the envelope, the envelope drops away.
    From then on the letter is ordinary page content with ordinary scrolling, and the envelope is waiting at its end. */
 {
-  const root = document.querySelector('.lt'), $ = s => root.querySelector(s);
+  const root = document.querySelector('.yletter'), $ = s => root.querySelector(s);
   const box = $('.lt-in'), group = $('.lt-group'), paper = $('.lt-paper'), flap = $('.lt-flap'), lid = $('.lt-flap > div'), front = $('.lt-front'), btn = $('.lt-open');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = v => Math.min(1, Math.max(0, v)), part = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;

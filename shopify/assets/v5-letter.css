@@ -1,11 +1,11 @@
-/* Our story page: an envelope that opens on scroll. Everything is scoped under .lt */
+/* Our story page: an envelope that opens on scroll. Everything is scoped under .yletter */
 @font-face { font-family:"Kalam"; src:url("v5-kalam.woff2") format("woff2"); font-display:swap; }
 /* only the few Hindi words printed on the envelope */
 @font-face { font-family:"Shobhika Hindi"; src:url("v5-shobhika-regular-letter.woff2") format("woff2"); font-weight:400; font-display:swap; unicode-range:U+0900-097F; }
 @font-face { font-family:"Shobhika Hindi"; src:url("v5-shobhika-bold-letter.woff2") format("woff2"); font-weight:700; font-display:swap; unicode-range:U+0900-097F; }
-.lt { --yellow:#FFD300; --cream:#FFE8A2; --maroon:#7B1E2B; --red:#BB1B1B; --green:#06911B; --green-d:#046312; --ink:#08000B; --white:#F7F5F5;
+.yletter { --yellow:#FFD300; --cream:#FFE8A2; --maroon:#7B1E2B; --red:#BB1B1B; --green:#06911B; --green-d:#046312; --ink:#08000B; --white:#F7F5F5;
   --lw:min(calc(100vw - 44px), 700px); --ew:calc(var(--lw) / .91); --eh:calc(var(--ew) * .6); position:relative; background: radial-gradient(rgba(8,0,11,.24) 1.3px, transparent 1.6px) 50% 0/26px 26px var(--yellow); /* same dot grid as the site, a little darker */ color:var(--ink); overflow-x:clip; }
-.lt-in { position:relative; } .lt.on .lt-in { position:sticky; top:var(--bar); }
+.lt-in { position:relative; } .yletter.on .lt-in { position:sticky; top:var(--bar); }
 .lt-sky { position:absolute; inset:0 0 auto; height:calc(100svh - var(--bar)); pointer-events:none; }
 .lt-group { position:relative; width:var(--ew); left:50%; margin-left:calc(var(--ew) / -2); padding-top:28px; transform-origin:50% 0; }
 
@@ -16,7 +16,7 @@
 .lt-photo { margin:0 0 clamp(24px,5vw,40px); }
 .lt-photo > :first-child { border:clamp(7px,1.6vw,12px) solid #fffdf8; box-sizing:border-box; transform:rotate(-1.2deg); box-shadow:0 0 1px rgba(8,0,11,.5),0 2px 6px rgba(87,19,32,.22); } /* a photo print laid on the letter */
 .lt-photo img { display:block; width:min(100%,64svh); height:auto; aspect-ratio:1; object-fit:cover; margin-inline:auto; }
-.lt-photo figcaption { font:900 clamp(18px,4.6vw,24px)/1 "Shoulders",Impact,sans-serif; padding-top:18px; }
+.lt-photo figcaption { font:900 clamp(18px,4.6vw,24px)/1 "Shoulders",Impact,sans-serif; word-spacing:normal; padding-top:18px; }
 .lt-paper h1 { font:900 clamp(34px,9vw,56px)/.98 "Shoulders",Impact,sans-serif; text-transform:uppercase; color:var(--red); margin:0 0 .6em; text-wrap:balance; }
 .lt-paper p { font:400 clamp(17px,2.4vw,19px)/1.65 "Shobhika Hindi",Shobhika,Georgia,serif; word-spacing:-.18em; margin:0 0 1.15em; text-wrap:pretty; }
 .lt-paper .lt-text p:last-child { margin-bottom:24px; }
@@ -24,7 +24,7 @@
 .lt-paper::after { content:""; display:block; height:calc(var(--eh) * .28 + 28px); } /* this blank end of the sheet stays tucked in the envelope */
 
 /* the envelope: flap behind the letter, front over it. Same worn paper for both */
-.lt-flap, .lt-front { position:absolute; left:0; top:0; width:100%; display:none; } .lt.on .lt-flap, .lt.on .lt-front { display:block; }
+.lt-flap, .lt-front { position:absolute; left:0; top:0; width:100%; display:none; } .yletter.on .lt-flap, .yletter.on .lt-front { display:block; }
 .lt-flap { z-index:1; height:calc(var(--eh) * .54); margin-top:calc(var(--eh) * -.54 + 5px); }
 .lt-flap > div { position:absolute; inset:0 .6%; transform-origin:50% 100%; background:linear-gradient(transparent 70%,rgba(87,19,32,.16)),url("v5-letter-flap.webp") 50% 100%/100% auto; clip-path:polygon(0 100%,1.5% 95%,41% 9%,44% 4%,47% 1%,50% 0,53% 1%,56% 4%,59% 9%,98.5% 95%,100% 100%); }
 .lt-flap > div::after { content:""; position:absolute; inset:0; background:rgba(255,255,255,.4); clip-path:polygon(0 100%,1.5% 95%,41% 9%,44% 4%,47% 1%,50% 0,53% 1%,56% 4%,59% 9%,98.5% 95%,100% 100%,94% 100%,57% 19%,53.5% 13.5%,50% 12%,46.5% 13.5%,43% 19%,6% 100%); } /* gum strip */
@@ -49,5 +49,5 @@
 .lt-front .fine { left:9cqw; bottom:6.6cqw; width:23cqw; padding-bottom:.8cqw; border-bottom:max(.8px,.14cqw) dashed var(--red); color:var(--red); font-size:2cqw; }
 
 .lt-open { position:absolute; z-index:4; left:50%; top:calc(100svh - var(--bar) - 64px); transform:translateX(-50%); min-height:48px; border:0; border-radius:12px; background:var(--ink); color:var(--cream); font:900 18px/1 "Shoulders",Impact,sans-serif; letter-spacing:.02em; text-transform:uppercase; padding:0 20px; display:none; align-items:center; gap:8px; cursor:pointer; white-space:nowrap; transition:opacity .2s; }
-.lt.on .lt-open { display:inline-flex; } .lt-open svg { width:20px; height:20px; }
+.yletter.on .lt-open { display:inline-flex; } .lt-open svg { width:20px; height:20px; }
 .lt-open:focus-visible, .lt-shop:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
