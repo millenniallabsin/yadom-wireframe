@@ -1,11 +1,35 @@
-<article class="ours">
-  <header><h1>{{ section.settings.heading | escape }}</h1></header>
-  <div class="ours-in">
-    {%- if section.settings.image != blank -%}<div class="ours-pic">{{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy' }}</div>{%- endif -%}
-    <div class="body">{{ section.settings.text }}</div>
-    <a class="chunk big red" href="{{ routes.root_url }}#shop">Shop now</a>
+{{ 'v5-letter.css' | asset_url | stylesheet_tag }}
+<div class="lt"><div class="lt-in">
+  <div class="lt-sky" aria-hidden="true"></div>
+  <div class="lt-group">
+    <div class="lt-flap" aria-hidden="true"><div></div></div>
+    <article class="lt-paper">
+      <figure class="lt-photo">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'eager', widths: '500,800,1100,1400', sizes: '(max-width: 760px) 84vw, 580px' }}
+        {%- else -%}
+          <div class="ph">{% render 'v5-founders-spot' %}</div>
+        {%- endif -%}
+        <figcaption>{{ section.settings.names | default: 'Sambit and Ayush' | escape }}</figcaption>
+      </figure>
+      <h1>{{ section.settings.heading | escape }}</h1>
+      <div class="lt-text">{{ section.settings.text | replace: '7-Eleven', '<span class="nb">7-Eleven</span>' }}</div>
+      <a class="lt-shop" href="{{ routes.root_url }}#shop">Shop now</a>
+    </article>
+    <div class="lt-front" aria-hidden="true">
+      <div class="stamp"><div class="edge"><div><span class="v">5.00</span><img src="{{ 'v5-letter-sun.webp' | asset_url }}" alt=""><span class="n"><span>भारत</span><span>India</span></span></div></div></div>
+      <svg class="pm" viewBox="0 0 120 120" fill="none" stroke="currentColor"><defs><path id="ltArc" d="M60 60m-41.5 0a41.5 41.5 0 1 1 83 0a41.5 41.5 0 1 1-83 0"/></defs><circle cx="60" cy="60" r="56" stroke-width="2"/><circle cx="60" cy="60" r="35" stroke-width="1.4"/>
+        <g fill="currentColor" stroke="none" font-family="Shobhika, serif" font-weight="700"><text font-size="12.5"><textPath href="#ltArc" textLength="252">YADOM LIFE • NOIDA • INDIA • </textPath></text><text x="60" y="57" text-anchor="middle" font-size="13">NOIDA</text><text x="60" y="73" text-anchor="middle" font-size="13">201309</text></g></svg>
+      <i class="bars"></i>
+      <div class="to">To</div>
+      <div class="line">Our loud customers</div><div class="line">and the Yadom crew</div><div class="line name">Story of Yadom Life</div>
+      <div class="pin"><span>पिन PIN</span><i>2</i><i>0</i><i>1</i><i>3</i><i>0</i><i>9</i></div>
+      <div class="fine">इस चिट्ठी में हमारी कहानी है</div>
+    </div>
   </div>
-</article>
+  <button class="lt-open" type="button">Scroll to open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg></button>
+</div></div>
+<script src="{{ 'v5-letter.js' | asset_url }}" defer></script>
 
 {% schema %}
 {
@@ -13,7 +37,8 @@
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Our story" },
     { "type": "richtext", "id": "text", "label": "Story" },
-    { "type": "image_picker", "id": "image", "label": "Picture" }
+    { "type": "text", "id": "names", "label": "Names under the photo", "default": "Sambit and Ayush" },
+    { "type": "image_picker", "id": "image", "label": "Founders' photo", "info": "Shown first on the letter, cropped to 4:3." }
   ],
   "presets": [{ "name": "Our story page" }]
 }

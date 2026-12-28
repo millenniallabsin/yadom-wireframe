@@ -277,7 +277,7 @@ body.template-product { --mood: var(--green); --mood-d: var(--green-d); } body.t
 .template-product-lotion .rnav button { background: var(--maroon); color: var(--cream); }
 
 /* story on the home page and its own page */
-.story .body { max-width: 62ch; } .story-grid { gap: var(--s5); align-items: center; } .story .txt { display: grid; gap: var(--s4); } .story h2, .story .body { margin: 0; } .story-illo { aspect-ratio: 1; border-radius: var(--r); } .story-illo.ph { display: grid; place-content: center; border: 2px dashed rgba(8, 0, 11, .35); padding: var(--s4); text-align: center; font-family: var(--head); font-weight: 800; font-size: var(--t4); word-spacing: 0; text-transform: uppercase; } .story .chunk { justify-self: start; background: var(--maroon); color: var(--cream); }
+.story .body { max-width: 62ch; } .story-grid { gap: var(--s5); align-items: center; } .story .txt { display: grid; gap: var(--s4); } .story h2, .story .body { margin: 0; } .story .chunk { justify-self: start; background: var(--maroon); color: var(--cream); }
 .ours header { background: var(--maroon); color: var(--cream); padding: var(--s7) var(--gut); } .ours h1 { font-size: 44px; line-height: 1; max-width: 16ch; margin: 0 auto; text-align: center; } .ours-in { width: min(680px, 100% - var(--gut) * 2); margin: 0 auto; padding: var(--s6) 0 var(--s7); display: grid; gap: var(--s5); justify-items: start; } .ours .body { display: grid; gap: var(--s4); font-size: 18px; line-height: 1.6; } .ours .body p:first-child { font-size: 21px; line-height: 1.5; } .ours-pic img { width: 100%; height: auto; border-radius: var(--r); }
 @media (min-width: 961px) {
   .story-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; } .story .txt { gap: var(--s5); } .story h2 { font-size: 52px; }
@@ -327,3 +327,13 @@ body.template-product { --mood: var(--green); --mood-d: var(--green-d); } body.t
 .template-product-lotion .how { background: var(--cream); }
 /* the small product video shows up once it can play */
 .fvid:not(.on) { visibility: hidden; }
+
+/* height of the site header, for sections that fill the window under it */
+:root { --bar: 64px; } @media (min-width: 961px) and (min-height: 801px) { :root { --bar: 80px; } }
+
+/* founders on the home page: a creased sheet of paper on yellow, photo first and then the text, like the letter on the Our story page */
+.story { background-color: var(--yellow); padding: 40px 0 48px; overflow: clip; }
+.story-grid { position: relative; padding: 24px 20px 32px; gap: var(--s5); } .story-grid::before { content: ""; position: absolute; inset: 0 -2px; background: url("v5-letter-sheet.webp") 0 0 / 100% 100%; filter: drop-shadow(0 1px 5px rgba(87, 19, 32, .3)); } .story-grid > * { position: relative; }
+.story-illo { aspect-ratio: 1; border: 8px solid #fffdf8; border-radius: 0; overflow: hidden; transform: rotate(-1.2deg); box-shadow: 0 0 1px rgba(8, 0, 11, .5), 0 2px 6px rgba(87, 19, 32, .22); }
+.story-illo.ph { background: var(--cream); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s2); font-weight: 700; font-size: var(--t2); } .story-illo.ph svg { width: 34%; }
+@media (min-width: 961px) { .story { padding: 64px 0 72px; } .story-grid { padding: 48px 56px; gap: 56px; } .story-illo { border-width: 12px; } }

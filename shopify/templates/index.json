@@ -160,11 +160,8 @@
       }
     },
     "game": {
-      "type": "v5-game-slot",
-      "settings": {
-        "heading": "The game goes here",
-        "text": "Placeholder for the sun catching game."
-      }
+      "type": "v5-sun-game",
+      "settings": {}
     },
     "strip_3": {
       "type": "v5-strip",

@@ -1,10 +1,10 @@
 <section class="story has-dots" id="story" aria-labelledby="story-title"><div class="dots k" aria-hidden="true"></div>
-  <div class="wrap story-grid">
+  <div class="wrap"><div class="story-grid">
     <div class="story-illo{% if section.settings.image == blank %} ph{% endif %}">
       {%- if section.settings.image != blank -%}
         {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400,700,1000,1400', sizes: '(max-width: 960px) 92vw, 560px' }}
       {%- else -%}
-        <span>Founders' photo goes here</span>
+        {% render 'v5-founders-spot' %}
       {%- endif -%}
     </div>
     <div class="txt">
@@ -12,7 +12,7 @@
       <div class="body">{{ section.settings.text }}</div>
       {%- if section.settings.link != blank -%}<a class="chunk big" href="{{ section.settings.link }}">Read our story</a>{%- endif -%}
     </div>
-  </div>
+  </div></div>
 </section>
 
 {% schema %}

@@ -1,0 +1,55 @@
+/* Our story page: an envelope that opens on scroll. Everything is scoped under .lt */
+@font-face { font-family:"Kalam"; src:url("v5-kalam.woff2") format("woff2"); font-display:swap; }
+/* only the few Hindi words printed on the envelope */
+@font-face { font-family:"Shobhika Hindi"; src:url("v5-shobhika-regular-letter.woff2") format("woff2"); font-weight:400; font-display:swap; unicode-range:U+0900-097F; }
+@font-face { font-family:"Shobhika Hindi"; src:url("v5-shobhika-bold-letter.woff2") format("woff2"); font-weight:700; font-display:swap; unicode-range:U+0900-097F; }
+.lt { --yellow:#FFD300; --cream:#FFE8A2; --maroon:#7B1E2B; --red:#BB1B1B; --green:#06911B; --green-d:#046312; --ink:#08000B; --white:#F7F5F5;
+  --lw:min(calc(100vw - 44px), 700px); --ew:calc(var(--lw) / .91); --eh:calc(var(--ew) * .6); position:relative; background: radial-gradient(rgba(8,0,11,.24) 1.3px, transparent 1.6px) 50% 0/26px 26px var(--yellow); /* same dot grid as the site, a little darker */ color:var(--ink); overflow-x:clip; }
+.lt-in { position:relative; } .lt.on .lt-in { position:sticky; top:var(--bar); }
+.lt-sky { position:absolute; inset:0 0 auto; height:calc(100svh - var(--bar)); pointer-events:none; }
+.lt-group { position:relative; width:var(--ew); left:50%; margin-left:calc(var(--ew) / -2); padding-top:28px; transform-origin:50% 0; }
+
+/* the letter: creased paper. sheet.webp repeats downward with one pressed fold in each repeat */
+.lt-paper::before { content:""; position:absolute; z-index:-1; inset:0; background:url("v5-letter-sheet.webp") 50% 0/calc(100% + 4px) auto repeat-y; box-shadow:0 0 7px rgba(87,19,32,.26); }
+.lt-paper > * { position:relative; }
+.lt-paper { position:relative; z-index:2; width:var(--lw); margin:0 auto; padding:clamp(16px,4.6vw,44px) clamp(18px,7vw,64px) 0; }
+.lt-photo { margin:0 0 clamp(24px,5vw,40px); }
+.lt-photo > :first-child { border:clamp(7px,1.6vw,12px) solid #fffdf8; box-sizing:border-box; transform:rotate(-1.2deg); box-shadow:0 0 1px rgba(8,0,11,.5),0 2px 6px rgba(87,19,32,.22); } /* a photo print laid on the letter */
+.lt-photo .ph { aspect-ratio:4/3; background:var(--cream); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; font:700 16px/1.3 "Shobhika Hindi",Shobhika,serif; word-spacing:-.18em; }
+.lt-photo .ph, .lt-photo img { max-height:56svh; width:100%; }
+.lt-photo img { display:block; aspect-ratio:4/3; object-fit:cover; } .lt-photo .ph svg { width:34%; }
+.lt-photo figcaption { font:900 clamp(18px,4.6vw,24px)/1 "Shoulders",Impact,sans-serif; padding-top:18px; }
+.lt-paper h1 { font:900 clamp(34px,9vw,56px)/.98 "Shoulders",Impact,sans-serif; text-transform:uppercase; color:var(--red); margin:0 0 .6em; text-wrap:balance; }
+.lt-paper p { font:400 clamp(17px,2.4vw,19px)/1.65 "Shobhika Hindi",Shobhika,Georgia,serif; word-spacing:-.18em; margin:0 0 1.15em; text-wrap:pretty; }
+.lt-paper .lt-text p:last-child { margin-bottom:24px; }
+.lt-shop { display:inline-flex; align-items:center; min-height:48px; padding:0 22px; border-radius:12px; background:var(--red); color:var(--white); font:900 18px/1 "Shoulders",Impact,sans-serif; letter-spacing:.02em; text-transform:uppercase; text-decoration:none; }
+.lt-paper::after { content:""; display:block; height:calc(var(--eh) * .28 + 28px); } /* this blank end of the sheet stays tucked in the envelope */
+
+/* the envelope: flap behind the letter, front over it. Same worn paper for both */
+.lt-flap, .lt-front { position:absolute; left:0; top:0; width:100%; display:none; } .lt.on .lt-flap, .lt.on .lt-front { display:block; }
+.lt-flap { z-index:1; height:calc(var(--eh) * .54); margin-top:calc(var(--eh) * -.54 + 5px); }
+.lt-flap > div { position:absolute; inset:0 .6%; transform-origin:50% 100%; background:linear-gradient(transparent 70%,rgba(87,19,32,.16)),url("v5-letter-flap.webp") 50% 100%/100% auto; clip-path:polygon(0 100%,1.5% 95%,41% 9%,44% 4%,47% 1%,50% 0,53% 1%,56% 4%,59% 9%,98.5% 95%,100% 100%); }
+.lt-flap > div::after { content:""; position:absolute; inset:0; background:rgba(255,255,255,.4); clip-path:polygon(0 100%,1.5% 95%,41% 9%,44% 4%,47% 1%,50% 0,53% 1%,56% 4%,59% 9%,98.5% 95%,100% 100%,94% 100%,57% 19%,53.5% 13.5%,50% 12%,46.5% 13.5%,43% 19%,6% 100%); } /* gum strip */
+.lt-front { z-index:3; height:var(--eh); container-type:size; cursor:pointer; color:var(--maroon); }
+.lt-front::after { content:""; position:absolute; z-index:-1; inset:0; background:url("v5-letter-envelope.webp") 0 0/100% 100%; }
+.lt-front::before { content:""; position:absolute; z-index:-2; inset:4px; border-radius:10px; box-shadow:0 0 7px rgba(87,19,32,.34),0 9px 22px rgba(87,19,32,.2); }
+.lt-front > * { position:absolute; font:400 2cqw/1.3 "Shobhika Hindi",Shobhika,serif; word-spacing:-.18em; }
+/* print: small, thin, one colour. Address block on the right, the left stays empty */
+.lt-front .stamp { right:6cqw; top:4.4cqw; width:15cqw; height:18.75cqw; filter:drop-shadow(0 0 .12cqw rgba(8,0,11,.55)) drop-shadow(0 .15cqw .25cqw rgba(8,0,11,.25)); transform:rotate(.8deg); }
+.lt-front .edge { width:100%; height:100%; background:#fdfbf6; padding:1.25cqw; box-sizing:border-box;
+  --perf:linear-gradient(#000 0 0) center/calc(100% - 1.4cqw) calc(100% - 1.4cqw) no-repeat,radial-gradient(circle at 50% 50%,transparent 0 .4cqw,#000 .46cqw) -.625cqw -.625cqw/1.25cqw 1.25cqw; -webkit-mask:var(--perf); mask:var(--perf); }
+.lt-front .edge > div { height:100%; background:var(--yellow); display:flex; flex-direction:column; justify-content:space-between; padding:.6cqw .8cqw .4cqw; box-sizing:border-box; font-size:1.9cqw; font-weight:700; line-height:1.1; }
+.lt-front .edge img { width:11.2cqw; height:11.2cqw; object-fit:contain; margin:-.5cqw auto; } .lt-front .n { display:flex; justify-content:space-between; }
+.lt-front .pm { right:17.2cqw; top:7cqw; width:14.5cqw; color:var(--ink); opacity:.8; transform:rotate(-11deg); -webkit-mask:url("v5-letter-ink.webp") 0 0/60%; mask:url("v5-letter-ink.webp") 0 0/60%; }
+.lt-front .bars { right:2.2cqw; top:5cqw; width:1.5cqw; height:14cqw; opacity:.8; background:repeating-linear-gradient(var(--maroon) 0 .3cqw,transparent .3cqw .75cqw); }
+.lt-front .to { left:39cqw; top:19.6cqw; font-size:2.3cqw; }
+.lt-front .line { left:39cqw; right:6cqw; height:8.6cqw; border-bottom:max(.8px,.16cqw) solid rgba(123,30,43,.75); box-sizing:border-box; font:400 8.3cqw/1 Kalam,cursive; word-spacing:0; color:#1d1722; padding:1.5cqw 0 0 3.2cqw; white-space:nowrap; }
+.lt-front .line { font-size:5.3cqw; height:7.6cqw; word-spacing:-.08em; padding-top:2cqw; }
+.lt-front .line:nth-of-type(3) { top:22cqw; } .lt-front .line:nth-of-type(4) { top:29.6cqw; padding-left:3.5cqw; } .lt-front .line.name { top:37.2cqw; height:9.2cqw; font-size:6cqw; padding:2.8cqw 0 0 2.6cqw; }
+.lt-front .pin { right:6cqw; bottom:5.6cqw; display:flex; align-items:center; } .lt-front .pin span { margin-right:1.4cqw; }
+.lt-front .pin i { width:3.7cqw; height:4.5cqw; margin-left:-.16cqw; border:max(.8px,.16cqw) solid rgba(123,30,43,.75); display:grid; place-items:center; box-sizing:border-box; font:400 3.6cqw/1 Kalam,cursive; color:#1d1722; padding-top:.5cqw; }
+.lt-front .fine { left:9cqw; bottom:6.6cqw; width:23cqw; padding-bottom:.8cqw; border-bottom:max(.8px,.14cqw) dashed var(--red); color:var(--red); font-size:2cqw; }
+
+.lt-open { position:absolute; z-index:4; left:50%; top:calc(100svh - var(--bar) - 64px); transform:translateX(-50%); min-height:48px; border:0; border-radius:12px; background:var(--ink); color:var(--cream); font:900 18px/1 "Shoulders",Impact,sans-serif; letter-spacing:.02em; text-transform:uppercase; padding:0 20px; display:none; align-items:center; gap:8px; cursor:pointer; white-space:nowrap; transition:opacity .2s; }
+.lt.on .lt-open { display:inline-flex; } .lt-open svg { width:20px; height:20px; }
+.lt-open:focus-visible, .lt-shop:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
