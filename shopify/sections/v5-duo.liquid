@@ -1,4 +1,4 @@
-{%- comment -%} Two products side by side, each on its own colour: photo with rating, name, one line, price, Add to cart. {%- endcomment -%}
+{%- comment -%} Two products, each on its own colour: photo with rating, name, one line, price, Add to cart. {%- endcomment -%}
 <section class="duo" id="duo" aria-label="{{ section.settings.label | escape }}">
   {%- for block in section.blocks -%}
     {%- liquid
@@ -20,7 +20,7 @@
     <div class="duo-half" style="--c:var(--{{ block.settings.look }})" {{ block.shopify_attributes }}>
       <article class="duo-card">
         <a class="duo-pic" href="{{ v.url }}" tabindex="-1" aria-hidden="true">
-          {{ photo | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300,450,600,900', sizes: '(max-width: 960px) 46vw, 400px', alt: '' | replace: ' src="', ' data-src="' | replace: ' srcset="', ' data-srcset="' }}
+          {{ photo | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300,450,600,900', sizes: '(max-width: 960px) 260px, 400px', alt: '' | replace: ' src="', ' data-src="' | replace: ' srcset="', ' data-srcset="' }}
         </a>
         {%- if count > 0 -%}
           <span class="duo-rate"><span class="sr">Rated </span>{{ rating | round: 1 }}<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2 3 6.700 7.200.8-5.400 4.900 1.500 7.100L12 17.900l-6.300 3.600 1.500-7.100L1.800 9.500 9 8.700z"/></svg><i aria-hidden="true"></i>{{ count }}<span class="sr"> reviews</span></span>
@@ -71,7 +71,7 @@
         { "type": "image_picker", "id": "image", "label": "Photo (square)" },
         { "type": "text", "id": "line", "label": "Small line" },
         { "type": "text", "id": "size", "label": "Words beside the price", "default": "Pack of 4" },
-        { "type": "select", "id": "look", "label": "Colour", "options": [ { "value": "green", "label": "Green" }, { "value": "red", "label": "Red" } ], "default": "green" }
+        { "type": "select", "id": "look", "label": "Colour", "options": [ { "value": "green", "label": "Green" }, { "value": "maroon", "label": "Maroon" }, { "value": "red", "label": "Red" } ], "default": "green" }
       ]
     }
   ],
