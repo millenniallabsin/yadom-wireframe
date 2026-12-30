@@ -1,5 +1,51 @@
 {%- comment -%} Connects the site to the GoKwik Quick Cart drawer. If the drawer is off or fails to load, links go to the bag page as before. {%- endcomment -%}
 <style>shadow-dom-container { word-spacing: normal; letter-spacing: normal; }</style>
+{%- liquid
+  assign inhaler = all_products['herbal-inhaler']
+  assign pic2 = images['5_06f1e97d-3b54-40e9-8b04-22e1a86f460a.png']
+  assign pic4 = images['yadom-inhaler-pack-of-4.jpg']
+  assign pic8 = images['yadom-inhaler-pack-of-8.jpg']
+-%}
+<template id="yqc-style"><style>
+  * { word-spacing: -.18em; }
+  .sidecart { background: #F7F5F5 !important; }
+  .side-cart-header { background: #FFD300 !important; }
+  .header-text { font-family: "Shoulders", Impact, sans-serif !important; font-weight: 900 !important; font-size: 24px !important; line-height: 1 !important; text-transform: uppercase; word-spacing: 0; color: #08000B !important; }
+  .gk-empty-cart__title, .gk-empty-cart__section-title { font-family: "Shoulders", Impact, sans-serif !important; font-weight: 900 !important; font-size: 26px !important; line-height: 1.05 !important; text-transform: uppercase; word-spacing: 0; color: #08000B !important; }
+  .gk-empty-cart__section-title { font-size: 22px !important; }
+  .gk-empty-cart__hero { padding: 24px 16px !important; min-height: 0 !important; }
+  .gk-empty-cart__products-list { display: none !important; }
+  .variant-selector select { border-color: rgba(8,0,11,.2) !important; background-color: #fff !important; }
+  .product-swap-strip .swap-body { background: #FFE8A2 !important; border-color: transparent !important; }
+  .product-swap-strip .swap-cta { background: #BB1B1B !important; border-color: #BB1B1B !important; color: #FFD300 !important; }
+  .product-swap-strip .swap-pill { background: #BB1B1B !important; color: #FFD300 !important; }
+  .swap-badge, .discount-percentage { color: #046312 !important; }
+  .one-tick-upsell-container { background: #FFE8A2 !important; }
+  .one-tick-upsell-container input { accent-color: #BB1B1B; width: 20px !important; height: 20px !important; flex: none; }
+  .yqc-packs { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .yqc-packs li { display: grid; grid-template-columns: 68px 1fr auto; gap: 12px; align-items: center; background: #fff; border-radius: 12px; padding: 8px 10px 8px 8px; text-align: left; }
+  .yqc-packs img { width: 68px; height: 68px; object-fit: cover; border-radius: 8px; display: block; }
+  .yqc-packs b { display: block; font-size: 16px; line-height: 1.25; color: #08000B; }
+  .yqc-packs span { font-size: 16px; color: #08000B; font-weight: 700; } .yqc-packs s { font-size: 14px; font-weight: 400; opacity: .6; margin-left: 4px; }
+  .yqc-packs button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: #BB1B1B; color: #FFD300; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
+  .yqc-packs button[disabled] { opacity: .6; }
+</style></template>
+<template id="yqc-packs"><ul class="yqc-packs">
+  {%- for v in inhaler.variants -%}{%- if v.available -%}
+  {%- liquid
+    assign pic = v.image | default: inhaler.featured_image
+    if v.title contains 'Pack of 2' and pic2
+      assign pic = pic2
+    elsif v.title contains 'Pack of 4' and pic4
+      assign pic = pic4
+    elsif v.title contains 'Pack of 8' and pic8
+      assign pic = pic8
+    endif
+    assign size = v.title | split: 'Pack of ' | last
+  -%}
+  <li><img src="{{ pic | image_url: width: 240 }}" alt="" width="68" height="68" data-size="{{ size | escape }}"><div><b>Pack of {{ size | escape }}</b><span>{{ v.price | money_without_trailing_zeros }}</span>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}</div><button type="button" data-id="{{ v.id }}" aria-label="Add pack of {{ size | escape }}">Add</button></li>
+  {%- endif -%}{%- endfor -%}
+</ul></template>
 <script>
   (function () {
     /* The app keeps its settings for the visit. A copy without "appearance" stops the drawer from drawing, so drop it and let the app fetch again. */
@@ -10,6 +56,40 @@
         if (!c || !c.appearance) { sessionStorage.removeItem(k); sessionStorage.removeItem(k.replace("request-data", "config-last-fetched")); }
       });
     } catch (e) {}
+
+    /* The drawer in the site's own look, with all three packs in the empty bag (the app can only show one) and the right photo for each pack */
+    var tplStyle = document.getElementById("yqc-style"), tplPacks = document.getElementById("yqc-packs"), photos = {};
+    tplPacks.content.querySelectorAll("img").forEach(function (i) { photos[i.dataset.size] = i.src; });
+    function setPhoto(img, text) { var m = /Pack of (\d+)/.exec(text || ""), src = m && photos[m[1]]; if (img && src && img.src !== src) img.src = src; }
+    function dress(root) {
+      if (!root.querySelector("style[data-yqc]")) { var st = tplStyle.content.querySelector("style").cloneNode(true); st.setAttribute("data-yqc", ""); root.appendChild(st); }
+      root.querySelectorAll(".product-tile-wrapper").forEach(function (tile) {
+        var name = tile.querySelector(".sidecart-product-title"), sel = tile.querySelector(".variant-selector select");
+        if (name && /inhaler/i.test(name.textContent)) setPhoto(tile.querySelector(".item .img img"), sel ? (sel.selectedOptions[0] || {}).textContent : tile.querySelector(".item").textContent);
+        var swap = tile.querySelector(".swap-title");
+        if (swap && /inhaler/i.test(swap.textContent)) setPhoto(tile.querySelector(".swap-thumb"), swap.textContent);
+      });
+      var empty = root.querySelector(".gk-empty-cart__products");
+      if (empty && !empty.querySelector(".yqc-packs")) empty.appendChild(tplPacks.content.cloneNode(true));
+    }
+    function addPack(e) {
+      var b = e.target.closest && e.target.closest(".yqc-packs button"); if (!b) return;
+      b.disabled = true; b.textContent = "Adding";
+      fetch({{ routes.cart_add_url | json }} + ".js", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: [{ id: +b.dataset.id, quantity: 1 }] }) })
+        .then(function (r) { if (!r.ok) throw r; window.openGokwikSideCart(); })
+        .catch(function () { b.textContent = "Try again"; b.disabled = false; });
+    }
+    function watch(host) {
+      var root = host.shadowRoot, due;
+      new MutationObserver(function () { if (due) return; due = requestAnimationFrame(function () { due = 0; dress(root); }); }).observe(root, { childList: true, subtree: true, characterData: true });
+      root.addEventListener("click", addPack); dress(root);
+    }
+    (function find() {
+      var host = document.querySelector("shadow-dom-container");
+      if (host && host.shadowRoot) return watch(host);
+      var mo = new MutationObserver(function () { var h = document.querySelector("shadow-dom-container"); if (h && h.shadowRoot) { mo.disconnect(); watch(h); } });
+      mo.observe(document.documentElement, { childList: true, subtree: true });
+    })();
 
     function ready() { return window.kwikCartActive === true && typeof window.openGokwikSideCart === "function"; }
     function drawn() { var h = document.querySelector("shadow-dom-container"); return !!(h && h.shadowRoot && h.shadowRoot.querySelector(":not(style)")); }
