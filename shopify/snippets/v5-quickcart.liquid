@@ -5,8 +5,8 @@
   assign lotion = all_products['magnesium-body-lotion']
   assign lotion_v = lotion.variants.first
   assign pic2 = images['5_06f1e97d-3b54-40e9-8b04-22e1a86f460a.png']
-  assign pic4 = images['yadom-inhaler-pack-of-4.jpg']
-  assign pic8 = images['yadom-inhaler-pack-of-8.jpg']
+  assign pic4 = images['yadom-inhaler-pack-of-4-cream.jpg']
+  assign pic8 = images['yadom-inhaler-pack-of-8-cream.jpg']
 -%}
 <template id="yqc-style"><style>
   * { word-spacing: -.18em; }
@@ -40,8 +40,9 @@
   .yqc-save { margin: 2px 0 10px; font-size: 15px; line-height: 1.3; color: #046312; text-align: left; }
   .gk-coupon-toggle[data-yqc]::after { text-decoration: underline; font-weight: 400; color: #08000B; text-underline-offset: 3px; } .gk-coupon-toggle[data-yqc] svg { display: none; }
   .yqc-free { margin: 6px 0 4px; font-size: 16px; color: #08000B; text-align: center; }
-  .yqc-offer { position: relative; display: grid; grid-template-columns: 76px 1fr auto; gap: 12px; align-items: center; margin: 10px; padding: 10px; background: #FFD300; border-radius: 12px; text-align: left; overflow: hidden; }
-  .yqc-offer img { width: 76px; height: 84px; object-fit: contain; border-radius: 8px; display: block; }
+  .yqc-offer { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin: 10px; padding: 10px 10px 10px 102px; background: #FFD300; border-radius: 12px; text-align: left; overflow: hidden; }
+  /* photos run edge to edge on the left; #F4E8CE is the photos' own background */
+  .yqc-offer img, .yqc-packs img { position: absolute; left: 0; top: 0; width: 90px; height: 100%; object-fit: cover; background: #F4E8CE; display: block; } .yqc-offer[data-kind="inhaler"] img { object-fit: contain; }
   .yqc-offer i { position: absolute; left: 0; top: 0; padding: 5px 9px 4px; background: #BB1B1B; color: #fff; font-style: normal; font-size: 15px; line-height: 1; border-radius: 12px 0 8px 0; }
   .yqc-offer b { display: block; font-size: 20px; line-height: 1.1; color: #08000B; } .yqc-offer small { display: block; font-size: 14px; line-height: 1.3; margin: 2px 0 4px; color: #08000B; }
   .yqc-offer span { font-size: 20px; color: #08000B; } .yqc-offer s, .yqc-packs s { font-size: 14px; color: rgba(8,0,11,.6); margin-left: 4px; } .yqc-offer s { color: rgba(8,0,11,.75) !important; }
@@ -53,8 +54,7 @@
   .gokwik-checkout button, .gokwik-checkout button *, .gk-empty-cart__cta { font-size: 22px !important; }
   .gokwik-checkout button, .gokwik-checkout button *, .gk-empty-cart__cta, .gk-empty-cart__cta * { color: #fff !important; }
   .yqc-packs { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
-  .yqc-packs li { display: grid; grid-template-columns: 68px 1fr auto; gap: 12px; align-items: center; background: #fff; border-radius: 12px; padding: 8px 10px 8px 8px; text-align: left; }
-  .yqc-packs img { width: 68px; height: 68px; object-fit: cover; border-radius: 8px; display: block; }
+  .yqc-packs li { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; min-height: 84px; background: #fff; border-radius: 12px; padding: 8px 10px 8px 102px; text-align: left; }
   .yqc-packs b { display: block; font-size: 20px; line-height: 1.15; color: #08000B; }
   .yqc-packs span { font-size: 20px; color: #08000B; }
 </style></template>
