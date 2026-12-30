@@ -1,7 +1,7 @@
 {%- assign photos = 0 -%}{%- assign cards = 0 -%}
 {%- for block in section.blocks -%}{%- if block.type == 'photo' and block.settings.photo != blank -%}{%- assign photos = photos | plus: 1 -%}{%- elsif block.type == 'product' and block.settings.product != blank -%}{%- assign cards = cards | plus: 1 -%}{%- endif -%}{%- endfor -%}
 <section class="loud{% if photos == 0 and cards == 0 %} still{% endif %}{% if cards > 0 %} has-cards{% endif %}" id="loud" aria-labelledby="loud-title">
-  <div class="stage"><div class="pin">
+  <div class="lstage"><div class="pin">
     <div class="txt"><h2 id="loud-title"><span class="small">{{ section.settings.small | escape }}</span> <span>{{ section.settings.line_1 | escape }}</span> <span>{{ section.settings.line_2 | escape }}</span></h2></div>
     {%- if photos > 0 -%}
       <div id="flies">

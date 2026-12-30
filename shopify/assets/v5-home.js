@@ -53,7 +53,7 @@
   var flies = $$("#flies .fly");
   flies.forEach(function (el, i) { el.style.setProperty("--w", "clamp(130px," + PATH[i][5] + "vw,250px)"); });
   /* then the two product cards slide in the same way and stay, a little tilted. Laptops: beside the heading while the section is held. Phones: one under the other below it */
-  var slots = $$("#loud .lslot"), stage = $("#loud .stage"), TILT = narrow ? [-2.5, 2.5] : [-4, 3.5], brought = false;
+  var slots = $$("#loud .lslot"), stage = $("#loud .lstage"), TILT = narrow ? [-2.5, 2.5] : [-4, 3.5], brought = false;
   if (loud && reduce) loud.classList.add("calm");
   function bringCards() {
     if (brought) return; brought = true;
