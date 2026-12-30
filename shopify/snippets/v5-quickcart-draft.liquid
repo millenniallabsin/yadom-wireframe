@@ -1,0 +1,15 @@
+{%- comment -%} While this theme is unpublished, show the cart draft made in the GoKwik app. The app ties that draft to the "Offer price preview" theme, so its settings are asked for by that theme's number. Must run before the app's own code. Prints nothing on the live theme, which uses the live cart settings. {%- endcomment -%}
+{%- if theme.role != 'main' -%}
+<script>
+  (function () {
+    var DRAFT = "190511284277", H = "x-gk-theme-id";
+    var setHeader = XMLHttpRequest.prototype.setRequestHeader;
+    XMLHttpRequest.prototype.setRequestHeader = function (n, v) { return setHeader.call(this, n, String(n).toLowerCase() === H ? DRAFT : v); };
+    var realFetch = window.fetch;
+    window.fetch = function (u, o) {
+      try { if (o && o.headers) { var h = new Headers(o.headers); if (h.has(H)) { h.set(H, DRAFT); o = Object.assign({}, o, { headers: h }); } } } catch (e) {}
+      return realFetch.call(this, u, o);
+    };
+  })();
+</script>
+{%- endif -%}

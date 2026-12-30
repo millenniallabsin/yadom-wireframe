@@ -37,7 +37,8 @@
   {%- if template.name == 'index' and template.suffix == blank %}
   <link rel="preload" as="image" href="{{ 'v5-hero-mobile.webp' | asset_url }}" media="(max-width: 960px)" fetchpriority="high">
   {%- endif %}
-  {{ content_for_header }}
+  {% render 'v5-quickcart-draft' %}
+    {{ content_for_header }}
 
   {%- comment -%} The new site styles these pages itself. Search, blog and account pages still use the older base styles underneath. {%- endcomment -%}
   {%- assign own_styles = false -%}
