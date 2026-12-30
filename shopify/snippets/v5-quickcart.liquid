@@ -84,7 +84,7 @@
     function watch(host) {
       var root = host.shadowRoot, due;
       new MutationObserver(function () { if (due) return; due = requestAnimationFrame(function () { due = 0; dress(root); }); }).observe(root, { childList: true, subtree: true, characterData: true });
-      root.addEventListener("click", addPack); dress(root);
+      root.addEventListener("click", addPack, true); dress(root);
     }
     (function find() {
       var host = document.querySelector("shadow-dom-container");
