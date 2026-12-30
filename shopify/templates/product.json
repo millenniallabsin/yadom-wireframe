@@ -8,21 +8,21 @@
           "settings": {
             "pack": "Pack of 2",
             "image": "shopify://shop_images/5_06f1e97d-3b54-40e9-8b04-22e1a86f460a.png",
-            "background": "#f4e8cf"
+            "background": "#f4e9ce"
           }
         },
         "pack_photo_2": {
           "type": "pack_photo",
           "settings": {
             "pack": "Pack of 4",
-            "image": "shopify://shop_images/yadom-inhaler-pack-of-4.jpg"
+            "image": "shopify://shop_images/yadom-inhaler-pack-of-4-cream.jpg"
           }
         },
         "pack_photo_3": {
           "type": "pack_photo",
           "settings": {
             "pack": "Pack of 8",
-            "image": "shopify://shop_images/yadom-inhaler-pack-of-8.jpg"
+            "image": "shopify://shop_images/yadom-inhaler-pack-of-8-cream.jpg"
           }
         },
         "feature_4": {
@@ -455,7 +455,8 @@
       ],
       "settings": {
         "heading": "A closer look"
-      }
+      },
+      "disabled": true
     }
   },
   "order": [

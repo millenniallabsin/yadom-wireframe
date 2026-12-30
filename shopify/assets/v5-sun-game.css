@@ -52,7 +52,7 @@
 .yg-key div{display:grid;grid-template-columns:repeat(3,calc(38*var(--u)));gap:calc(10*var(--u)) calc(12*var(--u))}
 .yg-key b{grid-column:1/-1;font-size:calc(17*var(--u));line-height:1.2}
 .yg-key canvas{width:calc(38*var(--u));height:calc(38*var(--u));display:block}
-.yg-play{position:absolute;bottom:calc(20*var(--u));left:calc(75*var(--u));right:calc(75*var(--u));border:0;border-radius:calc(14*var(--u));background:#FFD300;color:#08000B;font-size:calc(26*var(--u));line-height:1;height:calc(52*var(--u));padding:0 0 calc(3*var(--u));cursor:pointer;box-shadow:0 calc(4*var(--u)) 0 #08000B}
+.yg-play{position:absolute;bottom:calc(20*var(--u));left:calc(75*var(--u));right:calc(75*var(--u));border:0;border-radius:calc(14*var(--u));background:#FFD300;color:#08000B;font-size:calc(42*var(--u));line-height:1;height:calc(56*var(--u));padding:0 0 calc(4*var(--u));cursor:pointer;box-shadow:0 calc(4*var(--u)) 0 #08000B}
 .yg-play{transition:background .15s,transform .15s}
 @media(hover:hover){.yg-play:hover{background:#FFE8A2;transform:translateY(calc(-2*var(--u)))}.yg-round:hover{background:#FFD300}}
 .yg-play:active{transform:translateY(calc(3*var(--u)));box-shadow:0 1px 0 #08000B}

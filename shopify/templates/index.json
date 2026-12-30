@@ -168,8 +168,8 @@
     "strip_3": {
       "type": "v5-strip",
       "settings": {
-        "text": "Seen in gym bags|Seen at 4pm desks|Seen on night buses|Where is yours?",
-        "look": "black"
+        "text": "Catch the jars|Dodge the bombs|30 seconds on the clock|Beat your best score",
+        "look": "yellow"
       }
     },
     "stores": {
@@ -226,7 +226,8 @@
       "settings": {
         "text": "Your words, not ours|Straight from your bags and bedsides",
         "look": "black"
-      }
+      },
+      "disabled": true
     },
     "reviews": {
       "type": "v5-reviews",
@@ -267,6 +268,39 @@
         "look": "maroon",
         "anchor": "relax"
       }
+    },
+    "shop_pop": {
+      "type": "v5-shop-pop",
+      "blocks": {
+        "reset": {
+          "type": "choice",
+          "settings": {
+            "question": "Feeling foggy?",
+            "title": "Reset",
+            "name": "Yadom Inhaler",
+            "product": "herbal-inhaler",
+            "look": "green"
+          }
+        },
+        "relax": {
+          "type": "choice",
+          "settings": {
+            "question": "Feeling wired?",
+            "title": "Relax",
+            "name": "Yadom Magnesium Lotion",
+            "product": "magnesium-body-lotion",
+            "look": "maroon"
+          }
+        }
+      },
+      "block_order": [
+        "reset",
+        "relax"
+      ],
+      "settings": {
+        "button": "Shop",
+        "heading": "What do you need today?"
+      }
     }
   },
   "order": [
@@ -286,6 +320,7 @@
     "strip_4",
     "reviews",
     "stores",
-    "story"
+    "story",
+    "shop_pop"
   ]
 }
