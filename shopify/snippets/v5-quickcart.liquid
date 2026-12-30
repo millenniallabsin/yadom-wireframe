@@ -99,9 +99,9 @@
     }
     function addPack(e) {
       var b = e.target.closest && e.target.closest(".yqc-packs button, .yqc-lotion button"); if (!b) return;
-      b.disabled = true; b.textContent = "Adding";
+      var label = b.textContent; b.disabled = true; b.textContent = "Adding";
       fetch({{ routes.cart_add_url | json }} + ".js", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: [{ id: +b.dataset.id, quantity: 1 }] }) })
-        .then(function (r) { if (!r.ok) throw r; window.openGokwikSideCart(); })
+        .then(function (r) { if (!r.ok) throw r; window.openGokwikSideCart(); setTimeout(function () { b.disabled = false; b.textContent = label; }, 2000); })
         .catch(function () { b.textContent = "Try again"; b.disabled = false; });
     }
     function watch(host) {
