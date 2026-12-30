@@ -43,7 +43,7 @@ h1, h2, h3, h4 { line-height: 1.02; word-spacing: 0; text-wrap: balance; }
 .chunk:hover { transform: none; box-shadow: none; filter: brightness(.94); } .chunk:active { transform: scale(.98); box-shadow: none; }
 .chunk.sq { width: var(--tap); padding: 0; } .chunk svg { width: 22px; height: 22px; }
 .chunk.red { background: var(--red); color: var(--white); }
-.chunk.line { background: transparent; color: var(--red); box-shadow: inset 0 0 0 2px var(--red); } .chunk.line:hover { box-shadow: inset 0 0 0 2px var(--red); background: rgba(187, 27, 27, .06); filter: none; }
+.chunk.line { background: var(--white); color: var(--red); box-shadow: inset 0 0 0 2px var(--red); } .chunk.line:hover { box-shadow: inset 0 0 0 2px var(--red); background: color-mix(in srgb, var(--red) 7%, var(--white)); filter: none; }
 .chunk.white { background: transparent; }
 
 /* ---------- header, menu ---------- */
