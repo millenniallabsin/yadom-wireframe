@@ -245,7 +245,7 @@ body.template-product { --mood: var(--green); --mood-d: var(--green-d); } body.t
 }
 
 /* price: no outline, saving on the right */
-.pricebox { padding: 10px var(--s4); } .template-product .pricebox .save { margin-left: auto; padding: 4px 10px !important; border-radius: 6px; background: var(--mood) !important; color: var(--white) !important; }
+.pricebox { padding: 10px 0; } .template-product .pricebox .save { margin-left: auto; padding: 4px 10px !important; border-radius: 6px; background: var(--mood) !important; color: var(--white) !important; }
 
 /* ingredients: the same card on every screen, picture on the left and words beside it, both centred on one line */
 .notes > div:has(.ipic) { grid-template-columns: 92px minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; gap: 0 var(--s4); align-items: start; padding: var(--s3); }
