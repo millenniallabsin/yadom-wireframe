@@ -63,6 +63,8 @@
 
   /* add to cart. Buy now is taken over by GoKwik; if that is not there, it goes to the bag */
   var msg = $("#form-msg"), busy = false;
+  /* GoKwik's cart hooks every button in a form that posts to exactly "/cart/add", adds the item itself and does not open the drawer. The "?" keeps our buttons ours. */
+  form.setAttribute("action", form.getAttribute("action").split("?")[0] + "?");
   form.addEventListener("submit", function (e) {
     var buy = e.submitter && e.submitter.hasAttribute("data-buy");
     e.preventDefault(); if (busy) return; busy = true; msg.textContent = "";

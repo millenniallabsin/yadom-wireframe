@@ -25,7 +25,7 @@
   .product-swap-strip .swap-cta { background: #BB1B1B !important; border-color: #BB1B1B !important; color: #FFD300 !important; }
   .product-swap-strip .swap-pill { background: #BB1B1B !important; color: #FFD300 !important; }
   .swap-badge, .discount-percentage { color: #046312 !important; }
-  .sidecart-product-title, .swap-title, .estimated-total, .estimated-total-container > span:not(.discount-percentage), .final-price, .swap-price, .swap-cta, .swap-pill-label, .gokwik-checkout button, .gokwik-checkout button *, .gk-empty-cart__cta, .yqc-packs b, .yqc-packs span, .yqc-packs button, .yqc-lotion b, .yqc-lotion span, .yqc-lotion button { font-family: "Shoulders", Impact, sans-serif !important; font-weight: 900 !important; text-transform: uppercase; word-spacing: 0 !important; letter-spacing: .01em; }
+  .sidecart-product-title, .swap-title, .estimated-total, .estimated-total-container > span:not(.discount-percentage), .final-price, .swap-price, .swap-cta, .swap-pill-label, .gokwik-checkout button, .gokwik-checkout button *, .gk-empty-cart__cta, .yqc-packs b, .yqc-packs span, .yqc-packs button, .yqc-lotion b, .yqc-lotion span, .yqc-lotion button, .yqc-swap b, .yqc-swap span, .yqc-swap button { font-family: "Shoulders", Impact, sans-serif !important; font-weight: 900 !important; text-transform: uppercase; word-spacing: 0 !important; letter-spacing: .01em; }
   .sidecart-product-title { font-size: 20px !important; line-height: 1.1 !important; }
   .swap-title { font-size: 17px !important; line-height: 1.1 !important; }
   .final-price { font-size: 20px !important; } .swap-price { font-size: 18px !important; }
@@ -40,6 +40,9 @@
   .yqc-lotion span { font-size: 22px; color: #08000B; } .yqc-lotion s { font-size: 14px; opacity: .6; margin-left: 6px; }
   .yqc-lotion button { width: 100%; min-height: 44px; border: 0; border-radius: 10px; background: #BB1B1B; color: #FFD300; cursor: pointer; } .yqc-lotion button[disabled] { opacity: .6; }
   .one-tick-upsell-container input { accent-color: #BB1B1B; width: 20px !important; height: 20px !important; flex: none; }
+  .yqc-swap { display: grid; grid-template-columns: 56px 1fr auto; gap: 10px; align-items: center; margin: 0 10px 10px; padding: 8px 10px 8px 8px; background: #FFE8A2; border-radius: 12px; text-align: left; }
+  .yqc-swap img { width: 56px; height: 56px; object-fit: contain; background: #fff; border-radius: 8px; display: block; } .yqc-swap b { display: block; font-size: 18px; line-height: 1.15; color: #08000B; } .yqc-swap span { font-size: 18px; color: #08000B; } .yqc-swap s { font-size: 14px; opacity: .6; }
+  .yqc-swap button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #BB1B1B; color: #FFD300; font-size: 18px; cursor: pointer; } .yqc-swap button[disabled] { opacity: .6; }
   .yqc-packs { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
   .yqc-packs li { display: grid; grid-template-columns: 68px 1fr auto; gap: 12px; align-items: center; background: #fff; border-radius: 12px; padding: 8px 10px 8px 8px; text-align: left; }
   .yqc-packs img { width: 68px; height: 68px; object-fit: cover; border-radius: 8px; display: block; }
@@ -61,7 +64,7 @@
     endif
     assign size = v.title | split: 'Pack of ' | last
   -%}
-  <li><img src="{{ pic | image_url: width: 240 }}" alt="" width="68" height="68" data-size="{{ size | escape }}"><div><b>Pack of {{ size | escape }}</b><span>{{ v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</s>{% endif %}</div><button type="button" data-id="{{ v.id }}" aria-label="Add pack of {{ size | escape }}">Add</button></li>
+  <li><img src="{{ pic | image_url: width: 240 }}" alt="" width="68" height="68" data-size="{{ size | escape }}" data-id="{{ v.id }}" data-price="{{ v.price }}" data-was="{{ v.compare_at_price }}"><div><b>Pack of {{ size | escape }}</b><span>{{ v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</s>{% endif %}</div><button type="button" data-id="{{ v.id }}" aria-label="Add pack of {{ size | escape }}">Add</button></li>
   {%- endif -%}{%- endfor -%}
 </ul></template>
 <template id="yqc-lotion">{% if lotion_v.available %}<div class="yqc-lotion"><img src="{{ lotion.featured_image | image_url: width: 300 }}" alt="" width="92" height="112"><div><b>{{ lotion.title }}</b><small>250 ml</small><span>{{ lotion_v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>{% if lotion_v.compare_at_price > lotion_v.price %}<s>{{ lotion_v.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</s>{% endif %}</div><button type="button" data-id="{{ lotion_v.id }}" aria-label="Add {{ lotion.title | escape }} to cart">Add to cart</button></div>{% endif %}</template>
@@ -77,8 +80,33 @@
     } catch (e) {}
 
     /* The drawer in the site's own look, with all three packs in the empty bag (the app can only show one) and the right photo for each pack */
-    var tplStyle = document.getElementById("yqc-style"), tplPacks = document.getElementById("yqc-packs"), photos = {};
-    tplPacks.content.querySelectorAll("img").forEach(function (i) { photos[i.dataset.size] = i.src; });
+    var tplStyle = document.getElementById("yqc-style"), tplPacks = document.getElementById("yqc-packs"), photos = {}, packs = {};
+    tplPacks.content.querySelectorAll("img").forEach(function (i) { photos[i.dataset.size] = i.src; packs[i.dataset.size] = i.dataset; });
+    function rupees(p) { return "₹" + (p / 100).toLocaleString("en-IN"); }
+    /* The app offers a bigger pack only at quantity 1, and never after a first swap. This fills the gap: the same number of jars or more, in the next pack up. */
+    function offerPack(tile, sel) {
+      var ours = tile.querySelector(".yqc-swap"), box = tile.querySelector(".item-quantity");
+      var m = sel && /Pack of (\d+)/.exec((sel.selectedOptions[0] || {}).textContent || ""), from = m && packs[m[1]], to = m && packs[m[1] * 2];
+      var q = box ? Math.ceil(+box.value / 2) : 0;
+      if (!from || !to || !q || tile.querySelector(".product-swap-strip")) { if (ours) ours.remove(); return; }
+      var key = from.id + ":" + q; if (ours && ours.dataset.key === key) return; if (ours) ours.remove();
+      var d = document.createElement("div"); d.className = "yqc-swap"; d.dataset.key = key;
+      d.innerHTML = '<img alt="" width="56" height="56"><div><b></b><span></span> <s></s></div><button type="button">Swap</button>';
+      d.querySelector("img").src = photos[to.size]; d.querySelector("b").textContent = (q > 1 ? q + " x " : "") + "Pack of " + to.size;
+      d.querySelector("span").textContent = rupees(to.price * q); if (+to.was > +to.price) d.querySelector("s").textContent = rupees(to.was * q);
+      var b = d.querySelector("button"); b.dataset.from = from.id; b.dataset.to = to.id; b.dataset.q = q;
+      tile.appendChild(d);
+    }
+    function swapPack(b) {
+      b.disabled = true; b.textContent = "Swapping";
+      fetch("/cart.js").then(function (r) { return r.json(); }).then(function (cart) {
+        var line = cart.items.find(function (i) { return i.variant_id === +b.dataset.from; }), has = cart.items.find(function (i) { return i.variant_id === +b.dataset.to; }), up = {};
+        if (!line) throw 0;
+        up[line.key] = 0; up[has ? has.key : b.dataset.to] = (has ? has.quantity : 0) + +b.dataset.q;
+        return fetch("/cart/update.js", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ updates: up }) });
+      }).then(function (r) { if (!r.ok) throw r; window.openGokwikSideCart(); })
+        .catch(function () { b.textContent = "Try again"; b.disabled = false; });
+    }
     function setPhoto(img, text) { var m = /Pack of (\d+)/.exec(text || ""), src = m && photos[m[1]]; if (img && src && img.src !== src) img.src = src; }
     function dress(root) {
       if (!root.querySelector("style[data-yqc]")) { var st = tplStyle.content.querySelector("style").cloneNode(true); st.setAttribute("data-yqc", ""); root.appendChild(st); }
@@ -87,6 +115,7 @@
         if (name && /inhaler/i.test(name.textContent)) setPhoto(tile.querySelector(".item .img img"), sel ? (sel.selectedOptions[0] || {}).textContent : tile.querySelector(".item").textContent);
         var swap = tile.querySelector(".swap-title");
         if (swap && /inhaler/i.test(swap.textContent)) setPhoto(tile.querySelector(".swap-thumb"), swap.textContent);
+        if (name && /inhaler/i.test(name.textContent)) offerPack(tile, sel);
       });
       /* the lotion offer as a product card instead of the app's tick box; gone once a lotion is in the bag */
       var offer = root.querySelector(".one-tick-upsell-container"), card = document.getElementById("yqc-lotion").content.firstElementChild;
@@ -98,6 +127,7 @@
       if (empty && !empty.querySelector(".yqc-packs")) empty.appendChild(tplPacks.content.cloneNode(true));
     }
     function addPack(e) {
+      var s = e.target.closest && e.target.closest(".yqc-swap button"); if (s) return swapPack(s);
       var b = e.target.closest && e.target.closest(".yqc-packs button, .yqc-lotion button"); if (!b) return;
       var label = b.textContent; b.disabled = true; b.textContent = "Adding";
       fetch({{ routes.cart_add_url | json }} + ".js", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: [{ id: +b.dataset.id, quantity: 1 }] }) })
@@ -107,7 +137,7 @@
     function watch(host) {
       var root = host.shadowRoot, due;
       new MutationObserver(function () { if (due) return; due = requestAnimationFrame(function () { due = 0; dress(root); }); }).observe(root, { childList: true, subtree: true, characterData: true });
-      root.addEventListener("click", addPack, true); dress(root);
+      root.addEventListener("click", addPack, true); root.addEventListener("change", function () { setTimeout(function () { dress(root); }, 50); }, true); dress(root);
     }
     (function find() {
       var host = document.querySelector("shadow-dom-container");
