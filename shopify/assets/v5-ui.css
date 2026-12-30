@@ -355,3 +355,10 @@ section.mood[id] { background: var(--c); color: var(--cream); scroll-margin-top:
 .scene.flat { background-image: none; } .scene .roll { position: relative; z-index: 1; }
 .scene.flat .nani { -webkit-mask-image: linear-gradient(transparent, #000 8%); mask-image: linear-gradient(transparent, #000 8%); }
 @media (max-width: 700px) { .scene .nani { aspect-ratio: 4/5; margin-top: -16vw; } }
+
+/* Floating Add to cart on laptops: a small card in the bottom right corner, once the main button is out of view */
+.sbar:not(.show) { visibility: hidden; transition: transform .25s ease, visibility 0s .25s; }
+@media (min-width: 961px) {
+  .sbar { display: flex; left: auto; right: 24px; bottom: 24px; width: 330px; gap: var(--s3); padding: var(--s2) var(--s2) var(--s2) var(--s4); border-radius: 16px; box-shadow: 0 0 0 1px rgba(8, 0, 11, .08), 0 10px 30px rgba(8, 0, 11, .18); transform: translateY(calc(100% + 32px)); }
+  .sbar.show { transform: none; } .sbar .chunk { flex: 0 0 auto; }
+}

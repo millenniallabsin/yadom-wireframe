@@ -159,7 +159,7 @@
   </div>
 </div>
 {%- endif -%}
-<div class="sbar" id="sbar"><div class="p"><span data-price-copy></span><small data-pack-name>{{ current.title | escape }}</small></div><button class="chunk line" type="submit" form="product-form">Add to cart</button></div>
+<div class="sbar" id="sbar"><div class="p"><span data-price-copy></span><small data-pack-name>{{ current.title | escape }}</small></div><button class="chunk red" type="submit" form="product-form">Add to cart</button></div>
 
 <script type="application/json" id="v5-variants">[{%- for v in product.variants -%}{"id":{{ v.id }},"title":{{ v.title | json }},"price":{{ v.price }},"compare":{{ v.compare_at_price | default: 0 }},"available":{{ v.available }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
 <script type="application/ld+json">{{ product | structured_data }}</script>
