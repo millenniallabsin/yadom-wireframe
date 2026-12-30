@@ -15,11 +15,11 @@
   .header-text { font-family: "Shoulders", Impact, sans-serif !important; font-weight: 900 !important; font-size: 24px !important; line-height: 1 !important; text-transform: uppercase; word-spacing: 0; color: #08000B !important; }
   .gk-empty-cart__title, .gk-empty-cart__section-title { font-family: "Shoulders", Impact, sans-serif !important; font-weight: 900 !important; font-size: 26px !important; line-height: 1.05 !important; text-transform: uppercase; word-spacing: 0; color: #08000B !important; }
   .gk-empty-cart__section-title { font-size: 22px !important; }
-  .gk-empty-cart__hero { padding: 22px 16px 4px !important; margin: 0 !important; min-height: 0 !important; flex: none !important; }
+  .gk-empty-cart__hero { padding: 18px 16px 0 !important; margin: 0 !important; min-height: 0 !important; flex: none !important; }
   .gk-empty-cart__hero-body { padding: 0 !important; margin: 0 auto !important; min-height: 0 !important; }
-  .gk-empty-cart__products { margin-top: 0 !important; padding-top: 16px !important; }
-  .gk-empty-cart { gap: 20px !important; }
-  .gk-empty-cart__products-list { display: none !important; }
+  .gk-empty-cart__products { margin-top: 0 !important; padding-top: 0 !important; }
+  .gk-empty-cart { gap: 16px !important; }
+  .gk-empty-cart__products-list, .gk-empty-cart__ctas { display: none !important; }
   .variant-selector select { padding-right: 22px !important; }
   @media (max-width: 385px) { .product-tile-wrapper .item .img, .product-tile-wrapper .item .img img { width: 60px !important; min-width: 0 !important; height: auto !important; } .variant-selector select.svelte-1w2jbpl, .variant-selector select { padding-left: 6px !important; padding-right: 16px !important; } }
   .variant-list, .variant-selector { width: auto !important; max-width: 100% !important; }
@@ -36,14 +36,14 @@
   .gokwik-checkout button, .gokwik-checkout button *, .gk-empty-cart__cta, .gk-empty-cart__cta * { color: #fff !important; }
   .yqc-save { margin: 2px 0 10px; font-size: 15px; line-height: 1.3; color: #046312; text-align: left; }
   .gk-coupon-toggle[data-yqc]::after { text-decoration: underline; font-weight: 400; color: #08000B; text-underline-offset: 3px; } .gk-coupon-toggle[data-yqc] svg { display: none; }
-  .yqc-free { margin: 6px 0 14px; font-size: 16px; color: #08000B; text-align: center; }
+  .yqc-free { margin: 6px 0 0; font-size: 16px; color: #08000B; text-align: center; }
   .yqc-offer { position: relative; display: grid; grid-template-columns: 76px 1fr auto; gap: 12px; align-items: center; margin: 10px; padding: 10px; background: #fff; box-shadow: inset 0 0 0 2px #FFD300; border-radius: 12px; text-align: left; overflow: hidden; }
   .yqc-offer img { width: 76px; height: 84px; object-fit: contain; border-radius: 8px; display: block; }
   .yqc-offer i { position: absolute; left: 0; top: 0; padding: 5px 9px 4px; background: #BB1B1B; color: #fff; font-style: normal; font-size: 15px; line-height: 1; border-radius: 12px 0 8px 0; }
   .yqc-offer b { display: block; font-size: 20px; line-height: 1.1; color: #08000B; } .yqc-offer small { display: block; font-size: 14px; line-height: 1.3; margin: 2px 0 4px; color: #08000B; }
   .yqc-offer span { font-size: 20px; color: #08000B; } .yqc-offer s, .yqc-packs s { font-size: 14px; color: rgba(8,0,11,.6); margin-left: 4px; }
   .yqc-offer button, .yqc-packs button { min-height: 44px; min-width: 68px; padding: 0 14px; border: 2px solid #BB1B1B; border-radius: 10px; background: #fff; color: #BB1B1B; font-size: 18px !important; cursor: pointer; } .yqc-offer button[disabled], .yqc-packs button[disabled], .yqc-more button[disabled] { opacity: .6; }
-  .yqc-more { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin: 0 10px; padding: 10px 10px 10px 12px; background: #F7F5F5; border-radius: 12px; text-align: left; }
+  .yqc-more { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin: 10px 10px 0; padding: 10px 10px 10px 12px; background: #F7F5F5; border-radius: 12px; text-align: left; }
   .yqc-more b { display: block; font-size: 18px; line-height: 1.1; color: #08000B; } .yqc-more small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.3; color: #08000B; }
   .yqc-more button { min-height: 44px; min-width: 68px; padding: 0 14px; border: 0; border-radius: 10px; background: #BB1B1B; color: #fff; font-size: 18px !important; cursor: pointer; }
   .yqc-packs + .yqc-h { margin-top: 22px; } .yqc-h { margin: 0 0 10px; font-size: 20px; line-height: 1.1; color: #08000B; text-align: left; } .yqc-h + .yqc-offer { margin: 0; }
@@ -72,7 +72,7 @@
   {%- endif -%}{%- endfor -%}
 </ul></template>
 {%- assign inhaler_v = inhaler.variants.first -%}
-<template id="yqc-lotion">{% if lotion_v.available %}<div class="yqc-offer" data-kind="lotion"><i>New</i><img src="{{ lotion.featured_image | image_url: width: 300 }}" alt="" width="76" height="84"><div><b>Magnesium Lotion</b><small>New from Yadom Life. Your evening wind-down.</small><span>{{ lotion_v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>{% if lotion_v.compare_at_price > lotion_v.price %}<s>{{ lotion_v.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</s>{% endif %}</div><button type="button" data-id="{{ lotion_v.id }}" aria-label="Add Magnesium Lotion, 250 ml">Add</button></div>{% endif %}</template>
+<template id="yqc-lotion">{% if lotion_v.available %}<div class="yqc-offer" data-kind="lotion"><i>New</i><img src="{{ lotion.featured_image | image_url: width: 300 }}" alt="" width="76" height="84"><div><b>Magnesium Lotion</b><small>New from Yadom Life. Your evening <nobr>wind-down.</nobr></small><span>{{ lotion_v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>{% if lotion_v.compare_at_price > lotion_v.price %}<s>{{ lotion_v.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</s>{% endif %}</div><button type="button" data-id="{{ lotion_v.id }}" aria-label="Add Magnesium Lotion, 250 ml">Add</button></div>{% endif %}</template>
 <template id="yqc-inhaler">{% if inhaler_v.available %}<div class="yqc-offer" data-kind="inhaler"><img src="{{ pic2 | default: inhaler.featured_image | image_url: width: 300 }}" alt="" width="76" height="84"><div><b>Herbal Inhaler</b><small>Pack of 2. Your daytime reset.</small><span>{{ inhaler_v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>{% if inhaler_v.compare_at_price > inhaler_v.price %}<s>{{ inhaler_v.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</s>{% endif %}</div><button type="button" data-id="{{ inhaler_v.id }}" aria-label="Add Herbal Inhaler, pack of 2">Add</button></div>{% endif %}</template>
 <script>
   (function () {
