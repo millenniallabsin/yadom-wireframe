@@ -2,6 +2,18 @@
 <style>shadow-dom-container { word-spacing: normal; letter-spacing: normal; }</style>
 <script>
   (function () {
+    /* While this theme is unpublished, show the cart draft made in the GoKwik app. The app ties that draft to the "Offer price preview" theme, so ask for it by that theme's number. Once this theme is live, the app sends no number and the live cart settings are used. */
+    var CART_DRAFT_THEME = "190511284277";
+    if (window.Shopify && Shopify.theme && Shopify.theme.role !== "main") {
+      var setHeader = XMLHttpRequest.prototype.setRequestHeader;
+      XMLHttpRequest.prototype.setRequestHeader = function (n, v) { return setHeader.call(this, n, /^x-gk-theme-id$/i.test(n) ? CART_DRAFT_THEME : v); };
+      var realFetch = window.fetch;
+      window.fetch = function (u, o) {
+        if (o && o.headers && !(o.headers instanceof Headers) && o.headers["x-gk-theme-id"]) o = Object.assign({}, o, { headers: Object.assign({}, o.headers, { "x-gk-theme-id": CART_DRAFT_THEME }) });
+        return realFetch.call(this, u, o);
+      };
+    }
+
     /* The app keeps its settings for the visit. A copy without "appearance" stops the drawer from drawing, so drop it and let the app fetch again. */
     try {
       Object.keys(sessionStorage).forEach(function (k) {
