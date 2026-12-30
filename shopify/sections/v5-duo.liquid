@@ -37,6 +37,12 @@
   {%- endfor -%}
 </section>
 <script>
+  /* the floating buttons step aside while a price or Add to cart is on screen */
+  if ("IntersectionObserver" in window) (function () {
+    var on = [], els = [].slice.call(document.querySelectorAll(".duo-price, .duo .chunk"));
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { on[els.indexOf(e.target)] = e.isIntersecting; }); document.body.classList.toggle("duo-on", on.some(Boolean)); });
+    els.forEach(function (el) { io.observe(el); });
+  })();
   document.getElementById("duo").addEventListener("click", function (e) {
     var b = e.target.closest("[data-duo]"); if (!b || b.getAttribute("aria-busy")) return;
     var label = b.textContent, msg = b.parentNode.querySelector(".duo-msg");
