@@ -29,6 +29,7 @@
   endif
   assign features = section.blocks | where: 'type', 'feature'
   assign whys = section.blocks | where: 'type', 'why'
+  assign pairs = section.blocks | where: 'type', 'pair'
   assign stats = section.blocks | where: 'type', 'stat'
   assign highlights = section.blocks | where: 'type', 'highlight'
   assign accs = section.blocks | where: 'type', 'accordion'
@@ -129,6 +130,7 @@
       <p class="note">{{ section.settings.note | escape }}</p>
       {%- if section.settings.offer_prices != blank -%}{% render 'ydm-offer-price', product: product, offer_lines: section.settings.offer_prices %}{%- endif -%}
 
+      {%- for block in pairs -%}{% render 'v5-pair', block: block %}{%- endfor -%}
       {%- if section.settings.icons_below -%}{{ icons }}{%- endif -%}
       {%- if whys.size > 0 -%}<div class="why"><h2>{{ section.settings.why_heading | escape }}</h2><ul>{%- for block in whys -%}<li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>{%- endfor -%}</ul></div>{%- endif -%}
 
@@ -433,6 +435,46 @@
           "id": "text",
           "label": "Text",
           "default": "<p>Text</p>"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "name": "Goes well with",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Goes well with"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "pack",
+          "label": "Pack to sell",
+          "info": "Part of the pack's name, such as Pack of 2."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo (square)"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag on the photo",
+          "info": "Leave empty for none."
+        },
+        {
+          "type": "text",
+          "id": "line",
+          "label": "Small line"
         }
       ]
     }

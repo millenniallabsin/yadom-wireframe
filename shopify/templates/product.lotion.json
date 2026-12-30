@@ -103,6 +103,16 @@
             "title": "Shipping & returns",
             "text": "<p>Shipping is free on every order, across India. We usually dispatch within 1 business day. Delivery takes 3 to 5 business days in metro cities and 5 to 8 elsewhere. Prepaid orders only, no COD.</p><p>We do not accept returns of opened or used products. If something arrives damaged, defective, wrong or missing, write to us within 7 days of delivery at care@yadom.life or on WhatsApp at +91 93194 03111. You can cancel any time before your order is dispatched.</p>"
           }
+        },
+        "pair": {
+          "type": "pair",
+          "settings": {
+            "heading": "Goes well with",
+            "product": "herbal-inhaler",
+            "pack": "Pack of 2",
+            "image": "shopify://shop_images/5_06f1e97d-3b54-40e9-8b04-22e1a86f460a.png",
+            "line": "Pack of 2. Your daytime reset."
+          }
         }
       },
       "block_order": [
@@ -120,7 +130,8 @@
         "accordion_16",
         "accordion_17",
         "accordion_18",
-        "accordion_19"
+        "accordion_19",
+        "pair"
       ],
       "settings": {
         "subline": "Lavender & Chamomile with Arnica Extract · 250 ml",

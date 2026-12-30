@@ -151,6 +151,17 @@
             "title": "Shipping & returns",
             "text": "<p>Shipping is free on every order, across India. We usually dispatch within 1 business day. Delivery takes 3 to 5 business days in metro cities and 5 to 8 elsewhere. Prepaid orders only, no COD.</p><p>We do not accept returns of opened or used products. If something arrives damaged, defective, wrong or missing, write to us within 7 days of delivery at care@yadom.life or on WhatsApp at +91 93194 03111. You can cancel any time before your order is dispatched.</p>"
           }
+        },
+        "pair": {
+          "type": "pair",
+          "settings": {
+            "heading": "Goes well with",
+            "product": "magnesium-body-lotion",
+            "pack": "250 ml",
+            "image": "shopify://shop_images/yadom-lotion-front-cream.jpg",
+            "tag": "New",
+            "line": "Just launched. Rub in, relax, unwind."
+          }
         }
       },
       "block_order": [
@@ -175,7 +186,8 @@
         "accordion_23",
         "accordion_24",
         "accordion_25",
-        "accordion_26"
+        "accordion_26",
+        "pair"
       ],
       "settings": {
         "lede": "A pocket-sized herbal aroma inhaler for quick, cooling resets.",

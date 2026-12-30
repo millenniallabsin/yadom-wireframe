@@ -1,0 +1,23 @@
+{%- comment -%} "Goes well with": the other product as a slim card under the buttons. assets/v5.js adds it to the cart. {%- endcomment -%}
+{%- liquid
+  assign p = block.settings.product
+  assign v = p.selected_or_first_available_variant
+  for x in p.variants
+    if block.settings.pack != blank and x.title contains block.settings.pack
+      assign v = x
+      break
+    endif
+  endfor
+  assign photo = block.settings.image | default: v.image | default: p.featured_image
+-%}
+{%- if p != blank and v.available -%}
+<aside class="pair" {{ block.shopify_attributes }}>
+  <h2>{{ block.settings.heading | escape }}</h2>
+  <div class="pair-card">
+    <a class="pair-pic" href="{{ v.url }}" tabindex="-1" aria-hidden="true"><img data-src="{{ photo | image_url: width: 200 }}" alt="" width="200" height="200" loading="lazy">{%- if block.settings.tag != blank -%}<span>{{ block.settings.tag | escape }}</span>{%- endif -%}</a>
+    <div><h3><a href="{{ v.url }}">{% render 'v5-name', title: p.title %}</a></h3><p>{{ block.settings.line | escape }}</p><b>{% render 'v5-inr', cents: v.price %}</b>{%- if v.compare_at_price > v.price -%}<s>{% render 'v5-inr', cents: v.compare_at_price %}</s>{%- endif -%}</div>
+    <button class="chunk line" type="button" data-duo="{{ v.id }}" aria-label="Add to cart: {% render 'v5-name', title: p.title %}">Add</button>
+  </div>
+  <small class="duo-msg" role="alert"></small>
+</aside>
+{%- endif -%}

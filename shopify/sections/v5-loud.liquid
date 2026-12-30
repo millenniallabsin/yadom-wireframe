@@ -2,7 +2,7 @@
 {%- for block in section.blocks -%}{%- if block.type == 'photo' and block.settings.photo != blank -%}{%- assign photos = photos | plus: 1 -%}{%- elsif block.type == 'product' and block.settings.product != blank -%}{%- assign cards = cards | plus: 1 -%}{%- endif -%}{%- endfor -%}
 <section class="loud{% if photos == 0 and cards == 0 %} still{% endif %}{% if cards > 0 %} has-cards{% endif %}" id="loud" aria-labelledby="loud-title">
   <div class="lstage"><div class="pin">
-    <div class="txt"><h2 id="loud-title"><span class="small">{{ section.settings.small | escape }}</span> <span>{{ section.settings.line_1 | escape }}</span> <span>{{ section.settings.line_2 | escape }}</span></h2></div>
+    <div class="txt"><h2 id="loud-title"><span class="small">{%- if cards > 0 and section.settings.small_after != blank -%}<span class="swap"><span>{{ section.settings.small | escape }}</span><span aria-hidden="true">{{ section.settings.small_after | escape }}</span></span>{%- else -%}{{ section.settings.small | escape }}{%- endif -%}</span> <span>{{ section.settings.line_1 | escape }}</span> <span>{{ section.settings.line_2 | escape }}</span></h2></div>
     {%- if photos > 0 -%}
       <div id="flies">
         {%- for block in section.blocks -%}
@@ -14,7 +14,7 @@
   {%- if cards > 0 -%}
     <div class="lcards">
       {%- for block in section.blocks -%}
-        {%- if block.type == 'product' and block.settings.product != blank -%}<div class="lslot" {{ block.shopify_attributes }}>{% render 'v5-duo-card', block: block %}</div>{%- endif -%}
+        {%- if block.type == 'product' and block.settings.product != blank -%}<div class="lslot" style="--c:var(--{{ block.settings.look }})" {{ block.shopify_attributes }}>{% render 'v5-duo-card', block: block %}</div>{%- endif -%}
       {%- endfor -%}
     </div>
   {%- endif -%}
@@ -29,6 +29,12 @@
       "id": "small",
       "label": "Small line",
       "default": "Made for"
+    },
+    {
+      "type": "text",
+      "id": "small_after",
+      "label": "Small line once the products come in",
+      "default": "Shop for"
     },
     {
       "type": "text",
@@ -88,6 +94,22 @@
           "id": "size",
           "label": "Words beside the price",
           "default": "Pack of 4"
+        },
+        {
+          "type": "select",
+          "id": "look",
+          "label": "Border",
+          "options": [
+            {
+              "value": "green",
+              "label": "Green"
+            },
+            {
+              "value": "maroon",
+              "label": "Maroon"
+            }
+          ],
+          "default": "green"
         }
       ]
     }

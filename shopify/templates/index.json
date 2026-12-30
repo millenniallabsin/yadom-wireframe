@@ -32,7 +32,8 @@
       "settings": {
         "small": "Made for",
         "line_1": "every mood",
-        "line_2": "of your day"
+        "line_2": "of your day",
+        "small_after": "Shop for"
       },
       "blocks": {
         "photo_1": {
@@ -66,7 +67,8 @@
             "pack": "Pack of 4",
             "image": "shopify://shop_images/yadom-inhaler-pack-of-4-cream.jpg",
             "line": "A pocket-sized herbal aroma inhaler for quick, cooling resets.",
-            "size": "Pack of 4"
+            "size": "Pack of 4",
+            "look": "green"
           }
         },
         "card_lotion": {
@@ -76,7 +78,8 @@
             "pack": "250 ml",
             "image": "shopify://shop_images/yadom-lotion-front-cream.jpg",
             "line": "A rich magnesium lotion for your sleep routine.",
-            "size": "250 ml"
+            "size": "250 ml",
+            "look": "maroon"
           }
         }
       },

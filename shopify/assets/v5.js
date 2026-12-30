@@ -104,6 +104,17 @@
     late.forEach(function (el) { if (el.closest("[hidden], #thumbs")) bring(el); else near.observe(el); });
   });
 
+  /* small product cards (home page, "Goes well with"): one tap adds it and opens the cart */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-duo]"); if (!b || b.getAttribute("aria-busy")) return;
+    var label = b.textContent, msg = b.closest(".duo-card, .pair").querySelector(".duo-msg");
+    b.setAttribute("aria-busy", "true"); b.textContent = "Adding..."; msg.textContent = "";
+    fetch("/cart/add.js", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ items: [{ id: +b.dataset.duo, quantity: 1 }] }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.description || j.message); }); })
+      .then(function () { Yadom.toast("Added to your bag", "/cart"); return Yadom.refreshBadge(); })
+      .catch(function (err) { msg.textContent = err.message || "That didn't work. Please try again."; })
+      .then(function () { b.removeAttribute("aria-busy"); b.textContent = label; });
+  });
   /* customer videos: start loading well before they are on screen, play only while on screen */
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var tiles = $$(".vtile video");
