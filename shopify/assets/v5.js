@@ -97,11 +97,11 @@
     el.src = el.dataset.src;
   }
   afterFirst(function () {
-    var late = $$("img[data-src], [data-near]");
+    var late = $$("img[data-src], [data-near]").filter(function (el) { return !el.closest("[class*=jdgm]"); });
     if (!("IntersectionObserver" in window)) { late.forEach(bring); return; }
     var near = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { near.unobserve(e.target); bring(e.target); } }); }, { rootMargin: "1200px 600px" });
-    /* hidden pack photos have no place on the page yet, so they come right after the first picture */
-    late.forEach(function (el) { if (el.closest("[hidden]")) bring(el); else near.observe(el); });
+    /* gallery thumbnails come right after the first picture, also the ones scrolled out of the row */
+    late.forEach(function (el) { if (el.closest("[hidden], #thumbs")) bring(el); else near.observe(el); });
   });
 
   /* customer videos: start loading well before they are on screen, play only while on screen */
