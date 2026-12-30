@@ -375,3 +375,11 @@ section.mood[id] { background: var(--c); color: var(--cream); scroll-margin-top:
 .spt { display: grid; gap: 4px; padding: var(--s3) var(--s4) var(--s4); font-size: var(--t2); line-height: 1.3; } .spt b { word-spacing: 0; font-family: var(--head); font-weight: 900; font-size: var(--t6, 40px); line-height: 1; text-transform: uppercase; color: var(--yellow); }
 @media (min-width: 961px) { .shopfab { right: 24px; bottom: 24px; } }
 @media (max-height: 640px) and (min-width: 700px) { .spc img { aspect-ratio: 4/3; } }
+
+/* Footer on laptops: even gaps between columns, every heading on one line, icons under the sign-up */
+@media (min-width: 961px) {
+  .fpanel { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .fcols { display: flex; justify-content: space-between; gap: 40px; } .fcols h4, .fright h4 { font-size: var(--t4); line-height: 1.05; margin: 0 0 var(--s4); } .fcols ul { gap: 10px; } .fcols a { line-height: 1.4; }
+  .fright { gap: 0; } .fright p { margin: 0 0 var(--s4); font-size: var(--t2); line-height: 1.4; } .fright .socials { order: 5; margin-top: var(--s2); }
+}
+@media (min-width: 1160px) { .fpanel { grid-template-columns: minmax(0, 1fr) 310px; gap: 48px 64px; } }
