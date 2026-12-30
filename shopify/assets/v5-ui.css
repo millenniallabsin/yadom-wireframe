@@ -407,3 +407,6 @@ section.mood[id] { background: var(--c); color: var(--cream); scroll-margin-top:
   .duo-rate { left: var(--s3); top: calc(var(--pic) - 44px); height: 32px; font-size: var(--t2); }
   .duo-txt { padding: var(--s4) var(--s5) var(--s5); } .duo h3 { font-size: var(--t5); } .duo-txt p { font-size: var(--t2); } .duo-price b { font-size: 32px; } .duo-price span { font-size: var(--t2); } .duo .chunk { margin-top: var(--s1); }
 }
+
+/* product page without a description: a hairline with the same air above and below it */
+.info > .rule { width: 100%; height: 0; border: 0; border-top: var(--hair); }

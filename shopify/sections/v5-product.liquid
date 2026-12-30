@@ -75,7 +75,7 @@
       <h1>{{ product.title | escape }}</h1>
       {%- if section.settings.subline != blank -%}<p class="subl">{{ section.settings.subline | escape }}</p>{%- endif -%}
       <div class="proof">{% render 'v5-stars', product: product %}{%- if section.settings.sold != blank -%}<span class="sold">{{ section.settings.sold | escape }}</span>{%- endif -%}</div>
-      <p class="lede">{{ section.settings.lede | escape }}</p>
+      {%- if section.settings.lede != blank -%}<p class="lede">{{ section.settings.lede | escape }}</p>{%- else -%}<hr class="rule">{%- endif -%}
       {%- capture icons -%}{%- if features.size > 0 -%}<ul class="feats{% if features.size > 4 %} six{% endif %}">{%- for block in features -%}<li {{ block.shopify_attributes }}>{% render 'v5-icon', name: block.settings.icon %}{{ block.settings.label | escape }}</li>{%- endfor -%}</ul>{%- endif -%}{%- endcapture -%}
       {%- unless section.settings.icons_below -%}{{ icons }}{%- endunless -%}
       <div class="pricebox" id="product-price"><span class="now" data-price>{% render 'v5-inr', cents: current.price %}</span><s data-compare{% unless current.compare_at_price > current.price %} hidden{% endunless %}>{% render 'v5-inr', cents: current.compare_at_price %}</s><span data-badge hidden></span><span class="save" data-save{% unless current.compare_at_price > current.price %} hidden{% endunless %}>Save {% assign save = current.compare_at_price | default: current.price | minus: current.price %}{% render 'v5-inr', cents: save %}</span></div>
