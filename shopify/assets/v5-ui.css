@@ -413,12 +413,12 @@ section.mood[id] { background: var(--c); color: var(--cream); scroll-margin-top:
 .lcards .duo-card { border: 4px solid var(--c); box-shadow: 0 10px 24px rgba(8, 0, 11, .2); will-change: transform; } .lcards .lslot:nth-child(1) .duo-card { transform: rotate(-3deg); } .lcards .lslot:nth-child(2) .duo-card { transform: rotate(3deg); }
 .loud.calm #flies { display: none; }
 @media (max-width: 960px) {
-  .loud.has-cards { height: auto; } .has-cards .lstage { height: 205vh; } .has-cards.calm .lstage { height: auto; }
+  .loud.has-cards { height: auto; } .has-cards .lstage { height: 170vh; } .has-cards.calm .lstage { height: auto; }
   .lcards { position: relative; z-index: 3; display: grid; gap: 36px; margin-top: -14svh; padding: 0 26px 56px; overflow-x: clip; } .lslot { display: grid; justify-items: center; }
   .has-cards.calm .pin { position: static; height: auto; padding: var(--s7) var(--gut); } .has-cards.calm .lcards { margin-top: 0; }
 }
 @media (min-width: 961px) {
-  .loud.has-cards { height: 345vh; } .loud.has-cards.calm { height: 100vh; } .has-cards .lstage { display: contents; }
+  .loud.has-cards { height: 220vh; } .loud.has-cards.calm { height: 100vh; } .has-cards .lstage { display: contents; }
   .lcards { --w: min(320px, 25vw); --half: min(20.8vw, 305px); position: sticky; z-index: 3; top: 0; height: 100vh; height: 100svh; margin-top: -100vh; margin-top: -100svh; padding: var(--bar) calc((50% - var(--half) - var(--w)) / 2) 0; display: flex; justify-content: space-between; align-items: center; overflow: clip; pointer-events: none; }
   .lslot { width: var(--w); } .lcards .duo-card { --pic: clamp(180px, 100svh - var(--bar) - 340px, 330px); pointer-events: auto; }
   .lcards .duo-card h3 { font-size: clamp(22px, 2.2vw, 28px); } .lcards .duo-txt { padding: var(--s4); }

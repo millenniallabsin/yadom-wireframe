@@ -69,8 +69,9 @@
     var r = loud.getBoundingClientRect(), vh = window.innerHeight, vw = window.innerWidth;
     if (r.top < vh * 2) bringCards();
     if (r.bottom < 0 || r.top > vh) return;
-    var run = slots.length ? vh * (narrow ? .9 : 1.25) : stage.offsetHeight - vh;
-    var p = Math.min(1, Math.max(0, -r.top / run));
+    /* with cards, the photos set off a little before the section is held, so it is over sooner */
+    var early = slots.length ? vh * .35 : 0, run = slots.length ? vh * (narrow ? .95 : 1) : stage.offsetHeight - vh;
+    var p = Math.min(1, Math.max(0, (early - r.top) / run));
     flies.forEach(function (el, i) { var f = PATH[i]; el.style.transform = "translate3d(" + (f[0] + (f[1] - f[0]) * p) / 100 * vw + "px," + f[2] / 100 * vh + "px,0) rotate(" + (f[3] + (f[4] - f[3]) * p) + "deg)"; });
     /* the last photo is out: "Made for" becomes "Shop for" */
     if (!reduce) loud.classList.toggle("to-shop", p > .96);
@@ -78,11 +79,11 @@
       if (reduce) return slide(s, i, 1);
       if (narrow) return slide(s, i, (vh * .95 - s.getBoundingClientRect().top) / (vh * .42));
       /* the right card leads and the left one follows, so they never cross */
-      slide(s, i, (-r.top / vh - 1.12 - (slots.length - 1 - i) * .22) / .6);
+      slide(s, i, (-r.top / vh - .55 - (slots.length - 1 - i) * .12) / .38);
     });
   }
   slots.forEach(function (s) {
-    s.addEventListener("focusin", function () { if (!narrow && !reduce && -loud.getBoundingClientRect().top < window.innerHeight * 2) window.scrollTo(0, window.scrollY + loud.getBoundingClientRect().top + window.innerHeight * 2.05); });
+    s.addEventListener("focusin", function () { if (!narrow && !reduce && -loud.getBoundingClientRect().top < window.innerHeight * 1.05) window.scrollTo(0, window.scrollY + loud.getBoundingClientRect().top + window.innerHeight * 1.1); });
   });
 
   /* the floating buttons step aside while a price or button is on screen */
