@@ -301,6 +301,40 @@
         "button": "Shop",
         "heading": "What do you need today?"
       }
+    },
+    "duo": {
+      "type": "v5-duo",
+      "blocks": {
+        "inhaler": {
+          "type": "product",
+          "settings": {
+            "product": "herbal-inhaler",
+            "pack": "Pack of 4",
+            "image": "shopify://shop_images/yadom-inhaler-pack-of-4-cream.jpg",
+            "line": "A pocket-sized herbal aroma inhaler for quick, cooling resets.",
+            "size": "Pack of 4",
+            "look": "green"
+          }
+        },
+        "lotion": {
+          "type": "product",
+          "settings": {
+            "product": "magnesium-body-lotion",
+            "pack": "250 ml",
+            "image": "shopify://shop_images/yadom-lotion-front-cream.jpg",
+            "line": "A rich magnesium lotion for your sleep routine.",
+            "size": "250 ml",
+            "look": "red"
+          }
+        }
+      },
+      "block_order": [
+        "inhaler",
+        "lotion"
+      ],
+      "settings": {
+        "label": "Shop our two products"
+      }
     }
   },
   "order": [
@@ -314,6 +348,7 @@
     "moods",
     "strip_2",
     "loud",
+    "duo",
     "trail",
     "strip_3",
     "game",

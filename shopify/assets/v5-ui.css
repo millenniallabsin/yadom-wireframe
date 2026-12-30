@@ -386,3 +386,22 @@ section.mood[id] { background: var(--c); color: var(--cream); scroll-margin-top:
 
 /* The paper picture of the founders section loads when someone gets near it */
 .story-grid.near::before { background: url("v5-letter-sheet.webp") 0 0 / 100% 100%; }
+
+/* two products side by side on the home page: inhaler on green, lotion on red, the same card on both */
+.duo { display: grid; grid-template-columns: 1fr 1fr; }
+.duo-half { background: var(--c); padding: var(--s6) var(--s3); display: grid; justify-items: center; }
+.duo-card { position: relative; width: 100%; max-width: 400px; display: flex; flex-direction: column; border-radius: var(--r); overflow: hidden; background: var(--white); color: var(--ink); }
+.duo-pic { position: relative; display: block; aspect-ratio: 1; background: #F4E9CE; } .duo-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.duo-card { --pic: calc(50vw - var(--s3) * 2); }
+.duo-rate { position: absolute; left: var(--s2); top: calc(var(--pic) - 36px); display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border-radius: 999px; background: var(--white); font-size: var(--t1); font-weight: 700; line-height: 1; }
+.duo-rate svg { width: 14px; height: 14px; color: var(--yellow); } .duo-rate i { width: 1px; height: 12px; background: rgba(8, 0, 11, .3); }
+.duo-txt { flex: 1; display: flex; flex-direction: column; gap: var(--s2); padding: var(--s3); }
+.duo h3 { margin: 0; font-size: var(--t4); line-height: 1.05; } .duo h3 a { color: inherit; text-decoration: none; }
+.duo-txt p { margin: 0; font-size: var(--t1); line-height: 1.45; }
+.duo-price { margin-top: auto; padding-top: var(--s1); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); } .duo-price b { font-family: var(--head); font-weight: 900; font-size: var(--t5); line-height: 1.1; word-spacing: 0; } .duo-price span { font-size: var(--t1); }
+.duo .chunk { width: 100%; justify-content: center; padding: 0 var(--s2); } .duo-msg { color: var(--red); font-size: var(--t1); } .duo-msg:empty { display: none; }
+@media (min-width: 961px) {
+  .duo-half { padding: 64px var(--s5); } .duo-card { --pic: min(400px, 50vw - var(--s5) * 2); }
+  .duo-rate { left: var(--s3); top: calc(var(--pic) - 44px); height: 32px; font-size: var(--t2); }
+  .duo-txt { padding: var(--s4) var(--s5) var(--s5); } .duo h3 { font-size: var(--t5); } .duo-txt p { font-size: var(--t2); } .duo-price b { font-size: 32px; } .duo-price span { font-size: var(--t2); } .duo .chunk { margin-top: var(--s1); }
+}

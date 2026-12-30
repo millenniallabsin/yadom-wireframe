@@ -27,13 +27,13 @@
     block.forEach(function (el, i) { inView[i] = i === 0; el.dataset.fab = i; });
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { inView[e.target.dataset.fab] = e.isIntersecting; }); paint(); }, { rootMargin: "-35% 0px -20% 0px" });
     block.forEach(function (el) { io.observe(el); });
-    /* on phones it steps aside while a mood section's own Shop button is on screen */
+    /* on phones it steps aside while a mood section's Shop button or a product card's Add to cart is on screen */
     if (matchMedia("(max-width: 960px)").matches) {
       var own = [], near = new IntersectionObserver(function (es) {
         es.forEach(function (e) { own[btns.indexOf(e.target)] = e.isIntersecting; });
         inView.own = own.some(Boolean); paint();
       });
-      var btns = [].slice.call(document.querySelectorAll(".mood .chunk"));
+      var btns = [].slice.call(document.querySelectorAll(".mood .chunk, .duo .chunk"));
       btns.forEach(function (el) { near.observe(el); });
     }
   })();
