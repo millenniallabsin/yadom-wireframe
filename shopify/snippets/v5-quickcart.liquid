@@ -2,21 +2,35 @@
 <style>shadow-dom-container { word-spacing: normal; letter-spacing: normal; }</style>
 <script>
   (function () {
+    /* The app keeps its settings for the visit. A copy without "appearance" stops the drawer from drawing, so drop it and let the app fetch again. */
+    try {
+      Object.keys(sessionStorage).forEach(function (k) {
+        if (k.indexOf("kwik-cart-request-data") !== 0) return;
+        var c = null; try { c = JSON.parse(sessionStorage.getItem(k)); } catch (e) {}
+        if (!c || !c.appearance) { sessionStorage.removeItem(k); sessionStorage.removeItem(k.replace("request-data", "config-last-fetched")); }
+      });
+    } catch (e) {}
+
     function ready() { return window.kwikCartActive === true && typeof window.openGokwikSideCart === "function"; }
+    function drawn() { var h = document.querySelector("shadow-dom-container"); return !!(h && h.shadowRoot && h.shadowRoot.querySelector(":not(style)")); }
+    function openCart() {
+      window.openGokwikSideCart();
+      setTimeout(function () { if (!drawn()) location.href = {{ routes.cart_url | json }}; }, 2500);
+    }
 
     /* every link to the bag opens the drawer */
     document.addEventListener("click", function (e) {
       if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var a = e.target.closest && e.target.closest("a[href]");
       if (!a || a.origin !== location.origin || a.pathname !== {{ routes.cart_url | json }} || !ready()) return;
-      e.preventDefault(); window.openGokwikSideCart();
+      e.preventDefault(); openCart();
     });
 
     document.addEventListener("DOMContentLoaded", function () {
       var Y = window.Yadom; if (!Y) return;
       /* "Added to your bag" becomes the drawer */
       var toast = Y.toast;
-      Y.toast = function (msg, link) { if (link === "/cart" && ready()) window.openGokwikSideCart(); else toast.call(Y, msg, link); };
+      Y.toast = function (msg, link) { if (link === "/cart" && ready()) openCart(); else toast.call(Y, msg, link); };
       /* keep the number on the bag icon right when the drawer changes the cart */
       if (!window.PerformanceObserver) return;
       var t;
