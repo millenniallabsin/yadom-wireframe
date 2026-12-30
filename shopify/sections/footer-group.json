@@ -49,9 +49,43 @@
         "crew_label": "Join the loud crew!",
         "address": "<p>Yadom Life is a subsidiary of Vamayra Global Private Limited. 9th Floor, ALT F, Sector-62, Noida - 201309</p><p><a href=\"mailto:care@yadom.life\">care@yadom.life</a> · WhatsApp <a href=\"https://wa.me/919319403111\">+91 93194 03111</a></p>"
       }
+    },
+    "shop_pop": {
+      "type": "v5-shop-pop",
+      "blocks": {
+        "reset": {
+          "type": "choice",
+          "settings": {
+            "question": "Feeling foggy?",
+            "title": "Reset",
+            "name": "Herbal Inhaler",
+            "product": "herbal-inhaler",
+            "look": "green"
+          }
+        },
+        "relax": {
+          "type": "choice",
+          "settings": {
+            "question": "Feeling wired?",
+            "title": "Relax",
+            "name": "Magnesium Lotion",
+            "product": "magnesium-body-lotion",
+            "look": "maroon"
+          }
+        }
+      },
+      "block_order": [
+        "reset",
+        "relax"
+      ],
+      "settings": {
+        "button": "Shop",
+        "heading": "What do you need today?"
+      }
     }
   },
   "order": [
-    "footer"
+    "footer",
+    "shop_pop"
   ]
 }

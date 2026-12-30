@@ -1,5 +1,7 @@
-{%- comment -%} Floating Shop button: asks how you want to feel, then leads to that product page. It stays away from the opening video and the game. {%- endcomment -%}
+{%- comment -%} Shop popup: asks how you want to feel, then leads to that product page. Every Shop button that points to #shop opens it, on every page. The floating button is on the home page only; it stays away from the opening video and the game. {%- endcomment -%}
+{%- if template.name == 'index' and template.suffix == blank -%}
 <button class="shopfab" id="shopfab" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8h14l1 13H4z"/><path d="M8.500 11V7a3.500 3.500 0 0 1 7 0v4"/></svg>{{ section.settings.button | escape }}</button>
+{%- endif -%}
 <dialog class="shoppop" id="shoppop" aria-labelledby="shoppop-title">
   <button class="spx" type="button" aria-label="Close">✕</button>
   <h2 id="shoppop-title">{{ section.settings.heading | escape }}</h2>
@@ -18,9 +20,16 @@
 <script>
   (function () {
     var fab = document.getElementById("shopfab"), pop = document.getElementById("shoppop");
-    fab.addEventListener("click", function () { pop.showModal(); });
+    if (!pop.showModal) return;
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!e.target.closest('#shopfab, a[href$="#shop"]')) return;
+      e.preventDefault();
+      if (!pop.open) pop.showModal();
+    });
     pop.addEventListener("click", function (e) { if (e.target === pop || e.target.closest(".spx")) pop.close(); });
     window.addEventListener("pageshow", function () { if (pop.open) pop.close(); });
+    if (!fab) return;
     var inView = {}, block = [document.querySelector(".hero"), document.getElementById("sun-game")].filter(Boolean);
     function paint() { fab.classList.toggle("show", !inView.own && !block.some(function (el, i) { return inView[i]; })); }
     if (!("IntersectionObserver" in window)) return fab.classList.add("show");
@@ -41,7 +50,7 @@
 
 {% schema %}
 {
-  "name": "Floating Shop button",
+  "name": "Shop popup",
   "settings": [
     { "type": "text", "id": "button", "label": "Button", "default": "Shop" },
     { "type": "text", "id": "heading", "label": "Popup heading", "default": "What do you need today?" }
