@@ -1,0 +1,29 @@
+{%- comment -%} Connects the site to the GoKwik Quick Cart drawer. If the drawer is off or fails to load, links go to the bag page as before. {%- endcomment -%}
+<style>shadow-dom-container { word-spacing: normal; letter-spacing: normal; }</style>
+<script>
+  (function () {
+    function ready() { return window.kwikCartActive === true && typeof window.openGokwikSideCart === "function"; }
+
+    /* every link to the bag opens the drawer */
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || a.origin !== location.origin || a.pathname !== {{ routes.cart_url | json }} || !ready()) return;
+      e.preventDefault(); window.openGokwikSideCart();
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+      var Y = window.Yadom; if (!Y) return;
+      /* "Added to your bag" becomes the drawer */
+      var toast = Y.toast;
+      Y.toast = function (msg, link) { if (link === "/cart" && ready()) window.openGokwikSideCart(); else toast.call(Y, msg, link); };
+      /* keep the number on the bag icon right when the drawer changes the cart */
+      if (!window.PerformanceObserver) return;
+      var t;
+      new PerformanceObserver(function (list) {
+        if (!list.getEntries().some(function (r) { return /\/cart\/(add|change|update|clear)/.test(r.name); })) return;
+        clearTimeout(t); t = setTimeout(Y.refreshBadge, 150);
+      }).observe({ type: "resource", buffered: false });
+    });
+  })();
+</script>
