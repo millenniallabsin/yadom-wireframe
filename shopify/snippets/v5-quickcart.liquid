@@ -150,7 +150,11 @@
     function drawn() { var h = document.querySelector("shadow-dom-container"); return !!(h && h.shadowRoot && h.shadowRoot.querySelector(":not(style)")); }
     function openCart() {
       window.openGokwikSideCart();
-      setTimeout(function () { if (!drawn()) location.href = {{ routes.cart_url | json }}; }, 2500);
+      /* the bag page only if the drawer never showed; closing it quickly is fine */
+      var n = 0, seen = setInterval(function () {
+        if (drawn()) clearInterval(seen);
+        else if (++n > 30) { clearInterval(seen); location.href = {{ routes.cart_url | json }}; }
+      }, 100);
     }
 
     /* every link to the bag opens the drawer */
