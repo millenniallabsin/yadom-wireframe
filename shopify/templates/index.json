@@ -65,8 +65,7 @@
         "photo_2",
         "photo_3",
         "photo_4"
-      ],
-      "disabled": true
+      ]
     },
     "launch_banner": {
       "type": "v5-banner",
