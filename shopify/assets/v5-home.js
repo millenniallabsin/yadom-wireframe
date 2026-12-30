@@ -54,7 +54,7 @@
   flies.forEach(function (el, i) { el.style.setProperty("--w", "clamp(130px," + PATH[i][5] + "vw,250px)"); });
   /* then the two product cards slide in the same way and stay, a little tilted. Laptops: beside the heading while the section is held. Phones: one under the other below it */
   var slots = $$("#loud .lslot"), stage = $("#loud .lstage"), TILT = narrow ? [-2.5, 2.5] : [-4, 3.5], brought = false;
-  if (loud && reduce) loud.classList.add("calm", "shop");
+  if (loud && reduce) loud.classList.add("calm", "to-shop");
   function bringCards() {
     if (brought) return; brought = true;
     $$("img[data-src]", loud).forEach(function (im) { if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src; });
@@ -73,7 +73,7 @@
     var p = Math.min(1, Math.max(0, -r.top / run));
     flies.forEach(function (el, i) { var f = PATH[i]; el.style.transform = "translate3d(" + (f[0] + (f[1] - f[0]) * p) / 100 * vw + "px," + f[2] / 100 * vh + "px,0) rotate(" + (f[3] + (f[4] - f[3]) * p) + "deg)"; });
     /* the last photo is out: "Made for" becomes "Shop for" */
-    if (!reduce) loud.classList.toggle("shop", p > .96);
+    if (!reduce) loud.classList.toggle("to-shop", p > .96);
     slots.forEach(function (s, i) {
       if (reduce) return slide(s, i, 1);
       if (narrow) return slide(s, i, (vh * .95 - s.getBoundingClientRect().top) / (vh * .42));
