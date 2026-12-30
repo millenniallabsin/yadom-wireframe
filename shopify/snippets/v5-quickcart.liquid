@@ -31,9 +31,12 @@
   [data-yqc][data-yqc][data-yqc] { font-size: 0 !important; } [data-yqc]::after { content: attr(data-yqc); font-size: var(--fs, 16px); }
   .header-text { --fs: 24px; } .gk-empty-cart__title { --fs: 28px; } .gk-empty-cart__section-title { --fs: 20px; } .sidecart-product-title, .final-price { --fs: 20px; } .estimated-total { --fs: 24px; } .estimated-total-container > span { --fs: 28px; }
   .compare-at-price { --fs: 14px; text-decoration: none !important; } .compare-at-price::after { text-decoration: line-through; color: rgba(8,0,11,.6); }
-  /* one price and one MRP per product; the saving is said once, by the total */
-  .product-tile-wrapper .discount-percentage, .total-amount .discount-percentage, .total-amount strike, .estimated-total-section svg, .product-swap-strip, .one-tick-upsell-container, .gk-empty-cart__banner { display: none !important; }
+  /* one price and one MRP per product, with the saving as a green tag */
+  .total-amount .discount-percentage, .total-amount strike, .estimated-total-section svg, .product-swap-strip, .one-tick-upsell-container, .gk-empty-cart__banner { display: none !important; }
   .gokwik-checkout button, .gokwik-checkout button *, .gk-empty-cart__cta, .gk-empty-cart__cta * { color: #fff !important; }
+  /* savings in a solid green tag, the only green in the bag */
+  .yqc-offer em, .yqc-packs em, .yqc-save em, .product-tile-wrapper .discount-percentage[data-yqc]::after { display: inline-block; padding: 4px 7px 3px; border-radius: 6px; background: #06911B; color: #fff; font: 900 15px/1 "Shoulders", Impact, sans-serif; letter-spacing: .02em; word-spacing: 0; text-transform: uppercase; white-space: nowrap; }
+  .yqc-offer em, .yqc-packs em { margin-left: 7px; vertical-align: 2px; } .yqc-save em { font-size: 17px; margin-right: 8px; } .product-tile-wrapper .discount-percentage { line-height: 1 !important; }
   .yqc-save { margin: 2px 0 10px; font-size: 15px; line-height: 1.3; color: #046312; text-align: left; }
   .gk-coupon-toggle[data-yqc]::after { text-decoration: underline; font-weight: 400; color: #08000B; text-underline-offset: 3px; } .gk-coupon-toggle[data-yqc] svg { display: none; }
   .yqc-free { margin: 6px 0 4px; font-size: 16px; color: #08000B; text-align: center; }
@@ -68,12 +71,12 @@
     endif
     assign size = v.title | split: 'Pack of ' | last
   -%}
-  <li><img src="{{ pic | image_url: width: 240 }}" alt="" width="68" height="68" data-size="{{ size | escape }}" data-id="{{ v.id }}" data-price="{{ v.price }}" data-was="{{ v.compare_at_price }}"><div><b>Pack of {{ size | escape }}</b><span>{{ v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</s>{% endif %}</div><button type="button" data-id="{{ v.id }}" aria-label="Add pack of {{ size | escape }}">Add</button></li>
+  <li><img src="{{ pic | image_url: width: 240 }}" alt="" width="68" height="68" data-size="{{ size | escape }}" data-id="{{ v.id }}" data-price="{{ v.price }}" data-was="{{ v.compare_at_price }}"><div><b>Pack of {{ size | escape }}</b><span>{{ v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</s><em>{{ v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round }}% off</em>{% endif %}</div><button type="button" data-id="{{ v.id }}" aria-label="Add pack of {{ size | escape }}">Add</button></li>
   {%- endif -%}{%- endfor -%}
 </ul></template>
 {%- assign inhaler_v = inhaler.variants.first -%}
-<template id="yqc-lotion">{% if lotion_v.available %}<div class="yqc-offer" data-kind="lotion"><i>New</i><img src="{{ lotion.featured_image | image_url: width: 300 }}" alt="" width="76" height="84"><div><b>Magnesium Lotion</b><small>New from Yadom Life. Your evening <nobr>wind-down.</nobr></small><span>{{ lotion_v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>{% if lotion_v.compare_at_price > lotion_v.price %}<s>{{ lotion_v.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</s>{% endif %}</div><button type="button" data-id="{{ lotion_v.id }}" aria-label="Add Magnesium Lotion, 250 ml">Add</button></div>{% endif %}</template>
-<template id="yqc-inhaler">{% if inhaler_v.available %}<div class="yqc-offer" data-kind="inhaler"><img src="{{ pic2 | default: inhaler.featured_image | image_url: width: 300 }}" alt="" width="76" height="84"><div><b>Herbal Inhaler</b><small>Pack of 2. Your daytime reset.</small><span>{{ inhaler_v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>{% if inhaler_v.compare_at_price > inhaler_v.price %}<s>{{ inhaler_v.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</s>{% endif %}</div><button type="button" data-id="{{ inhaler_v.id }}" aria-label="Add Herbal Inhaler, pack of 2">Add</button></div>{% endif %}</template>
+<template id="yqc-lotion">{% if lotion_v.available %}<div class="yqc-offer" data-kind="lotion"><i>New</i><img src="{{ lotion.featured_image | image_url: width: 300 }}" alt="" width="76" height="84"><div><b>Magnesium Lotion</b><small>New from Yadom Life. Your evening <nobr>wind-down.</nobr></small><span>{{ lotion_v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>{% if lotion_v.compare_at_price > lotion_v.price %}<s>{{ lotion_v.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</s><em>{{ lotion_v.compare_at_price | minus: lotion_v.price | times: 100.0 | divided_by: lotion_v.compare_at_price | round }}% off</em>{% endif %}</div><button type="button" data-id="{{ lotion_v.id }}" aria-label="Add Magnesium Lotion, 250 ml">Add</button></div>{% endif %}</template>
+<template id="yqc-inhaler">{% if inhaler_v.available %}<div class="yqc-offer" data-kind="inhaler"><img src="{{ pic2 | default: inhaler.featured_image | image_url: width: 300 }}" alt="" width="76" height="84"><div><b>Herbal Inhaler</b><small>Pack of 2. Your daytime reset.</small><span>{{ inhaler_v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>{% if inhaler_v.compare_at_price > inhaler_v.price %}<s>{{ inhaler_v.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</s><em>{{ inhaler_v.compare_at_price | minus: inhaler_v.price | times: 100.0 | divided_by: inhaler_v.compare_at_price | round }}% off</em>{% endif %}</div><button type="button" data-id="{{ inhaler_v.id }}" aria-label="Add Herbal Inhaler, pack of 2">Add</button></div>{% endif %}</template>
 <script>
   (function () {
     /* The app keeps its settings for the visit. A copy without "appearance" stops the drawer from drawing, so drop it and let the app fetch again. */
@@ -120,12 +123,13 @@
       var head = root.querySelector(".header-text"), n = head && /(\d+)/.exec(head.textContent);
       if (n) say(head, +n[1] ? "Your bag (" + n[1] + ")" : "Your bag");
       root.querySelectorAll(".product-tile-wrapper .final-price, .product-tile-wrapper .compare-at-price").forEach(trim);
+      root.querySelectorAll(".product-tile-wrapper .discount-percentage").forEach(function (el) { say(el, el.textContent.replace(/[()]/g, "").trim()); });
       var sum = root.querySelector(".estimated-total-container"), total = sum && sum.querySelector("span:not(.discount-percentage)");
       if (total) {
         trim(total); say(root.querySelector(".estimated-total"), "Total");
-        var line = root.querySelector(".yqc-save"), mrp = sum.querySelector("strike"), saved = mrp ? money(mrp) - money(total) : 0, text = (saved > 0 ? "You save " + rupees(saved) + " · " : "") + "Free shipping";
+        var line = root.querySelector(".yqc-save"), mrp = sum.querySelector("strike"), saved = mrp ? money(mrp) - money(total) : 0, text = saved > 0 ? "You save " + rupees(saved) : "";
         if (!line) { line = document.createElement("p"); line.className = "yqc-save"; var amount = root.querySelector(".total-amount"); amount.parentNode.insertBefore(line, amount.nextSibling); }
-        if (line.textContent !== text) line.textContent = text;
+        if (line.dataset.text !== text) { line.dataset.text = text; line.textContent = "Free shipping"; if (text) { var tag = document.createElement("em"); tag.textContent = text; line.insertBefore(tag, line.firstChild); } }
       }
       /* the coupon box starts closed; the codes stay unlisted */
       var coupon = root.querySelector(".gk-coupon-toggle");
