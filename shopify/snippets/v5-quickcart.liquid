@@ -15,43 +15,40 @@
   .header-text { font-family: "Shoulders", Impact, sans-serif !important; font-weight: 900 !important; font-size: 24px !important; line-height: 1 !important; text-transform: uppercase; word-spacing: 0; color: #08000B !important; }
   .gk-empty-cart__title, .gk-empty-cart__section-title { font-family: "Shoulders", Impact, sans-serif !important; font-weight: 900 !important; font-size: 26px !important; line-height: 1.05 !important; text-transform: uppercase; word-spacing: 0; color: #08000B !important; }
   .gk-empty-cart__section-title { font-size: 22px !important; }
-  .gk-empty-cart__hero { padding: 28px 16px 12px !important; margin: 0 !important; min-height: 0 !important; flex: none !important; }
+  .gk-empty-cart__hero { padding: 22px 16px 4px !important; margin: 0 !important; min-height: 0 !important; flex: none !important; }
   .gk-empty-cart__hero-body { padding: 0 !important; margin: 0 auto !important; min-height: 0 !important; }
   .gk-empty-cart__products { margin-top: 0 !important; padding-top: 16px !important; }
   .gk-empty-cart { gap: 20px !important; }
   .gk-empty-cart__products-list { display: none !important; }
   .variant-selector select { border-color: rgba(8,0,11,.2) !important; background-color: #fff !important; }
-  .product-swap-strip .swap-body { background: #fff !important; border-color: rgba(8,0,11,.12) !important; }
-  .product-swap-strip .swap-cta { background: #BB1B1B !important; border-color: #BB1B1B !important; color: #fff !important; }
-  .product-swap-strip .swap-pill { background: #BB1B1B !important; color: #fff !important; }
-  .swap-badge, .discount-percentage { color: #046312 !important; }
-  .sidecart-product-title, .swap-title, .estimated-total, .estimated-total-container > span:not(.discount-percentage), .final-price, .swap-price, .swap-cta, .swap-pill-label, .gokwik-checkout button, .gokwik-checkout button *, .gk-empty-cart__cta, .yqc-packs b, .yqc-packs span, .yqc-packs button, .yqc-lotion p, .yqc-lotion b, .yqc-lotion span, .yqc-lotion button, .yqc-swap b, .yqc-swap span, .yqc-swap button { font-family: "Shoulders", Impact, sans-serif !important; font-weight: 900 !important; text-transform: uppercase; word-spacing: 0 !important; letter-spacing: .01em; }
+  .sidecart-product-title, .estimated-total, .estimated-total-container > span:not(.discount-percentage), .final-price, .gokwik-checkout button, .gokwik-checkout button *, .gk-empty-cart__cta, .yqc-packs b, .yqc-packs span, .yqc-packs button, .yqc-offer b, .yqc-offer i, .yqc-offer span, .yqc-offer button, .yqc-h { font-family: "Shoulders", Impact, sans-serif !important; font-weight: 900 !important; text-transform: uppercase; word-spacing: 0 !important; letter-spacing: .01em; }
   .sidecart-product-title { font-size: 20px !important; line-height: 1.1 !important; }
-  .swap-title { font-size: 17px !important; line-height: 1.1 !important; }
-  .final-price { font-size: 20px !important; } .swap-price { font-size: 18px !important; }
-  .swap-cta, .yqc-packs button, .yqc-lotion button { font-size: 18px !important; }
-  .estimated-total { font-size: 22px !important; } .estimated-total-container > span:not(.discount-percentage) { font-size: 26px !important; }
+  .final-price { font-size: 20px !important; } .estimated-total { font-size: 24px !important; } .estimated-total-container > span:not(.discount-percentage) { font-size: 28px !important; }
+  /* our wording over the app's: the app's own text stays in place, so it can go on updating it */
+  [data-yqc][data-yqc][data-yqc] { font-size: 0 !important; } [data-yqc]::after { content: attr(data-yqc); font-size: var(--fs, 16px); }
+  .header-text { --fs: 24px; } .gk-empty-cart__title { --fs: 28px; } .gk-empty-cart__section-title { --fs: 20px; } .sidecart-product-title, .final-price { --fs: 20px; } .estimated-total { --fs: 24px; } .estimated-total-container > span { --fs: 28px; }
+  .compare-at-price { --fs: 14px; text-decoration: none !important; } .compare-at-price::after { text-decoration: line-through; color: rgba(8,0,11,.6); }
+  /* one price and one MRP per product; the saving is said once, by the total */
+  .product-tile-wrapper .discount-percentage, .total-amount .discount-percentage, .total-amount strike, .estimated-total-section svg, .product-swap-strip, .one-tick-upsell-container, .gk-empty-cart__banner { display: none !important; }
+  .gokwik-checkout button, .gokwik-checkout button *, .gk-empty-cart__cta, .gk-empty-cart__cta * { color: #fff !important; }
+  .yqc-save { margin: 2px 0 10px; font-size: 15px; line-height: 1.3; color: #046312; text-align: left; }
+  .gk-coupon-toggle[data-yqc]::after { text-decoration: underline; font-weight: 400; color: #08000B; text-underline-offset: 3px; } .gk-coupon-toggle[data-yqc] svg { display: none; }
+  .yqc-free { margin: 6px 0 14px; font-size: 16px; color: #08000B; text-align: center; }
+  .yqc-offer { position: relative; display: grid; grid-template-columns: 76px 1fr auto; gap: 12px; align-items: center; margin: 10px; padding: 10px; background: #fff; box-shadow: inset 0 0 0 2px #FFD300; border-radius: 12px; text-align: left; overflow: hidden; }
+  .yqc-offer img { width: 76px; height: 84px; object-fit: contain; border-radius: 8px; display: block; }
+  .yqc-offer i { position: absolute; left: 0; top: 0; padding: 5px 9px 4px; background: #BB1B1B; color: #fff; font-style: normal; font-size: 15px; line-height: 1; border-radius: 12px 0 8px 0; }
+  .yqc-offer b { display: block; font-size: 20px; line-height: 1.1; color: #08000B; } .yqc-offer small { display: block; font-size: 14px; line-height: 1.3; margin: 2px 0 4px; color: #08000B; }
+  .yqc-offer span { font-size: 20px; color: #08000B; } .yqc-offer s, .yqc-packs s { font-size: 14px; color: rgba(8,0,11,.6); margin-left: 4px; }
+  .yqc-offer button, .yqc-packs button { min-height: 44px; min-width: 68px; padding: 0 14px; border: 2px solid #BB1B1B; border-radius: 10px; background: #fff; color: #BB1B1B; font-size: 18px !important; cursor: pointer; } .yqc-offer button[disabled], .yqc-packs button[disabled], .yqc-more[disabled] { opacity: .6; }
+  .yqc-more { display: block; min-height: 44px; margin: -4px 10px 4px; padding: 0 2px; border: 0; background: none; font: inherit; font-size: 15px; color: #08000B; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .yqc-packs + .yqc-h { margin-top: 22px; } .yqc-h { margin: 0 0 10px; font-size: 20px; line-height: 1.1; color: #08000B; text-align: left; } .yqc-h + .yqc-offer { margin: 0; }
   .gokwik-checkout button, .gokwik-checkout button *, .gk-empty-cart__cta { font-size: 22px !important; }
-  .one-tick-upsell-container { background: #fff !important; padding: 0 !important; height: auto !important; min-height: 0 !important; max-height: none !important; flex: none !important; overflow: hidden; }
-  .gokwik-checkout button, .gokwik-checkout button *, .gk-empty-cart__cta, .gk-empty-cart__cta *, .gk-empty-cart__banner, .gk-empty-cart__banner * { color: #fff !important; }
-  .one-tick-upsell-container.yqc-on > :not(.yqc-lotion), .one-tick-upsell-container.yqc-has { display: none !important; }
-  .yqc-lotion { display: grid; grid-template-columns: 92px 1fr; gap: 4px 14px; align-items: center; text-align: left; width: 100%; box-sizing: border-box; padding: 0 12px 12px; }
-  .yqc-lotion p { grid-column: 1 / -1; margin: 0 -12px 8px; padding: 10px 14px; background: #FFD300; color: #08000B; font-size: 22px; line-height: 1.05; }
-  .yqc-lotion img { grid-row: 2 / 4; width: 92px; height: 112px; object-fit: contain; background: #fff; border-radius: 10px; display: block; }
-  .yqc-lotion b { display: block; font-size: 20px; line-height: 1.1; color: #08000B; } .yqc-lotion small { display: block; font-size: 14px; margin: 2px 0 4px; }
-  .yqc-lotion span { font-size: 22px; color: #08000B; } .yqc-lotion s { font-size: 14px; opacity: .6; margin-left: 6px; }
-  .yqc-lotion button { width: 100%; min-height: 44px; border: 0; border-radius: 10px; background: #BB1B1B; color: #fff; cursor: pointer; } .yqc-lotion button[disabled] { opacity: .6; }
-  .one-tick-upsell-container input { accent-color: #BB1B1B; width: 20px !important; height: 20px !important; flex: none; }
-  .yqc-swap { display: grid; grid-template-columns: 56px 1fr auto; gap: 10px; align-items: center; margin: 10px; padding: 8px 10px 8px 8px; background: #fff; box-shadow: inset 0 0 0 1px rgba(8,0,11,.12); border-radius: 12px; text-align: left; }
-  .yqc-swap img { width: 56px; height: 56px; object-fit: contain; background: #fff; border-radius: 8px; display: block; } .yqc-swap b { display: block; font-size: 18px; line-height: 1.15; color: #08000B; } .yqc-swap span { font-size: 18px; color: #08000B; } .yqc-swap s { font-size: 14px; opacity: .6; }
-  .yqc-swap button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #BB1B1B; color: #fff; font-size: 18px; cursor: pointer; } .yqc-swap button[disabled] { opacity: .6; }
+  .gokwik-checkout button, .gokwik-checkout button *, .gk-empty-cart__cta, .gk-empty-cart__cta * { color: #fff !important; }
   .yqc-packs { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
   .yqc-packs li { display: grid; grid-template-columns: 68px 1fr auto; gap: 12px; align-items: center; background: #fff; border-radius: 12px; padding: 8px 10px 8px 8px; text-align: left; }
   .yqc-packs img { width: 68px; height: 68px; object-fit: cover; border-radius: 8px; display: block; }
   .yqc-packs b { display: block; font-size: 20px; line-height: 1.15; color: #08000B; }
-  .yqc-packs span { font-size: 20px; color: #08000B; } .yqc-packs s { font-size: 14px; font-weight: 400; opacity: .6; margin-left: 4px; }
-  .yqc-packs button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: #BB1B1B; color: #fff; cursor: pointer; }
-  .yqc-packs button[disabled] { opacity: .6; }
+  .yqc-packs span { font-size: 20px; color: #08000B; }
 </style></template>
 <template id="yqc-packs"><ul class="yqc-packs">
   {%- for v in inhaler.variants -%}{%- if v.available -%}
@@ -69,7 +66,9 @@
   <li><img src="{{ pic | image_url: width: 240 }}" alt="" width="68" height="68" data-size="{{ size | escape }}" data-id="{{ v.id }}" data-price="{{ v.price }}" data-was="{{ v.compare_at_price }}"><div><b>Pack of {{ size | escape }}</b><span>{{ v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</s>{% endif %}</div><button type="button" data-id="{{ v.id }}" aria-label="Add pack of {{ size | escape }}">Add</button></li>
   {%- endif -%}{%- endfor -%}
 </ul></template>
-<template id="yqc-lotion">{% if lotion_v.available %}<div class="yqc-lotion"><p>Try the new magnesium lotion</p><img src="{{ lotion.featured_image | image_url: width: 300 }}" alt="" width="92" height="112"><div><b>{{ lotion.title }}</b><small>250 ml</small><span>{{ lotion_v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>{% if lotion_v.compare_at_price > lotion_v.price %}<s>{{ lotion_v.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</s>{% endif %}</div><button type="button" data-id="{{ lotion_v.id }}" aria-label="Add {{ lotion.title | escape }} to cart">Add to cart</button></div>{% endif %}</template>
+{%- assign inhaler_v = inhaler.variants.first -%}
+<template id="yqc-lotion">{% if lotion_v.available %}<div class="yqc-offer" data-kind="lotion"><i>New</i><img src="{{ lotion.featured_image | image_url: width: 300 }}" alt="" width="76" height="84"><div><b>Magnesium Lotion</b><small>Just launched. Rub in, relax, unwind.</small><span>{{ lotion_v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>{% if lotion_v.compare_at_price > lotion_v.price %}<s>{{ lotion_v.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</s>{% endif %}</div><button type="button" data-id="{{ lotion_v.id }}" aria-label="Add Magnesium Lotion, 250 ml">Add</button></div>{% endif %}</template>
+<template id="yqc-inhaler">{% if inhaler_v.available %}<div class="yqc-offer" data-kind="inhaler"><img src="{{ pic2 | default: inhaler.featured_image | image_url: width: 300 }}" alt="" width="76" height="84"><div><b>Herbal Inhaler</b><small>Pack of 2. Your daytime reset.</small><span>{{ inhaler_v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>{% if inhaler_v.compare_at_price > inhaler_v.price %}<s>{{ inhaler_v.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</s>{% endif %}</div><button type="button" data-id="{{ inhaler_v.id }}" aria-label="Add Herbal Inhaler, pack of 2">Add</button></div>{% endif %}</template>
 <script>
   (function () {
     /* The app keeps its settings for the visit. A copy without "appearance" stops the drawer from drawing, so drop it and let the app fetch again. */
@@ -85,19 +84,51 @@
     var tplStyle = document.getElementById("yqc-style"), tplPacks = document.getElementById("yqc-packs"), photos = {}, packs = {};
     tplPacks.content.querySelectorAll("img").forEach(function (i) { photos[i.dataset.size] = i.src; packs[i.dataset.size] = i.dataset; });
     function rupees(p) { return "₹" + (p / 100).toLocaleString("en-IN"); }
-    /* The app offers a bigger pack only at quantity 1, and never after a first swap. This fills the gap: the same number of jars or more, in the next pack up. */
-    function offerPack(tile, sel) {
-      var ours = tile.querySelector(".yqc-swap"), box = tile.querySelector(".item-quantity");
-      var m = sel && /Pack of (\d+)/.exec((sel.selectedOptions[0] || {}).textContent || ""), from = m && packs[m[1]], to = m && packs[m[1] * 2];
-      var q = box ? Math.ceil(+box.value / 2) : 0;
-      if (!from || !to || !q || tile.querySelector(".product-swap-strip")) { if (ours) ours.remove(); return; }
-      var key = from.id + ":" + q; if (ours && ours.dataset.key === key) return; if (ours) ours.remove();
-      var d = document.createElement("div"); d.className = "yqc-swap"; d.dataset.key = key;
-      d.innerHTML = '<img alt="" width="56" height="56"><div><b></b><span></span> <s></s></div><button type="button">Swap</button>';
-      d.querySelector("img").src = photos[to.size]; d.querySelector("b").textContent = (q > 1 ? q + " x " : "") + "Pack of " + to.size;
-      d.querySelector("span").textContent = rupees(to.price * q); if (+to.was > +to.price) d.querySelector("s").textContent = rupees(to.was * q);
-      var b = d.querySelector("button"); b.dataset.from = from.id; b.dataset.to = to.id; b.dataset.q = q;
-      tile.appendChild(d);
+    /* The bigger pack as one line of text: the same number of jars or more, in the next pack up. The app's own strip is hidden, because it shows only at quantity 1 and never after a first swap. */
+    function offerPack(tile, sel, on) {
+      var ours = tile.querySelector(".yqc-more"), box = tile.querySelector(".item-quantity");
+      var m = on && sel && /Pack of (\d+)/.exec((sel.selectedOptions[0] || {}).textContent || ""), from = m && packs[m[1]], to = m && packs[m[1] * 2];
+      var was = box ? +box.value : 0, q = Math.ceil(was / 2);
+      if (!from || !to || !q) { if (ours) ours.remove(); return; }
+      var key = from.id + ":" + was; if (ours && ours.dataset.key === key) return; if (ours) ours.remove();
+      var extra = to.size * q - from.size * was, more = to.price * q - from.price * was;
+      var b = document.createElement("button"); b.type = "button"; b.className = "yqc-more"; b.dataset.key = key;
+      b.textContent = "Make it " + (q > 1 ? q + " x " : "a ") + "Pack of " + to.size + ", " + (extra ? extra + " extra jars for " + rupees(more) : "same jars, save " + rupees(-more));
+      b.dataset.from = from.id; b.dataset.to = to.id; b.dataset.q = q;
+      tile.appendChild(b);
+    }
+    function say(el, text) { if (el && el.dataset.yqc !== text) el.dataset.yqc = text; }
+    function trim(el) { if (el) say(el, el.textContent.trim().replace(/\.00$/, "")); }
+    function money(el) { return el ? Math.round(parseFloat(el.textContent.replace(/[^\d.]/g, "")) * 100) || 0 : 0; }
+    /* one suggestion at a time: the product that is not in the bag yet, right under the one that is */
+    function suggest(tiles) {
+      var last = {}; tiles.forEach(function (t) { last[t.dataset.kind] = t; });
+      var kind = last.inhaler && !last.lotion ? "lotion" : last.lotion && !last.inhaler ? "inhaler" : "", home = kind && last[kind === "lotion" ? "inhaler" : "lotion"];
+      tiles.forEach(function (t) { var c = t.querySelector(".yqc-offer"); if (c && (t !== home || c.dataset.kind !== kind)) c.remove(); });
+      var card = kind && document.getElementById("yqc-" + kind).content.firstElementChild;
+      if (card && !home.querySelector(".yqc-offer")) home.insertBefore(card.cloneNode(true), home.querySelector(".yqc-more"));
+      return kind;
+    }
+    function wording(root) {
+      var head = root.querySelector(".header-text"), n = head && /(\d+)/.exec(head.textContent);
+      if (n) say(head, +n[1] ? "Your bag (" + n[1] + ")" : "Your bag");
+      root.querySelectorAll(".product-tile-wrapper .final-price, .product-tile-wrapper .compare-at-price").forEach(trim);
+      var sum = root.querySelector(".estimated-total-container"), total = sum && sum.querySelector("span:not(.discount-percentage)");
+      if (total) {
+        trim(total); say(root.querySelector(".estimated-total"), "Total");
+        var line = root.querySelector(".yqc-save"), mrp = sum.querySelector("strike"), saved = mrp ? money(mrp) - money(total) : 0, text = (saved > 0 ? "You save " + rupees(saved) + " · " : "") + "Free shipping";
+        if (!line) { line = document.createElement("p"); line.className = "yqc-save"; var amount = root.querySelector(".total-amount"); amount.parentNode.insertBefore(line, amount.nextSibling); }
+        if (line.textContent !== text) line.textContent = text;
+      }
+      /* the coupon box starts closed; the codes stay unlisted */
+      var coupon = root.querySelector(".gk-coupon-toggle");
+      if (coupon) {
+        say(coupon, "Have a coupon?");
+        if (!coupon.dataset.once) { coupon.dataset.once = "1"; var code = root.querySelector(".gk-coupon-input input"); if (coupon.getAttribute("aria-expanded") === "true" && code && !code.value) coupon.click(); }
+      }
+      var title = root.querySelector(".gk-empty-cart__title");
+      if (title) { say(title, "Your bag is empty"); if (!root.querySelector(".yqc-free")) { var free = document.createElement("p"); free.className = "yqc-free"; free.textContent = "Free shipping on every order"; title.parentNode.insertBefore(free, title.nextSibling); } }
+      say(root.querySelector(".gk-empty-cart__section-title"), "Herbal Inhaler, for your day");
     }
     function swapPack(b) {
       b.disabled = true; b.textContent = "Swapping";
@@ -112,25 +143,28 @@
     function setPhoto(img, text) { var m = /Pack of (\d+)/.exec(text || ""), src = m && photos[m[1]]; if (img && src && img.src !== src) img.src = src; }
     function dress(root) {
       if (!root.querySelector("style[data-yqc]")) { var st = tplStyle.content.querySelector("style").cloneNode(true); st.setAttribute("data-yqc", ""); root.appendChild(st); }
-      root.querySelectorAll(".product-tile-wrapper").forEach(function (tile) {
-        var name = tile.querySelector(".sidecart-product-title"), sel = tile.querySelector(".variant-selector select");
-        if (name && /inhaler/i.test(name.textContent)) setPhoto(tile.querySelector(".item .img img"), sel ? (sel.selectedOptions[0] || {}).textContent : tile.querySelector(".item").textContent);
-        var swap = tile.querySelector(".swap-title");
-        if (swap && /inhaler/i.test(swap.textContent)) setPhoto(tile.querySelector(".swap-thumb"), swap.textContent);
-        if (name && /inhaler/i.test(name.textContent)) offerPack(tile, sel);
+      var tiles = [].slice.call(root.querySelectorAll(".product-tile-wrapper"));
+      tiles.forEach(function (tile) {
+        var name = tile.querySelector(".sidecart-product-title"), sel = tile.querySelector(".variant-selector select"), text = name ? name.textContent.trim() : "";
+        tile.dataset.kind = /inhaler/i.test(text) ? "inhaler" : /lotion/i.test(text) ? "lotion" : "";
+        if (!tile.dataset.kind) return;
+        say(name, text.replace(/^Yadom (Life )?/i, ""));
+        if (tile.dataset.kind !== "inhaler") return;
+        if (sel) [].forEach.call(sel.options, function (o) { var m = /Pack of \d+/.exec(o.textContent); if (m && o.textContent !== m[0]) o.textContent = m[0]; });
+        setPhoto(tile.querySelector(".item .img img"), sel ? (sel.selectedOptions[0] || {}).textContent : tile.querySelector(".item").textContent);
       });
-      /* the lotion offer as a product card instead of the app's tick box; gone once a lotion is in the bag */
-      var offer = root.querySelector(".one-tick-upsell-container"), card = document.getElementById("yqc-lotion").content.firstElementChild;
-      if (offer && card) {
-        if (!offer.querySelector(".yqc-lotion")) { offer.appendChild(card.cloneNode(true)); offer.classList.add("yqc-on"); }
-        offer.classList.toggle("yqc-has", [].some.call(root.querySelectorAll(".sidecart-product-title"), function (n) { return /lotion/i.test(n.textContent); }));
+      var open = suggest(tiles);
+      tiles.forEach(function (tile) { if (tile.dataset.kind === "inhaler") offerPack(tile, tile.querySelector(".variant-selector select"), open === "lotion"); });
+      wording(root);
+      var empty = root.querySelector(".gk-empty-cart__products"), extra = document.getElementById("yqc-lotion").content.firstElementChild;
+      if (empty && !empty.querySelector(".yqc-packs")) {
+        empty.appendChild(tplPacks.content.cloneNode(true));
+        if (extra) { var h = document.createElement("p"); h.className = "yqc-h"; h.textContent = "Magnesium Lotion, for your night"; empty.appendChild(h); empty.appendChild(extra.cloneNode(true)); }
       }
-      var empty = root.querySelector(".gk-empty-cart__products");
-      if (empty && !empty.querySelector(".yqc-packs")) empty.appendChild(tplPacks.content.cloneNode(true));
     }
     function addPack(e) {
-      var s = e.target.closest && e.target.closest(".yqc-swap button"); if (s) return swapPack(s);
-      var b = e.target.closest && e.target.closest(".yqc-packs button, .yqc-lotion button"); if (!b) return;
+      var s = e.target.closest && e.target.closest(".yqc-more"); if (s) return swapPack(s);
+      var b = e.target.closest && e.target.closest(".yqc-packs button, .yqc-offer button"); if (!b) return;
       var label = b.textContent; b.disabled = true; b.textContent = "Adding";
       fetch({{ routes.cart_add_url | json }} + ".js", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: [{ id: +b.dataset.id, quantity: 1 }] }) })
         .then(function (r) { if (!r.ok) throw r; window.openGokwikSideCart(); setTimeout(function () { b.disabled = false; b.textContent = label; }, 2000); })
