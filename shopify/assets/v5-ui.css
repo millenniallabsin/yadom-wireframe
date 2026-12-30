@@ -334,7 +334,7 @@ body.template-product { --mood: var(--green); --mood-d: var(--green-d); } body.t
 
 /* founders on the home page: a creased sheet of paper on yellow, photo first and then the text, like the letter on the Our story page */
 .story { background-color: var(--yellow); padding: 40px 0 48px; overflow: clip; }
-.story-grid { position: relative; padding: 24px 20px 32px; gap: var(--s5); } .story-grid::before { content: ""; position: absolute; inset: 0 -2px; background: url("v5-letter-sheet.webp") 0 0 / 100% 100%; filter: drop-shadow(0 1px 5px rgba(87, 19, 32, .3)); } .story-grid > * { position: relative; }
+.story-grid { position: relative; padding: 24px 20px 32px; gap: var(--s5); } .story-grid::before { content: ""; position: absolute; inset: 0 -2px; background: #F7F0DF; filter: drop-shadow(0 1px 5px rgba(87, 19, 32, .3)); } .story-grid > * { position: relative; }
 .story-illo { aspect-ratio: 1; border: 8px solid #fffdf8; border-radius: 0; overflow: hidden; transform: rotate(-1.2deg); box-shadow: 0 0 1px rgba(8, 0, 11, .5), 0 2px 6px rgba(87, 19, 32, .22); }
 @media (min-width: 961px) { .story { padding: 64px 0 72px; } .story-grid { padding: 48px 56px; gap: 56px; } .story-illo { border-width: 12px; } }
 
@@ -383,3 +383,6 @@ section.mood[id] { background: var(--c); color: var(--cream); scroll-margin-top:
   .fright { gap: 0; } .fright p { margin: 0 0 var(--s4); font-size: var(--t2); line-height: 1.4; } .fright .socials { order: 5; margin-top: var(--s2); }
 }
 @media (min-width: 1160px) { .fpanel { grid-template-columns: minmax(0, 1fr) 310px; gap: 48px 64px; } }
+
+/* The paper picture of the founders section loads when someone gets near it */
+.story-grid.near::before { background: url("v5-letter-sheet.webp") 0 0 / 100% 100%; }

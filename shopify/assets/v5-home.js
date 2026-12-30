@@ -26,13 +26,21 @@
       var v = document.createElement("video");
       v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("aria-hidden", "true"); v.preload = reduce ? "none" : "auto";
       v.poster = phone ? d.phonePoster : d.poster;
-      v.src = phone ? d.phone : safari ? d.mp4 : d.webm; box.appendChild(v);
+      box.appendChild(v);
+      var src = function () { if (!v.src) v.src = phone ? d.phone : safari ? d.mp4 : d.webm; };
+      if (reduce || !("IntersectionObserver" in window)) src();
       if (reduce) return;
-      var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+      var play = function () { var p = v.src && v.play(); if (p && p.catch) p.catch(function () {}); };
       play(); document.addEventListener("touchstart", play, { once: true, passive: true });
-      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) play(); else v.pause(); }, { rootMargin: "200px 0px" }).observe(box);
+      /* the still picture comes first; the film itself loads when the section is about to come into view */
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { src(); play(); } else v.pause(); }, { rootMargin: "60px 0px" }).observe(box);
     }
-    if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); fill(); } }, { rootMargin: "600px 0px" }); io.observe(box); } else fill();
+    var watching = false;
+    function watch() {
+      if (watching) return; watching = true;
+      if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); fill(); } }, { rootMargin: "600px 0px" }); io.observe(box); } else fill();
+    }
+    if (document.readyState === "complete") watch(); else { window.addEventListener("load", watch); document.addEventListener("scroll", watch, { once: true, passive: true }); }
   })();
   var roll = $("#roll");
   if (roll) {

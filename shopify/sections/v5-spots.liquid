@@ -4,7 +4,7 @@
     <div class="row">
       {%- for block in section.blocks -%}
         {%- if block.settings.image != blank -%}
-          <figure {{ block.shopify_attributes }}>{{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300,500,900', sizes: '(max-width: 960px) 45vw, 300px' }}<figcaption>{{ block.settings.title | escape }}</figcaption></figure>
+          <figure {{ block.shopify_attributes }}>{{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300,400,500,900', sizes: '(max-width: 960px) 45vw, 300px' | replace: ' src="', ' data-src="' | replace: ' srcset="', ' data-srcset="' }}<figcaption>{{ block.settings.title | escape }}</figcaption></figure>
         {%- endif -%}
       {%- endfor -%}
     </div>

@@ -86,6 +86,24 @@
     if (window.MutationObserver) new MutationObserver(sync).observe(box, { childList: true, subtree: true });
   });
 
+  /* the first picture gets the line to itself: our other pictures wait for it, then load as someone gets near */
+  var first = $("#gimg") || $("#hero picture img"), waiting = [], free = false;
+  function release() { if (free) return; free = true; waiting.forEach(function (fn) { fn(); }); }
+  function afterFirst(fn) { if (free) fn(); else waiting.push(fn); }
+  if (!first || first.complete) release(); else { first.addEventListener("load", release); first.addEventListener("error", release); setTimeout(release, 6000); }
+  function bring(el) {
+    if (el.hasAttribute("data-near")) { el.classList.add("near"); return; }
+    if (el.dataset.srcset) el.srcset = el.dataset.srcset;
+    el.src = el.dataset.src;
+  }
+  afterFirst(function () {
+    var late = $$("img[data-src], [data-near]");
+    if (!("IntersectionObserver" in window)) { late.forEach(bring); return; }
+    var near = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { near.unobserve(e.target); bring(e.target); } }); }, { rootMargin: "1200px 600px" });
+    /* hidden pack photos have no place on the page yet, so they come right after the first picture */
+    late.forEach(function (el) { if (el.closest("[hidden]")) bring(el); else near.observe(el); });
+  });
+
   /* customer videos: start loading well before they are on screen, play only while on screen */
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var tiles = $$(".vtile video");
@@ -96,7 +114,7 @@
       var stills = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { stills.unobserve(e.target); look(e.target); } }); }, { rootMargin: "2000px 600px" });
       var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { load(v); if (!reduce) v.play().catch(function () {}); } else v.pause(); }); }, { threshold: .25 });
       var ahead = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { ahead.unobserve(e.target); load(e.target); } }); }, { rootMargin: window.innerWidth <= 960 ? "700px 0px" : "1600px 600px" });
-      tiles.forEach(function (v) { stills.observe(v); io.observe(v); ahead.observe(v); });
+      tiles.forEach(function (v) { afterFirst(function () { stills.observe(v); }); io.observe(v); ahead.observe(v); });
     } else tiles.forEach(function (v) { look(v); load(v); });
     $$(".vtile .snd").forEach(function (b) {
       var v = $("video", b.parentNode);

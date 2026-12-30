@@ -5,9 +5,9 @@
 <section class="mood" id="{{ anchor }}" aria-labelledby="{{ anchor }}-title" style="--c:var(--{{ section.settings.look }})">
   <div class="mood-art">
     {%- if section.settings.image != blank -%}
-      {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400,700,1000,1400', sizes: '(max-width: 960px) 100vw, 660px' }}
+      {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400,700,1000,1400', sizes: '(max-width: 960px) 100vw, 660px' | replace: ' src="', ' data-src="' | replace: ' srcset="', ' data-srcset="' }}
     {%- else -%}
-      <img src="{{ art | asset_url }}" alt="{{ section.settings.title | escape }} illustration" width="1000" height="1250" loading="lazy">
+      <img data-src="{{ art | asset_url }}" data-srcset="{{ art | replace: '.webp', '-800.webp' | asset_url }} 800w, {{ art | asset_url }} 1000w" sizes="(max-width: 960px) 74vw, 660px" alt="{{ section.settings.title | escape }} illustration" width="1000" height="1250" loading="lazy">
     {%- endif -%}
   </div>
   <div class="mood-txt">
