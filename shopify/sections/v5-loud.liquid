@@ -1,16 +1,23 @@
-{%- assign photos = 0 -%}
-{%- for block in section.blocks -%}{%- if block.settings.photo != blank -%}{%- assign photos = photos | plus: 1 -%}{%- endif -%}{%- endfor -%}
-<section class="loud{% if photos == 0 %} still{% endif %}" id="loud" aria-labelledby="loud-title">
-  <div class="pin">
+{%- assign photos = 0 -%}{%- assign cards = 0 -%}
+{%- for block in section.blocks -%}{%- if block.type == 'photo' and block.settings.photo != blank -%}{%- assign photos = photos | plus: 1 -%}{%- elsif block.type == 'product' and block.settings.product != blank -%}{%- assign cards = cards | plus: 1 -%}{%- endif -%}{%- endfor -%}
+<section class="loud{% if photos == 0 and cards == 0 %} still{% endif %}{% if cards > 0 %} has-cards{% endif %}" id="loud" aria-labelledby="loud-title">
+  <div class="stage"><div class="pin">
     <div class="txt"><h2 id="loud-title"><span class="small">{{ section.settings.small | escape }}</span> <span>{{ section.settings.line_1 | escape }}</span> <span>{{ section.settings.line_2 | escape }}</span></h2></div>
     {%- if photos > 0 -%}
       <div id="flies">
         {%- for block in section.blocks -%}
-          {%- if block.settings.photo != blank -%}<div class="fly" {{ block.shopify_attributes }}>{{ block.settings.photo | image_url: width: 600 | image_tag: loading: 'lazy', widths: '200,300,400,600', sizes: '(max-width: 960px) 130px, 230px' }}</div>{%- endif -%}
+          {%- if block.type == 'photo' and block.settings.photo != blank -%}<div class="fly" {{ block.shopify_attributes }}>{{ block.settings.photo | image_url: width: 600 | image_tag: loading: 'lazy', widths: '200,300,400,600', sizes: '(max-width: 960px) 130px, 230px' }}</div>{%- endif -%}
         {%- endfor -%}
       </div>
     {%- endif -%}
-  </div>
+  </div></div>
+  {%- if cards > 0 -%}
+    <div class="lcards">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'product' and block.settings.product != blank -%}<div class="lslot" {{ block.shopify_attributes }}>{% render 'v5-duo-card', block: block %}</div>{%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
 </section>
 
 {% schema %}
@@ -47,9 +54,44 @@
           "label": "Photo (3:4, upright)",
           "info": "Click to upload or pick a new one. Up to four photos cross the page as people scroll."
         }
+      ],
+      "limit": 4
+    },
+    {
+      "type": "product",
+      "name": "Product card",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "pack",
+          "label": "Pack to sell",
+          "info": "Part of the pack's name, such as Pack of 4."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo (square)"
+        },
+        {
+          "type": "text",
+          "id": "line",
+          "label": "Small line"
+        },
+        {
+          "type": "text",
+          "id": "size",
+          "label": "Words beside the price",
+          "default": "Pack of 4"
+        }
       ]
     }
   ],
-  "max_blocks": 4
+  "max_blocks": 6
 }
 {% endschema %}

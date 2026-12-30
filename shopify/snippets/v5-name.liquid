@@ -1,0 +1,2 @@
+{%- comment -%} Product name without the brand in front: "Yadom Life Herbal Inhaler" becomes "Herbal Inhaler" {%- endcomment -%}
+{{- title | remove_first: "Yadom Life's " | remove_first: 'Yadom Life ' | remove_first: 'Yadom ' | escape -}}

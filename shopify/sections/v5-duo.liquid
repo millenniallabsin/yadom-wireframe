@@ -1,59 +1,11 @@
-{%- comment -%} Two products, each on its own colour: photo with rating, name, one line, price, Add to cart. {%- endcomment -%}
+{%- comment -%} Two products, each on its own colour. The same cards now come into "Every mood"; this section is kept for later. {%- endcomment -%}
 <section class="duo" id="duo" aria-label="{{ section.settings.label | escape }}">
   {%- for block in section.blocks -%}
-    {%- liquid
-      assign p = block.settings.product
-      if p == blank
-        continue
-      endif
-      assign v = p.selected_or_first_available_variant
-      for x in p.variants
-        if block.settings.pack != blank and x.title contains block.settings.pack
-          assign v = x
-          break
-        endif
-      endfor
-      assign photo = block.settings.image | default: v.image | default: p.featured_image
-      assign rating = p.metafields.reviews.rating.value.rating | default: p.metafields.reviews.rating.value
-      assign count = p.metafields.reviews.rating_count.value | plus: 0
-    -%}
-    <div class="duo-half" style="--c:var(--{{ block.settings.look }})" {{ block.shopify_attributes }}>
-      <article class="duo-card">
-        <a class="duo-pic" href="{{ v.url }}" tabindex="-1" aria-hidden="true">
-          {{ photo | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300,450,600,900', sizes: '(max-width: 960px) 260px, 400px', alt: '' | replace: ' src="', ' data-src="' | replace: ' srcset="', ' data-srcset="' }}
-        </a>
-        {%- if count > 0 -%}
-          <span class="duo-rate"><span class="sr">Rated </span>{{ rating | round: 1 }}<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2 3 6.700 7.200.8-5.400 4.900 1.500 7.100L12 17.900l-6.300 3.600 1.500-7.100L1.800 9.500 9 8.700z"/></svg><i aria-hidden="true"></i>{{ count }}<span class="sr"> reviews</span></span>
-        {%- endif -%}
-        <div class="duo-txt">
-          <h3><a href="{{ v.url }}">{{ p.title | escape }}</a></h3>
-          <p>{{ block.settings.line | escape }}</p>
-          <div class="duo-price"><b>{% render 'v5-inr', cents: v.price %}</b><span>{{ block.settings.size | escape }}</span></div>
-          <button class="chunk big red" type="button" data-duo="{{ v.id }}" aria-label="Add to cart: {{ p.title | escape }}, {{ block.settings.size | escape }}"{% unless v.available %} disabled{% endunless %}>{% if v.available %}Add to cart{% else %}Sold out{% endif %}</button>
-          <small class="duo-msg" role="alert"></small>
-        </div>
-      </article>
-    </div>
+    {%- if block.settings.product != blank -%}
+      <div class="duo-half" style="--c:var(--{{ block.settings.look }})" {{ block.shopify_attributes }}>{% render 'v5-duo-card', block: block %}</div>
+    {%- endif -%}
   {%- endfor -%}
 </section>
-<script>
-  /* the floating buttons step aside while a price or Add to cart is on screen */
-  if ("IntersectionObserver" in window) (function () {
-    var on = [], els = [].slice.call(document.querySelectorAll(".duo-price, .duo .chunk"));
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { on[els.indexOf(e.target)] = e.isIntersecting; }); document.body.classList.toggle("duo-on", on.some(Boolean)); });
-    els.forEach(function (el) { io.observe(el); });
-  })();
-  document.getElementById("duo").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-duo]"); if (!b || b.getAttribute("aria-busy")) return;
-    var label = b.textContent, msg = b.parentNode.querySelector(".duo-msg");
-    b.setAttribute("aria-busy", "true"); b.textContent = "Adding..."; msg.textContent = "";
-    fetch("/cart/add.js", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ items: [{ id: +b.dataset.duo, quantity: 1 }] }) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.description || j.message); }); })
-      .then(function () { Yadom.toast("Added to your bag", "/cart"); return Yadom.refreshBadge(); })
-      .catch(function (err) { msg.textContent = err.message || "That didn't work. Please try again."; })
-      .then(function () { b.removeAttribute("aria-busy"); b.textContent = label; });
-  });
-</script>
 
 {% schema %}
 {

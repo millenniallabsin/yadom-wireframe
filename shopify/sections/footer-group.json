@@ -9,7 +9,7 @@
           "type": "column",
           "settings": {
             "heading": "Shop",
-            "links": "Herbal inhaler | /products/herbal-inhaler\nYadom Magnesium Lotion | /products/magnesium-body-lotion\nYour bag | /cart"
+            "links": "Herbal Inhaler | /products/herbal-inhaler\nMagnesium Lotion | /products/magnesium-body-lotion\nYour bag | /cart"
           }
         },
         "column_2": {

@@ -52,12 +52,52 @@
   var loud = $("#loud"), PATH = [[-30, 200, 6, -12, 10, 17], [-62, 168, 54, 10, -14, 15], [-94, 136, 12, -6, 12, 14], [-126, 104, 60, 8, -8, 15]];
   var flies = $$("#flies .fly");
   flies.forEach(function (el, i) { el.style.setProperty("--w", "clamp(130px," + PATH[i][5] + "vw,250px)"); });
+  /* then the two product cards slide in the same way and stay, a little tilted. Laptops: beside the heading while the section is held. Phones: one under the other below it */
+  var slots = $$("#loud .lslot"), stage = $("#loud .stage"), TILT = narrow ? [-2.5, 2.5] : [-4, 3.5], brought = false;
+  if (loud && reduce) loud.classList.add("calm");
+  function bringCards() {
+    if (brought) return; brought = true;
+    $$("img[data-src]", loud).forEach(function (im) { if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src; });
+  }
+  function rest(t) { t = Math.min(1, Math.max(0, t)) - 1; return 1 + 1.6 * t * t * t + .6 * t * t; }
+  function slide(slot, i, t) {
+    var e = rest(t), from = slot.offsetLeft + slot.offsetWidth + 80;
+    slot.firstElementChild.style.transform = "translate3d(" + (-from * (1 - e)).toFixed(1) + "px,0,0) rotate(" + (TILT[i] - 12 * (1 - e)).toFixed(2) + "deg)";
+  }
   function loudFrame() {
-    if (!flies.length) return;
+    if (!loud || (!flies.length && !slots.length)) return;
     var r = loud.getBoundingClientRect(), vh = window.innerHeight, vw = window.innerWidth;
+    if (r.top < vh * 2) bringCards();
     if (r.bottom < 0 || r.top > vh) return;
-    var p = Math.min(1, Math.max(0, -r.top / (loud.offsetHeight - vh)));
+    var run = slots.length && !narrow ? vh * 1.25 : stage.offsetHeight - vh;
+    var p = Math.min(1, Math.max(0, -r.top / run));
     flies.forEach(function (el, i) { var f = PATH[i]; el.style.transform = "translate3d(" + (f[0] + (f[1] - f[0]) * p) / 100 * vw + "px," + f[2] / 100 * vh + "px,0) rotate(" + (f[3] + (f[4] - f[3]) * p) + "deg)"; });
+    slots.forEach(function (s, i) {
+      if (reduce) return slide(s, i, 1);
+      if (narrow) return slide(s, i, (vh * .95 - s.getBoundingClientRect().top) / (vh * .42));
+      /* the right card leads and the left one follows, so they never cross */
+      slide(s, i, (-r.top / vh - 1.12 - (slots.length - 1 - i) * .22) / .6);
+    });
+  }
+  slots.forEach(function (s) {
+    s.addEventListener("focusin", function () { if (!narrow && !reduce && -loud.getBoundingClientRect().top < window.innerHeight * 2) window.scrollTo(0, window.scrollY + loud.getBoundingClientRect().top + window.innerHeight * 2.05); });
+  });
+
+  /* product cards: Add to cart. The floating buttons step aside while a price or button is on screen */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-duo]"); if (!b || b.getAttribute("aria-busy")) return;
+    var label = b.textContent, msg = b.parentNode.querySelector(".duo-msg");
+    b.setAttribute("aria-busy", "true"); b.textContent = "Adding..."; msg.textContent = "";
+    fetch("/cart/add.js", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ items: [{ id: +b.dataset.duo, quantity: 1 }] }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.description || j.message); }); })
+      .then(function () { window.Yadom.toast("Added to your bag", "/cart"); return window.Yadom.refreshBadge(); })
+      .catch(function (err) { msg.textContent = err.message || "That didn't work. Please try again."; })
+      .then(function () { b.removeAttribute("aria-busy"); b.textContent = label; });
+  });
+  var buys = $$(".duo-price, .duo-card .chunk");
+  if (buys.length && "IntersectionObserver" in window) {
+    var seen = [], bio = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[buys.indexOf(e.target)] = e.isIntersecting; }); document.body.classList.toggle("duo-on", seen.some(Boolean)); });
+    buys.forEach(function (el) { bio.observe(el); });
   }
 
   /* story heading: words light up as you scroll */

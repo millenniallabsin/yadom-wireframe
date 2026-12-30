@@ -8,14 +8,14 @@
         "link_1": {
           "type": "link",
           "settings": {
-            "label": "Herbal inhaler",
+            "label": "Herbal Inhaler",
             "link": "shopify://products/herbal-inhaler"
           }
         },
         "link_2": {
           "type": "link",
           "settings": {
-            "label": "Yadom Magnesium Lotion",
+            "label": "Magnesium Lotion",
             "link": "shopify://products/magnesium-body-lotion"
           }
         },
@@ -41,7 +41,7 @@
         "link_5"
       ],
       "settings": {
-        "ticker": "Free shipping on every order|Prepaid orders only|New: Yadom Magnesium Lotion",
+        "ticker": "Free shipping on every order|Prepaid orders only|New: Magnesium Lotion",
         "shop_label": "Shop",
         "shop_link": "/#shop"
       }

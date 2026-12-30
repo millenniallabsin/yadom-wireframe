@@ -396,15 +396,30 @@ section.mood[id] { background: var(--c); color: var(--cream); scroll-margin-top:
 .duo-rate { position: absolute; left: var(--s3); top: calc(var(--pic) - 44px); display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 10px; border-radius: 999px; background: var(--white); font-size: var(--t2); font-weight: 700; line-height: 1; }
 .duo-rate svg { width: 14px; height: 14px; color: var(--yellow); } .duo-rate i { width: 1px; height: 12px; background: rgba(8, 0, 11, .3); }
 .duo-txt { flex: 1; display: flex; flex-direction: column; gap: var(--s2); padding: var(--s4) var(--s4) var(--s4); }
-.duo h3 { margin: 0; font-size: var(--t5); line-height: 1.05; } .duo h3 a { color: inherit; text-decoration: none; }
+.duo-card h3 { margin: 0; font-size: var(--t5); line-height: 1.05; } .duo-card h3 a { color: inherit; text-decoration: none; }
 .duo-txt p { margin: 0; font-size: var(--t2); line-height: 1.45; }
 .duo-price { margin-top: auto; padding-top: var(--s1); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); } .duo-price b { font-family: var(--head); font-weight: 900; font-size: 32px; line-height: 1.1; word-spacing: 0; } .duo-price span { font-size: var(--t2); }
-.duo .chunk { width: 100%; justify-content: center; margin-top: var(--s1); padding: 0 var(--s2); } .duo-msg { color: var(--red); font-size: var(--t1); } .duo-msg:empty { display: none; }
+.duo-card .chunk { width: 100%; justify-content: center; margin-top: var(--s1); padding: 0 var(--s2); } .duo-msg { color: var(--red); font-size: var(--t1); } .duo-msg:empty { display: none; }
 @media (min-width: 961px) {
   .duo { grid-template-columns: 1fr 1fr; } .duo-half { padding: var(--s5); }
   .duo-card { --pic: clamp(230px, 100svh - var(--bar) - 300px, 400px); } /* the whole card fits one laptop window */
-  .duo h3 { white-space: nowrap; } .duo-txt { padding: var(--s4) var(--s5) var(--s5); }
+  .duo-card h3 { white-space: nowrap; } .duo-txt { padding: var(--s4) var(--s5) var(--s5); }
 }
 
 /* product page without a description: a hairline with the same air above and below it */
 .info > .rule { width: 100%; height: 0; border: 0; border-top: var(--hair); }
+
+/* "Every mood": after the photos, the product cards slide in and rest tilted on the same yellow */
+.lcards .duo-card { box-shadow: 0 10px 24px rgba(8, 0, 11, .2); will-change: transform; } .lcards .lslot:nth-child(1) .duo-card { transform: rotate(-3deg); } .lcards .lslot:nth-child(2) .duo-card { transform: rotate(3deg); }
+.loud.calm #flies { display: none; }
+@media (max-width: 960px) {
+  .loud.has-cards { height: auto; } .has-cards .stage { height: 190vh; } .has-cards.calm .stage { height: auto; }
+  .lcards { position: relative; z-index: 3; display: grid; gap: 36px; margin-top: -14svh; padding: 0 26px 56px; overflow-x: clip; } .lslot { display: grid; justify-items: center; }
+  .has-cards.calm .pin { position: static; height: auto; padding: var(--s7) var(--gut); } .has-cards.calm .lcards { margin-top: 0; }
+}
+@media (min-width: 961px) {
+  .loud.has-cards { height: 345vh; } .loud.has-cards.calm { height: 100vh; } .has-cards .stage { display: contents; }
+  .lcards { --w: min(320px, 25vw); --half: min(20.8vw, 305px); position: sticky; z-index: 3; top: 0; height: 100vh; height: 100svh; margin-top: -100vh; margin-top: -100svh; padding: var(--bar) calc((50% - var(--half) - var(--w)) / 2) 0; display: flex; justify-content: space-between; align-items: center; overflow: clip; pointer-events: none; }
+  .lslot { width: var(--w); } .lcards .duo-card { --pic: clamp(180px, 100svh - var(--bar) - 340px, 330px); pointer-events: auto; }
+  .lcards .duo-card h3 { font-size: clamp(22px, 2.2vw, 28px); } .lcards .duo-txt { padding: var(--s4); }
+}

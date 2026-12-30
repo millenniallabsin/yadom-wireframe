@@ -72,7 +72,7 @@
     </div>
 
     <div class="info">
-      <h1>{{ product.title | escape }}</h1>
+      <h1>{% render 'v5-name', title: product.title %}</h1>
       {%- if section.settings.subline != blank -%}<p class="subl">{{ section.settings.subline | escape }}</p>{%- endif -%}
       <div class="proof">{% render 'v5-stars', product: product %}{%- if section.settings.sold != blank -%}<span class="sold">{{ section.settings.sold | escape }}</span>{%- endif -%}</div>
       {%- if section.settings.lede != blank -%}<p class="lede">{{ section.settings.lede | escape }}</p>{%- else -%}<hr class="rule">{%- endif -%}
@@ -155,7 +155,7 @@
   <div class="vcard">
     <button type="button" class="vx" id="vpx" aria-label="Close">✕</button>
     <video id="vpv" src="{{ float_src }}" loop playsinline preload="none"></video>
-    <div class="vbuy"><div><p class="vn">{{ product.title | escape }} · <span data-pack-name>{{ current.title | escape }}</span></p><p class="vp"><span data-price-copy></span></p></div><button class="chunk line" type="submit" form="product-form" id="vpa">Add to cart</button></div>
+    <div class="vbuy"><div><p class="vn">{% render 'v5-name', title: product.title %} · <span data-pack-name>{{ current.title | escape }}</span></p><p class="vp"><span data-price-copy></span></p></div><button class="chunk line" type="submit" form="product-form" id="vpa">Add to cart</button></div>
   </div>
 </div>
 {%- endif -%}

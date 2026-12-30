@@ -16,9 +16,9 @@
             {%- assign mrp = mrp | plus: line_mrp -%}
             <div class="item" data-key="{{ item.key }}">
               <a href="{{ item.url }}" tabindex="-1" aria-hidden="true">{%- if item.image != blank -%}<img src="{{ item.image | image_url: width: 300 }}" alt="" width="110" height="110">{%- else -%}<img src="{{ 'v5-logo-lockup.png' | asset_url }}" class="nopic" alt="" width="110" height="110">{%- endif -%}</a>
-              <div><h3><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h3>{%- unless item.product.has_only_default_variant -%}<p class="pk">{{ item.variant.title | escape }}</p>{%- endunless -%}
+              <div><h3><a href="{{ item.url }}">{% render 'v5-name', title: item.product.title %}</a></h3>{%- unless item.product.has_only_default_variant -%}<p class="pk">{{ item.variant.title | escape }}</p>{%- endunless -%}
                 {%- for d in item.line_level_discount_allocations -%}<p class="pk disc">{{ d.discount_application.title | escape }}: −{% render 'v5-inr', cents: d.amount %}</p>{%- endfor -%}
-                <div class="row"><div class="qty" role="group" aria-label="Quantity for {{ item.product.title | escape }}"><button type="button" data-qty="{{ item.quantity | minus: 1 }}" aria-label="Less">−</button><span>{{ item.quantity }}</span><button type="button" data-qty="{{ item.quantity | plus: 1 }}" aria-label="More">+</button></div><button class="rm" type="button" data-qty="0">Remove</button></div>
+                <div class="row"><div class="qty" role="group" aria-label="Quantity for {% render 'v5-name', title: item.product.title %}"><button type="button" data-qty="{{ item.quantity | minus: 1 }}" aria-label="Less">−</button><span>{{ item.quantity }}</span><button type="button" data-qty="{{ item.quantity | plus: 1 }}" aria-label="More">+</button></div><button class="rm" type="button" data-qty="0">Remove</button></div>
               </div>
               <div class="pr">{% render 'v5-inr', cents: item.final_line_price %}{%- if line_mrp > item.final_line_price -%}<s>{% render 'v5-inr', cents: line_mrp %}</s>{%- endif -%}</div>
             </div>
