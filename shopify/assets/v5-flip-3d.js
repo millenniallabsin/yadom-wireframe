@@ -1,5 +1,5 @@
 /* The two products in 3D for the Reset and Relax section (section v5-flip). Brought in by v5-flip.js when the section is near.
-   Inhaler: v5-inhaler.glb. Lotion: shape measured from the front photo, label unwrapped from the front, side and back photos (v5-lotion-label.webp).
+   Inhaler: v5-inhaler.glb. Lotion: v5-lotion.glb, front of the label facing +Z.
    Both stand on a turntable: as it turns, one goes round the back and the other comes to the front, each spinning on the way. */
 import * as THREE from "./v5-three.module.min.js";
 import { GLTFLoader } from "./v5-gltf-loader.js";
@@ -7,33 +7,6 @@ import { MeshoptDecoder } from "./v5-meshopt.js";
 
 const base = new URL(".", import.meta.url).href;
 const FOV = 24;
-
-/* photo pixels -> 1 unit tall, standing on y = 0 */
-const PX = 1205, BOTTOM = 1238;
-const P = (r, y) => new THREE.Vector2(r / PX, (BOTTOM - y) / PX);
-
-function bottle(label, aniso) {
-  const g = new THREE.Group();
-  label.colorSpace = THREE.SRGBColorSpace; label.anisotropy = aniso; label.wrapS = THREE.RepeatWrapping;
-  const yellow = [[0, 1238], [60, 1237], [84, 1230], [104, 1221], [123, 1209], [138.5, 1185], [151, 1161], [161, 1137], [169, 1113], [174, 1089], [177.5, 1062], [178.5, 1035], [178.5, 720], [178.5, 411], [177.5, 398], [172, 385], [160, 375], [143, 368], [130, 362], [108, 355], [90, 352]].map((p) => P(p[0], p[1]));
-  const body = new THREE.LatheGeometry(yellow, 72);
-  const pos = body.attributes.position, uv = body.attributes.uv, top = (BOTTOM - 352) / PX;
-  for (let i = 0; i < pos.count; i++) uv.setY(i, pos.getY(i) / top);
-  body.rotateY(Math.PI); /* middle of the label faces the camera */
-  g.add(new THREE.Mesh(body, new THREE.MeshPhysicalMaterial({ map: label, roughness: .42, clearcoat: .35, clearcoatRoughness: .3 })));
-
-  const black = new THREE.MeshPhysicalMaterial({ color: 0x0b0a0c, roughness: .3, clearcoat: .8, clearcoatRoughness: .15 });
-  g.add(new THREE.Mesh(new THREE.LatheGeometry([[0, 354], [92.5, 354], [92.5, 152], [89, 147], [0, 147]].map((p) => P(p[0], p[1])), 56), black));
-  /* pump head: a little narrower, its top slopes down to the spout */
-  const head = new THREE.LatheGeometry([[0, 149], [76, 149], [77, 128], [79, 122], [79, 60], [76, 50], [68, 45], [0, 45]].map((p) => P(p[0], p[1])), 56), hp = head.attributes.position;
-  const low = (BOTTOM - 100) / PX;
-  for (let i = 0; i < hp.count; i++) if (hp.getY(i) > low) hp.setY(i, hp.getY(i) + hp.getX(i) * .17);
-  head.computeVertexNormals();
-  g.add(new THREE.Mesh(head, black));
-  const spout = new THREE.Mesh(new THREE.CapsuleGeometry(15 / PX, 22 / PX, 6, 16), black);
-  spout.rotation.z = Math.PI / 2 + .12; spout.position.set(-74 / PX, (BOTTOM - 84) / PX, 0); g.add(spout);
-  return g;
-}
 
 /* soft studio light for the reflections, drawn once */
 function studio(renderer) {
@@ -54,21 +27,26 @@ async function create(canvas) {
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1;
-  const [gltf, label] = await Promise.all([
-    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(base + "v5-inhaler.glb"),
-    new THREE.TextureLoader().loadAsync(base + "v5-lotion-label.webp")
+  const load = (f) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(base + f);
+  const [gltf, lotion] = await Promise.all([
+    load("v5-inhaler.glb"),
+    load("v5-lotion.glb")
   ]);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(FOV, 1, 10, 20000);
   scene.environment = studio(renderer); scene.environmentIntensity = .9;
   const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(-2, 3, 4); scene.add(key);
 
-  const jar = gltf.scene, b = new THREE.Box3().setFromObject(jar), c = b.getCenter(new THREE.Vector3()), h = b.max.y - b.min.y;
-  jar.position.set(-c.x, -b.min.y, -c.z); const jarBox = new THREE.Group(); jarBox.add(jar); jarBox.scale.setScalar(1 / h);
-  const jarWide = (b.max.x - b.min.x) / h;
+  /* any model -> 1 unit tall, centred, standing on y = 0 */
+  const stand = (m) => {
+    const b = new THREE.Box3().setFromObject(m), c = b.getCenter(new THREE.Vector3()), h = b.max.y - b.min.y, g = new THREE.Group();
+    m.position.x -= c.x; m.position.y -= b.min.y; m.position.z -= c.z; g.add(m); g.scale.setScalar(1 / h); g.userData.wide = (b.max.x - b.min.x) / h; return g;
+  };
+  const sharp = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  lotion.scene.traverse((o) => { if (o.material && o.material.map) o.material.map.anisotropy = sharp; });
   const mat = shade();
-  const items = [jarBox, bottle(label, renderer.capabilities.getMaxAnisotropy())].map((m, i) => {
+  const items = [stand(gltf.scene), stand(lotion.scene)].map((m, i) => {
     const slot = new THREE.Group(), tilt = new THREE.Group(), spin = new THREE.Group(); spin.add(m); tilt.add(spin); slot.add(tilt);
-    const w = i ? .31 : jarWide, sh = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.5, w * .62), mat); sh.rotation.x = -Math.PI / 2 + .35; sh.position.y = .002; sh.renderOrder = -1; slot.add(sh);
+    const w = m.userData.wide, sh = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.5, w * .62), mat); sh.rotation.x = -Math.PI / 2 + .35; sh.position.y = .002; sh.renderOrder = -1; slot.add(sh);
     scene.add(slot); return { slot, tilt, spin };
   });
   let W = 0, H = 0;
