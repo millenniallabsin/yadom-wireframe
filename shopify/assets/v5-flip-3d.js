@@ -49,7 +49,7 @@ function shade() {
   return new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false });
 }
 
-export async function create(canvas) {
+async function create(canvas) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -95,3 +95,6 @@ export async function create(canvas) {
   }
   return { draw };
 }
+
+window.YFlip3D = { create };
+window.dispatchEvent(new Event("yflip3d-ready"));

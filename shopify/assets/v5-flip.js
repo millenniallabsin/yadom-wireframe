@@ -46,7 +46,12 @@
     if (asked) return; asked = true;
     var ok = false; try { ok = !!document.createElement("canvas").getContext("webgl2"); } catch (e) {}
     if (!ok) return;
-    import(el.dataset.stage).then(function (m) { return m.create(canvas); }).then(function (s) { stage = s; paint(performance.now()); el.classList.add("is-3d"); run(); }).catch(function (e) { console.warn("3D products did not load", e); });
+    /* a module tag, because Shopify rewrites import() in this file into something browsers can't run */
+    new Promise(function (res, rej) {
+      if (window.YFlip3D) return res();
+      window.addEventListener("yflip3d-ready", function () { res(); }, { once: true });
+      var sc = document.createElement("script"); sc.type = "module"; sc.src = el.dataset.stage; sc.onerror = rej; document.head.appendChild(sc);
+    }).then(function () { return window.YFlip3D.create(canvas); }).then(function (s) { stage = s; paint(performance.now()); el.classList.add("is-3d"); run(); }).catch(function (e) { console.warn("3D products did not load", e); });
   }
 
   window.addEventListener("scroll", function () { if (on) { read(); run(); } }, { passive: true });
