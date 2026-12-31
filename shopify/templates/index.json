@@ -79,7 +79,6 @@
     },
     "moods": {
       "type": "v5-moods",
-      "disabled": true,
       "blocks": {
         "mood_1": {
           "type": "mood",
@@ -333,7 +332,8 @@
       ],
       "settings": {
         "label": "Reset or Relax"
-      }
+      },
+      "disabled": true
     }
   },
   "order": [
@@ -343,11 +343,11 @@
     "welcome",
     "strip_1",
     "flip",
+    "moods",
     "picks",
     "strip_2",
     "reset",
     "relax",
-    "moods",
     "duo",
     "trail",
     "strip_3",

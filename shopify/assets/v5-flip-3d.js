@@ -1,6 +1,6 @@
 /* The two products in 3D for the Reset and Relax section (section v5-flip). Brought in by v5-flip.js when the section is near.
    Inhaler: v5-inhaler.glb. Lotion: v5-lotion.glb, front of the label facing +Z.
-   Both stand on a turntable: as it turns, one goes round the back and the other comes to the front, each spinning on the way. */
+   Both float over the scene. The inhaler rolls out to the left while the lotion rolls in from the right. */
 import * as THREE from "./v5-three.module.min.js";
 import { GLTFLoader } from "./v5-gltf-loader.js";
 import { MeshoptDecoder } from "./v5-meshopt.js";
@@ -47,7 +47,7 @@ async function create(canvas) {
   const items = [stand(gltf.scene), stand(lotion.scene)].map((m, i) => {
     const slot = new THREE.Group(), tilt = new THREE.Group(), spin = new THREE.Group(); spin.add(m); tilt.add(spin); slot.add(tilt);
     const w = m.userData.wide, sh = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.5, w * .62), mat); sh.rotation.x = -Math.PI / 2 + .35; sh.position.y = .002; sh.renderOrder = -1; slot.add(sh);
-    scene.add(slot); return { slot, tilt, spin };
+    scene.add(slot); return { slot, tilt, spin, shadow: sh };
   });
   let W = 0, H = 0;
   function size() {
@@ -56,18 +56,20 @@ async function create(canvas) {
     /* one unit is one pixel where the front product stands */
     const d = H / 2 / Math.tan(FOV * Math.PI / 360); cam.aspect = W / H; cam.position.set(0, 0, d); cam.updateProjectionMatrix();
   }
-  /* s: t 0 = inhaler in front, 1 = lotion; x, y = where the front one stands, in pixels; tall = heights in pixels; r = turntable; lean = small turn from scrolling and dragging; bob */
+  /* s: t 0 = inhaler in the middle, 1 = lotion; x = middle, y = where the products hang, ground = where the shadow falls, in pixels;
+     tall = heights in pixels; go = how far they slide; now = seconds, for the floating; lean = small turn from scrolling and dragging */
   function draw(s) {
     size(); if (!W) return;
     items.forEach((o, i) => {
-      const a = (s.t - i) * Math.PI, d = (Math.cos(a) + 1) / 2; /* d 1 = in front, 0 = right at the back */
-      o.slot.visible = d > .015; if (!o.slot.visible) return;
-      const k = s.tall[i] * Math.min(1, d * 5) * (.55 + .45 * d), arc = Math.sin(s.t * Math.PI);
-      o.slot.position.set(s.x - W / 2 - Math.sin(a) * s.r, H / 2 - s.y + (1 - d) * s.tall[i] * .3, (d - 1) * s.r * 1.1);
+      const off = i - s.t; /* 0 = in the middle, -1 = gone to the left, 1 = waiting on the right */
+      o.slot.visible = Math.abs(off) < .985; if (!o.slot.visible) return;
+      const k = s.tall[i], f = s.still ? 0 : Math.sin(s.now * 1.5 + i * 2), hop = Math.sin(Math.min(1, Math.abs(off)) * Math.PI) * .1;
+      o.slot.position.set(s.x - W / 2 + off * s.go, H / 2 - s.ground, 0);
       o.slot.scale.setScalar(k);
-      o.tilt.position.y = s.bob * .012 + arc * d * .06;
-      o.tilt.rotation.set(.07, 0, Math.sin(a) * .3);
-      o.spin.rotation.y = -a * 2 + s.lean;
+      o.tilt.position.y = (s.ground - s.y) / k + f * .022 + hop;
+      o.tilt.rotation.set(.08 + (s.still ? 0 : Math.sin(s.now * 1.1) * .03), 0, -off * .5 + (s.still ? 0 : Math.sin(s.now * .9 + i) * .05));
+      o.spin.rotation.y = off * Math.PI * 2 + s.lean + (s.still ? 0 : Math.sin(s.now * .7) * .32);
+      o.shadow.scale.setScalar(.82 - f * .07 - hop * 2);
     });
     renderer.render(scene, cam);
   }

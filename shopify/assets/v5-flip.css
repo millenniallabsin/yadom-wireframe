@@ -1,50 +1,68 @@
-/* Reset and Relax: one held section, two sides. --e runs 0 (Reset) to 1 (Relax) while it flips, --p is the scroll through it. */
-.flip { position: relative; height: 170vh; height: 170svh; --e: 0; background: var(--yellow); }
-.fl-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; padding-top: 64px; color: var(--ink); --go: 0px; }
-.fl-top { position: relative; z-index: 4; background: var(--yellow); padding: 10px var(--gut) 12px; text-align: center; }
-.fl-top h2 { font-size: 34px; line-height: .94; } .fl-top h2 span { display: block; } .fl-top h2 .small { font-size: 18px; margin-bottom: 2px; }
-.fl-art { position: relative; overflow: hidden; background: #E9A21B; }
-.fl-scene { position: absolute; inset: 0; } .fl-scene.b { clip-path: inset(0 0 0 calc((1 - var(--e)) * 100%)); }
-.fl-scene img { position: absolute; left: 50%; top: 0; width: max(100%, 57svh); max-width: none; height: auto; transform: translate3d(-50%, calc(var(--y0) + var(--y1) * var(--p, 0)), 0); }
-.fl-scene.a { --y0: -14%; --y1: -3%; background: var(--green-d); } .fl-scene.b { --y0: 1%; --y1: -5%; background: var(--maroon-d); }
-/* phones: the picture melts into the ground behind the card */
-.fl-scene::after { content: ""; position: absolute; left: 0; right: 0; top: 38svh; bottom: 0; background: linear-gradient(transparent, var(--g) 16svh); } .fl-scene.a { --g: var(--green-d); } .fl-scene.b { --g: var(--maroon-d); }
-/* the edge that sweeps across */
-.fl-edge { position: absolute; z-index: 1; top: 0; bottom: 0; left: calc(100% + 4px - var(--e) * (100% + 12px)); width: 6px; background: var(--yellow); }
+/* Reset and Relax: one held section, day on one side and night on the other. --e runs 0 (Reset) to 1 (Relax) while it slides.
+   The day and night artwork (v5-dn-*.svg) is the client's. */
+.flip { position: relative; height: 170vh; height: 170svh; background: var(--yellow); }
+.fl-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding-top: 64px; --e: 0; --t: clamp(150px, 27svh, 250px); --d: 84px; }
+.fl-art { position: relative; overflow: hidden; background: var(--yellow); }
+.fl-art img { position: absolute; max-width: none; pointer-events: none; }
+.fl-n { opacity: var(--e); }
+/* pop art: rays and rings that keep turning behind the product */
+.fl-rays { position: absolute; left: 50%; top: 60%; width: 230vmax; height: 230vmax; margin: -115vmax 0 0 -115vmax; background: repeating-conic-gradient(#FFD300 0 7.5deg, #FFDF4A 7.5deg 15deg); animation: fl-turn 90s linear infinite; }
+.fl-rays.fl-n { background: repeating-conic-gradient(var(--maroon-d) 0 7.5deg, #651826 7.5deg 15deg); }
+.fl-dusk { position: absolute; inset: 0; background: linear-gradient(var(--red), #F0702A 60%, #FFC21A); opacity: calc(var(--e) * (1 - var(--e)) * 3.2); }
+.fl-disc { position: absolute; left: 50%; top: 60%; height: 62%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(rgba(187, 27, 27, .17) 24%, transparent 27%) 0 0 / 11px 11px, var(--cream); }
+.fl-disc.fl-n { background: radial-gradient(rgba(255, 211, 0, .22) 24%, transparent 27%) 0 0 / 11px 11px, var(--red); }
+.fl-disc::before, .fl-disc::after { content: ""; position: absolute; border-radius: 50%; inset: -9%; border: 3px dashed var(--red); animation: fl-turn 40s linear infinite; } .fl-disc::after { inset: -18%; border: 2px solid rgba(187, 27, 27, .35); animation: none; }
+.fl-disc.fl-n::before { border-color: var(--yellow); } .fl-disc.fl-n::after { border-color: rgba(255, 211, 0, .35); }
+@keyframes fl-turn { to { transform: rotate(360deg); } }
+.fl-stars { inset: 0; width: 100%; height: 75%; object-fit: cover; }
+.fl-cloud { display: none; width: 13vw; top: 40%; left: 20%; transform: translateX(calc(var(--e) * 40%)); } .fl-cloud.r { left: auto; right: 21%; top: 36%; width: 10vw; }
+.fl-hill { left: 0; bottom: 0; width: 100%; height: calc(var(--t) * .6); }
+.fl-town { bottom: 0; height: var(--t); width: calc(var(--t) * .672); object-fit: cover; left: 0; object-position: left; } .fl-town.r { left: auto; right: 0; object-position: right; }
+.fl-day { opacity: calc(2 - var(--e) * 2); }
+.fl-ledge { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--t) * .13); background: center / auto 100% repeat-x; }
+.fl-art h2 { position: absolute; z-index: 1; left: 0; right: 0; top: 14px; padding: 0 12px; text-align: center; font-size: clamp(34px, 10.4vw, 48px); line-height: .94; color: color-mix(in srgb, var(--cream) calc(clamp(0, var(--e) * 5 - 2, 1) * 100%), var(--ink)); }
+.fl-art h2 span { display: block; } .fl-art h2 .small { font-size: .5em; margin-bottom: .14em; }
+/* the sun crosses the sky and becomes the moon; the dashed circle is where it goes next */
+.fl-end { position: absolute; z-index: 6; top: var(--sky); width: var(--d); height: var(--d); border-radius: 50%; border: 3px dashed currentColor; background: none; padding: 0; cursor: pointer; font-family: var(--head); font-weight: 900; font-size: 20px; text-transform: uppercase; word-spacing: 0; }
+.fl-art { --sky: 104px; --edge: 12px; }
+.fl-end.a { left: var(--edge); color: var(--cream); background: var(--maroon-d); opacity: clamp(0, var(--e) * 4 - 2.5, 1); } .fl-end.b { right: var(--edge); color: var(--ink); background: var(--yellow); opacity: clamp(0, 1.5 - var(--e) * 4, 1); }
+.fl-end:focus-visible { outline-color: currentColor; }
+.fl-orb { position: absolute; z-index: 2; left: calc(var(--edge) + (100% - var(--edge) * 2 - var(--d)) * var(--e)); top: calc(var(--sky) + var(--e) * (1 - var(--e)) * 260px); width: var(--d); height: var(--d); }
+.fl-orb img { inset: -14%; width: 128%; height: 128%; transform: rotate(calc(var(--e) * 220deg)); opacity: clamp(0, 2.5 - var(--e) * 4, 1); } .fl-orb img + img { inset: 0; width: 100%; height: 100%; transform: rotate(calc((var(--e) - 1) * 60deg)); opacity: clamp(0, var(--e) * 4 - 1.5, 1); }
+/* herbs float around the inhaler and leave with it */
+.fl-herb { z-index: 2; width: var(--w); left: var(--x); top: var(--y); translate: calc(var(--e) * -110vw) 0; animation: fl-float var(--s, 5s) ease-in-out infinite alternate; }
+@keyframes fl-float { from { transform: translateY(-9px) rotate(var(--r1)); } to { transform: translateY(11px) rotate(var(--r2)); } }
+.fl-herb.h1 { --w: 74px; --x: 9%; --y: 47%; --r1: -16deg; --r2: 4deg; } .fl-herb.h2 { --w: 70px; --x: 74%; --y: 43%; --r1: 14deg; --r2: -8deg; --s: 6s; } .fl-herb.h3 { --w: 58px; --x: 76%; --y: 62%; --r1: 24deg; --r2: 6deg; --s: 4.4s; }
 .fl-pin > canvas { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; } .is-3d .fl-pin > canvas { opacity: 1; }
-.fl-still { position: absolute; z-index: 3; left: 50%; bottom: calc(var(--card, 250px) + 8px); transform: translateX(-50%); width: auto; pointer-events: none; transition: opacity .3s ease; } .is-3d .fl-still { display: none; }
-.fl-still.a { height: 24svh; opacity: calc(1 - var(--e)); } .fl-still.b { height: 42svh; opacity: var(--e); }
-.fl-grab { position: absolute; z-index: 5; left: 0; right: 0; top: 200px; bottom: 260px; touch-action: pan-y; cursor: grab; } .fl-grab:active { cursor: grabbing; }
-.fl-switch { position: absolute; z-index: 6; top: 12px; left: 50%; transform: translateX(-50%); display: flex; padding: 4px; border-radius: 999px; background: var(--ink); }
-.fl-switch button { border: 0; background: transparent; color: var(--cream); font-family: var(--head); font-weight: 900; font-size: 16px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; word-spacing: 0; min-height: 40px; min-width: 84px; padding: 0 16px; border-radius: 999px; cursor: pointer; transition: background .25s ease, color .25s ease; }
-.fl-switch button[aria-pressed="true"] { background: var(--yellow); color: var(--ink); } .fl-switch button:focus-visible { outline-color: var(--yellow); }
-/* the card turns over */
-.fl-card { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: grid; perspective: 1400px; }
-.fl-face { grid-area: 1 / 1; border-radius: 18px; padding: 28px 16px 16px; text-align: center; color: var(--white); backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
-.fl-face.a { background: var(--green); transform: rotateY(calc(var(--e) * -180deg)); } .fl-face.b { background: var(--maroon); transform: rotateY(calc(180deg - var(--e) * 180deg)); }
-.fl-q { font-family: var(--head); font-weight: 900; font-size: 20px; line-height: 1; text-transform: uppercase; word-spacing: 0; color: var(--white); }
-.fl-face h3 { font-size: 64px; line-height: .86; color: var(--yellow); margin: 4px 0 8px; }
+.fl-art .fl-still { z-index: 3; left: 50%; bottom: 7%; transform: translateX(-50%); translate: calc(var(--e) * -100vw) 0; height: 44%; width: auto; } .fl-art .fl-still.b { height: 60%; translate: calc((1 - var(--e)) * 100vw) 0; } .is-3d .fl-still { display: none; }
+.fl-grab { position: absolute; z-index: 5; inset: 0; touch-action: pan-y; cursor: grab; } .fl-grab:active { cursor: grabbing; }
+/* the words */
+.fl-card { position: relative; z-index: 4; display: grid; overflow: hidden; background: var(--maroon); color: var(--white); }
+.fl-face { grid-area: 1 / 1; padding: 14px var(--gut) calc(18px + env(safe-area-inset-bottom)); text-align: center; background: var(--green); transform: translateX(calc(var(--e) * -100%)); } .fl-face.b { background: var(--maroon); transform: translateX(calc((1 - var(--e)) * 100%)); }
+.fl-q { font-family: var(--head); font-weight: 900; font-size: 20px; line-height: 1; text-transform: uppercase; word-spacing: 0; }
+.fl-face h3 { font-size: 64px; line-height: .86; color: var(--yellow); margin: 3px 0 6px; }
 .fl-face .say { font-size: clamp(14px, 4vw, 16px); line-height: 1.4; } .fl-face .say .more { display: none; }
-.fl-buy { margin-top: 8px; width: 100%; } .fl-buy .what { font-size: 16px; margin-bottom: 10px; } .fl-buy .what a { font-family: var(--head); font-weight: 900; font-size: 20px; text-transform: uppercase; text-decoration: none; word-spacing: 0; } .fl-buy .what b { color: var(--yellow); }
+.fl-buy .what { font-size: 16px; margin: 6px 0 10px; } .fl-buy .what a { font-family: var(--head); font-weight: 900; font-size: 20px; text-transform: uppercase; text-decoration: none; word-spacing: 0; } .fl-buy .what b { color: var(--yellow); }
 .fl-buy .chunk { width: 100%; background: var(--yellow); color: var(--ink); min-height: 52px; font-size: 20px; } .fl-face :focus-visible { outline-color: var(--yellow); }
 .fl-msg { display: block; font-size: 14px; } .fl-msg:not(:empty) { margin-top: 6px; }
 .flip-on .shopfab, .flip-on .crew { opacity: 0 !important; visibility: hidden !important; }
+.flip:not(.on) .fl-rays, .flip:not(.on) .fl-disc::before, .flip:not(.on) .fl-herb { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .fl-rays, .fl-disc::before, .fl-herb { animation: none; } }
 
-@media (max-width: 960px) and (max-height: 700px) { .fl-top h2 { font-size: 28px; } .fl-top h2 .small { display: inline; font-size: inherit; } .fl-face { padding-top: 20px; } .fl-face h3 { font-size: 48px; } }
+@media (max-width: 960px) and (max-height: 700px) { .fl-pin { --d: 62px; } .fl-art { --sky: 84px; } .fl-end { font-size: 16px; } .fl-art h2 { font-size: 32px; top: 10px; } .fl-face { padding-top: 10px; } .fl-face h3 { font-size: 46px; } }
 
 @media (min-width: 961px) {
   .flip { height: 210vh; }
-  .fl-top { padding: 12px 24px 14px; } .fl-top h2 { font-size: clamp(38px, 4vw, 64px); } .fl-top h2 span, .fl-top h2 .small { display: inline; font-size: inherit; margin: 0; }
-  .fl-scene img { width: 100%; top: 50%; transform: translate3d(-50%, calc(var(--y0) + var(--y1) * var(--p, 0)), 0); }
-  .fl-scene.a { --y0: -44%; --y1: -6%; } .fl-scene.b { --y0: -54%; --y1: -16%; }
-  .fl-scene::after { content: none; }
-  .fl-switch { top: 20px; } .fl-switch button { font-size: 18px; min-width: 104px; min-height: 44px; }
-  .fl-card { left: max(32px, calc((100vw - 1320px) / 2)); right: auto; bottom: clamp(28px, 6vh, 72px); width: clamp(380px, 32vw, 470px); transform: translate3d(var(--go), 0, 0); }
-  .fl-face { padding: 30px 32px 32px; align-items: flex-start; text-align: left; border-radius: 20px; }
-  .fl-q { font-size: 26px; } .fl-face h3 { font-size: clamp(84px, 9vw, 132px); margin: 4px 0 12px; }
-  .fl-face .say { font-size: 18px; line-height: 1.5; } .fl-face .say .more { display: inline; }
-  .fl-buy { margin-top: 18px; } .fl-buy .what { font-size: 18px; margin-bottom: 14px; } .fl-buy .what a { font-size: 24px; }
-  .fl-still { left: auto; right: 22vw; transform: none; bottom: 6vh; } .fl-still.a { height: 44vh; } .fl-still.b { height: 62vh; right: auto; left: 24vw; }
-  .fl-grab { top: 200px; bottom: 0; left: 30%; right: 30%; }
+  .fl-pin { --t: clamp(200px, 40vh, 420px); --d: clamp(104px, 17vh, 160px); }
+  .fl-art { --sky: 17%; --edge: 9vw; }
+  .fl-art h2 { top: clamp(12px, 2.6vh, 28px); font-size: clamp(52px, 9.4vh, 104px); } .fl-art h2 .small { font-size: .42em; }
+  .fl-end { font-size: 26px; } .fl-cloud { display: block; }
+  .fl-disc { top: 62%; }
+  .fl-herb.h1 { --w: 140px; --x: 27%; --y: 48%; } .fl-herb.h2 { --w: 150px; --x: 64%; --y: 40%; } .fl-herb.h3 { --w: 112px; --x: 66%; --y: 66%; }
+  .fl-face { display: flex; align-items: center; gap: 40px; text-align: left; padding: 18px max(32px, calc((100vw - 1320px) / 2)) 22px; } .fl-face.b { flex-direction: row-reverse; text-align: right; }
+  .fl-q { font-size: 26px; } .fl-face h3 { font-size: clamp(84px, 13vh, 124px); margin: 2px 0 0; }
+  .fl-tx { max-width: 620px; } .fl-face .say { font-size: 18px; line-height: 1.45; } .fl-face .say .more { display: inline; }
+  .fl-buy { display: flex; align-items: center; gap: 22px; margin-top: 12px; flex-wrap: wrap; } .fl-face.b .fl-buy { justify-content: flex-end; } .fl-buy .what { font-size: 18px; margin: 0; } .fl-buy .what a { font-size: 24px; }
+  .fl-buy .chunk { width: auto; min-width: 200px; } .fl-msg:empty { display: none; }
 }
-@media (min-width: 961px) and (max-height: 720px) { .fl-face { padding: 20px 26px 22px; } .fl-face h3 { font-size: 84px; margin-bottom: 6px; } .fl-face .say { font-size: 16px; } .fl-buy { margin-top: 10px; } .fl-buy .what { margin-bottom: 8px; } .fl-card { bottom: 24px; } }
+@media (min-width: 961px) and (max-height: 720px) { .fl-art h2 span, .fl-art h2 .small { display: inline; font-size: inherit; } .fl-face { padding-top: 12px; padding-bottom: 14px; } .fl-face .say { font-size: 16px; } }

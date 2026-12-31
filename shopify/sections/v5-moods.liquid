@@ -9,7 +9,7 @@
           {%- if block.settings.image != blank -%}
             {{ block.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400,700,1000', sizes: '(max-width: 960px) 90vw, 500px' }}
           {%- else -%}
-            <img src="{{ fallback | asset_url }}" alt="{{ block.settings.title | escape }} illustration" width="1000" height="1250" loading="lazy">
+            <img data-src="{{ fallback | asset_url }}" data-srcset="{{ fallback | replace: '.webp', '-800.webp' | asset_url }} 800w, {{ fallback | asset_url }} 1000w" sizes="(max-width: 960px) 92vw, 500px" alt="{{ block.settings.title | escape }} illustration" width="1000" height="1250" loading="lazy">
           {%- endif -%}
         </div>
         <div class="pt"><h3>{{ block.settings.title | escape }}</h3><p class="sub">{{ block.settings.sub | escape }}</p></div>
