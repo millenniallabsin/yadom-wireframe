@@ -27,70 +27,42 @@
         "look": "black"
       }
     },
-    "loud": {
-      "type": "v5-loud",
-      "settings": {
-        "small": "Made for",
-        "line_1": "every mood",
-        "line_2": "of your day",
-        "small_after": "Shop for"
-      },
+    "flip": {
+      "type": "v5-flip",
       "blocks": {
-        "photo_1": {
-          "type": "photo",
+        "reset": {
+          "type": "side",
           "settings": {
-            "photo": "shopify://shop_images/yadom-inhaler-step-reset.jpg"
-          }
-        },
-        "photo_2": {
-          "type": "photo",
-          "settings": {
-            "photo": "shopify://shop_images/yadom-lotion-step-recovery.jpg"
-          }
-        },
-        "photo_3": {
-          "type": "photo",
-          "settings": {
-            "photo": "shopify://shop_images/yadom-inhaler-look-pocket.jpg"
-          }
-        },
-        "photo_4": {
-          "type": "photo",
-          "settings": {
-            "photo": "shopify://shop_images/yadom-lotion-step-unwind.jpg"
-          }
-        },
-        "card_inhaler": {
-          "type": "product",
-          "settings": {
+            "question": "Feeling foggy?",
+            "title": "Reset",
+            "line": "Meet Reset. This range is your refresh button.",
+            "more": "For foggy mornings, long meetings and that 4pm slump.",
             "product": "herbal-inhaler",
             "pack": "Pack of 4",
-            "image": "shopify://shop_images/yadom-inhaler-pack-of-4-new.jpg",
-            "line": "A pocket-sized herbal aroma inhaler for quick, cooling resets.",
-            "size": "Pack of 4",
-            "look": "green"
+            "size": "Pack of 4"
           }
         },
-        "card_lotion": {
-          "type": "product",
+        "relax": {
+          "type": "side",
           "settings": {
+            "question": "Feeling wired?",
+            "title": "Relax",
+            "line": "Meet Relax. This range is your off switch.",
+            "more": "For long days, tired muscles and minds that won’t slow down.",
             "product": "magnesium-body-lotion",
             "pack": "250 ml",
-            "image": "shopify://shop_images/yadom-lotion-front-cream.jpg",
-            "line": "A rich magnesium lotion for your sleep routine.",
-            "size": "250 ml",
-            "look": "maroon"
+            "size": "250 ml"
           }
         }
       },
       "block_order": [
-        "photo_1",
-        "photo_2",
-        "photo_3",
-        "photo_4",
-        "card_inhaler",
-        "card_lotion"
-      ]
+        "reset",
+        "relax"
+      ],
+      "settings": {
+        "small": "Made for",
+        "heading": "every mood of your day"
+      }
     },
     "launch_banner": {
       "type": "v5-banner",
@@ -370,7 +342,7 @@
     "news",
     "welcome",
     "strip_1",
-    "loud",
+    "flip",
     "picks",
     "strip_2",
     "reset",
