@@ -1,0 +1,81 @@
+{%- comment -%} Reset and Relax in one held section. Scrolling flips the 3D product, the scene and the card from Reset to Relax. Name, pack and price come from the product. {%- endcomment -%}
+{{ 'v5-flip.css' | asset_url | stylesheet_tag }}
+<section class="flip" id="every-mood" data-side="reset" data-stage="{{ 'v5-flip-3d.js' | asset_url }}" aria-labelledby="every-mood-title">
+  <div class="fl-pin">
+    <div class="fl-top"><h2 id="every-mood-title"><span class="small">{{ section.settings.small | escape }}</span> <span>{{ section.settings.heading | escape }}</span></h2></div>
+    <div class="fl-art">
+      {%- for block in section.blocks limit: 2 -%}
+        {%- assign art = 'v5-illo-reset.webp' -%}{%- if forloop.index == 2 -%}{%- assign art = 'v5-illo-relax.webp' -%}{%- endif -%}
+        <div class="fl-scene {% cycle 'scene': 'a', 'b' %}">
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '800,1200,1600,2000,2400', sizes: '(max-width: 960px) 160vw, 100vw', alt: '' | replace: ' src="', ' data-src="' | replace: ' srcset="', ' data-srcset="' }}
+          {%- else -%}
+            <img data-src="{{ art | asset_url }}" data-srcset="{{ art | replace: '.webp', '-800.webp' | asset_url }} 800w, {{ art | asset_url }} 1000w" sizes="(max-width: 960px) 160vw, 100vw" alt="" width="1000" height="1250" loading="lazy">
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+      <span class="fl-edge" aria-hidden="true"></span>
+      <div class="fl-switch" role="group" aria-label="Choose a mood">{%- for block in section.blocks limit: 2 -%}<button type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ block.settings.title | escape }}</button>{%- endfor -%}</div>
+    </div>
+    <div class="fl-card">
+      {%- for block in section.blocks limit: 2 -%}
+        {%- liquid
+          assign p = block.settings.product
+          assign v = p.selected_or_first_available_variant
+          for x in p.variants
+            if block.settings.pack != blank and x.title contains block.settings.pack
+              assign v = x
+              break
+            endif
+          endfor
+        -%}
+        <div class="fl-face {% cycle 'face': 'a', 'b' %}" {{ block.shopify_attributes }}>
+          <p class="fl-q">{{ block.settings.question | escape }}</p>
+          <h3>{{ block.settings.title | escape }}</h3>
+          <p class="say">{{ block.settings.line | escape }}<span class="more"> {{ block.settings.more | escape }}</span></p>
+          {%- if p != blank -%}
+          <div class="fl-buy">
+            <p class="what"><a href="{{ v.url }}">{% render 'v5-name', title: p.title %}</a> {{ block.settings.size | escape }}, <b>{% render 'v5-inr', cents: v.price %}</b></p>
+            <button class="chunk big" type="button" data-add="{{ v.id }}" aria-label="Add to cart: {% render 'v5-name', title: p.title %}, {{ block.settings.size | escape }}"{% unless v.available %} disabled{% endunless %}>{% if v.available %}Add to cart{% else %}Sold out{% endif %}</button>
+            <small class="fl-msg" role="alert"></small>
+          </div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    <img class="fl-still a" data-src="{{ 'v5-still-inhaler.webp' | asset_url }}" alt="" width="760" height="560" loading="lazy">
+    <img class="fl-still b" data-src="{{ 'v5-still-lotion.webp' | asset_url }}" alt="" width="420" height="840" loading="lazy">
+    <canvas aria-hidden="true"></canvas>
+    <div class="fl-grab" aria-hidden="true"></div>
+  </div>
+</section>
+<script src="{{ 'v5-flip.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Reset and Relax flip",
+  "settings": [
+    { "type": "text", "id": "small", "label": "Small line", "default": "Made for" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "every mood of your day" }
+  ],
+  "blocks": [
+    {
+      "type": "side",
+      "name": "Side",
+      "limit": 2,
+      "settings": [
+        { "type": "paragraph", "content": "The first side is Reset with the 3D inhaler on green, the second is Relax with the 3D lotion on maroon." },
+        { "type": "text", "id": "question", "label": "Small line" },
+        { "type": "text", "id": "title", "label": "Range" },
+        { "type": "text", "id": "line", "label": "Text, first line", "info": "Phones show only this line." },
+        { "type": "text", "id": "more", "label": "Text, the rest" },
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "pack", "label": "Pack to sell", "info": "Part of the pack's name, such as Pack of 4." },
+        { "type": "text", "id": "size", "label": "Words beside the price" },
+        { "type": "image_picker", "id": "image", "label": "Background illustration", "info": "Leave empty to use the current artwork." }
+      ]
+    }
+  ],
+  "max_blocks": 2
+}
+{% endschema %}
