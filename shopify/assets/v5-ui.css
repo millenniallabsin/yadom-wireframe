@@ -454,3 +454,6 @@ section.mood[id] { background: var(--c); color: var(--cream); scroll-margin-top:
 /* the Shop button looks like the one on yadom.life (client, 31 Dec) */
 .shopfab { min-height: 50px; padding: 0 20px 0 18px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 0 var(--ink); right: 20px; }
 .vfeed { width: min(1200px, 100% - var(--gut) * 2); margin: 0 auto; }
+/* phone: "Scroll down" sits left of the Shop button; ingredient cards share one height */
+@media (max-width: 960px) { .notes { grid-template-rows: auto; grid-auto-rows: 1fr; } }
+@media (max-width: 600px) { .hero .down { left: var(--gut); transform: none; bottom: calc(19px + env(safe-area-inset-bottom)); } }
