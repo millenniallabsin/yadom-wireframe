@@ -65,7 +65,7 @@
           "settings": {
             "product": "herbal-inhaler",
             "pack": "Pack of 4",
-            "image": "shopify://shop_images/yadom-inhaler-pack-of-4-cream.jpg",
+            "image": "shopify://shop_images/yadom-inhaler-pack-of-4-new.jpg",
             "line": "A pocket-sized herbal aroma inhaler for quick, cooling resets.",
             "size": "Pack of 4",
             "look": "green"
@@ -181,7 +181,7 @@
         "video_4"
       ],
       "settings": {
-        "heading": "On the trail",
+        "heading": "We’re louder on Instagram",
         "anchor": "trail",
         "instagram": "https://www.instagram.com/yadom_life"
       }
@@ -280,7 +280,8 @@
         "button": "Shop Herbal Inhaler",
         "look": "green",
         "anchor": "shop"
-      }
+      },
+      "disabled": true
     },
     "relax": {
       "type": "v5-mood",
@@ -292,7 +293,8 @@
         "button": "Shop Magnesium Lotion",
         "look": "maroon",
         "anchor": "relax"
-      }
+      },
+      "disabled": true
     },
     "duo": {
       "type": "v5-duo",
@@ -302,7 +304,7 @@
           "settings": {
             "product": "herbal-inhaler",
             "pack": "Pack of 4",
-            "image": "shopify://shop_images/yadom-inhaler-pack-of-4-cream.jpg",
+            "image": "shopify://shop_images/yadom-inhaler-pack-of-4-new.jpg",
             "line": "A pocket-sized herbal aroma inhaler for quick, cooling resets.",
             "size": "Pack of 4",
             "look": "green"
@@ -328,6 +330,38 @@
         "label": "Shop our two products"
       },
       "disabled": true
+    },
+    "picks": {
+      "type": "v5-picks",
+      "blocks": {
+        "reset": {
+          "type": "choice",
+          "settings": {
+            "question": "Feeling foggy?",
+            "title": "Reset",
+            "name": "Herbal Inhaler",
+            "product": "herbal-inhaler",
+            "look": "green"
+          }
+        },
+        "relax": {
+          "type": "choice",
+          "settings": {
+            "question": "Feeling wired?",
+            "title": "Relax",
+            "name": "Magnesium Lotion",
+            "product": "magnesium-body-lotion",
+            "look": "maroon"
+          }
+        }
+      },
+      "block_order": [
+        "reset",
+        "relax"
+      ],
+      "settings": {
+        "label": "Reset or Relax"
+      }
     }
   },
   "order": [
@@ -336,11 +370,12 @@
     "news",
     "welcome",
     "strip_1",
+    "loud",
+    "picks",
+    "strip_2",
     "reset",
     "relax",
     "moods",
-    "strip_2",
-    "loud",
     "duo",
     "trail",
     "strip_3",

@@ -1,20 +1,12 @@
-{%- comment -%} Shop popup: asks how you want to feel, then leads to that product page. Every Shop button that points to #shop opens it, on every page. The floating button is on the home page only; it stays away from the opening video and the game. {%- endcomment -%}
+{%- comment -%} Shop popup: asks how you want to feel, then leads to that product page. Every Shop button that points to #shop opens it, on every page. The floating button is on the home page only; it is there from the first screen and stays away from the game. {%- endcomment -%}
 {%- if template.name == 'index' and template.suffix == blank -%}
-<button class="shopfab" id="shopfab" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8h14l1 13H4z"/><path d="M8.500 11V7a3.500 3.500 0 0 1 7 0v4"/></svg>{{ section.settings.button | escape }}</button>
+<button class="shopfab show" id="shopfab" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>{{ section.settings.button | escape }}</button>
 {%- endif -%}
 <dialog class="shoppop" id="shoppop" aria-labelledby="shoppop-title">
   <button class="spx" type="button" aria-label="Close">✕</button>
   <h2 id="shoppop-title">{{ section.settings.heading | escape }}</h2>
   <div class="spgrid">
-    {%- for block in section.blocks -%}
-      {%- assign p = block.settings.product -%}
-      {%- if p == blank -%}{%- continue -%}{%- endif -%}
-      {%- assign art = 'v5-illo-reset.webp' -%}{%- if block.settings.look == 'maroon' -%}{%- assign art = 'v5-illo-relax.webp' -%}{%- endif -%}
-      <a class="spc" href="{{ p.url }}" style="--c:var(--{{ block.settings.look }})" {{ block.shopify_attributes }}>
-        <img src="{{ art | replace: '.webp', '-800.webp' | asset_url }}" alt="" width="800" height="1000" loading="lazy">
-        <span class="spt"><span class="spq">{{ block.settings.question | escape }}</span><b>{{ block.settings.title | escape }}</b><span class="spn">{{ block.settings.name | escape }}</span></span>
-      </a>
-    {%- endfor -%}
+    {%- for block in section.blocks -%}{% render 'v5-pick-card', block: block %}{%- endfor -%}
   </div>
 </dialog>
 <script>
@@ -30,10 +22,10 @@
     pop.addEventListener("click", function (e) { if (e.target === pop || e.target.closest(".spx")) pop.close(); });
     window.addEventListener("pageshow", function () { if (pop.open) pop.close(); });
     if (!fab) return;
-    var inView = {}, block = [document.querySelector(".hero"), document.getElementById("sun-game")].filter(Boolean);
+    var inView = {}, block = [document.getElementById("sun-game")].filter(Boolean);
     function paint() { fab.classList.toggle("show", !inView.own && !block.some(function (el, i) { return inView[i]; })); }
     if (!("IntersectionObserver" in window)) return fab.classList.add("show");
-    block.forEach(function (el, i) { inView[i] = i === 0; el.dataset.fab = i; });
+    block.forEach(function (el, i) { inView[i] = false; el.dataset.fab = i; });
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { inView[e.target.dataset.fab] = e.isIntersecting; }); paint(); }, { rootMargin: "-35% 0px -20% 0px" });
     block.forEach(function (el) { io.observe(el); });
     /* on phones it steps aside while a mood section's own Shop button is on screen */

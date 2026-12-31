@@ -6,43 +6,29 @@
         "feature_1": {
           "type": "feature",
           "settings": {
-            "icon": "night",
-            "label": "Night unwind"
+            "icon": "leaf-tick",
+            "label": "Paraben-free"
           }
         },
         "feature_2": {
           "type": "feature",
           "settings": {
-            "icon": "relax",
-            "label": "Relaxation"
+            "icon": "non-sticky",
+            "label": "Non-sticky"
           }
         },
         "feature_3": {
           "type": "feature",
           "settings": {
-            "icon": "body",
-            "label": "Legs, feet & neck"
+            "icon": "lotion-drop",
+            "label": "3 rich butters"
           }
         },
         "feature_4": {
           "type": "feature",
           "settings": {
-            "icon": "workout",
-            "label": "Post-workout"
-          }
-        },
-        "feature_5": {
-          "type": "feature",
-          "settings": {
-            "icon": "bedtime",
-            "label": "Bedtime ritual"
-          }
-        },
-        "feature_6": {
-          "type": "feature",
-          "settings": {
-            "icon": "massage",
-            "label": "Body massage"
+            "icon": "relax",
+            "label": "Calming"
           }
         },
         "why_7": {
@@ -103,16 +89,6 @@
             "title": "Shipping & returns",
             "text": "<p>Shipping is free on every order, across India. We usually dispatch within 1 business day. Delivery takes 3 to 5 business days in metro cities and 5 to 8 elsewhere. Prepaid orders only, no COD.</p><p>We do not accept returns of opened or used products. If something arrives damaged, defective, wrong or missing, write to us within 7 days of delivery at care@yadom.life or on WhatsApp at +91 93194 03111. You can cancel any time before your order is dispatched.</p>"
           }
-        },
-        "pair": {
-          "type": "pair",
-          "settings": {
-            "heading": "Goes well with",
-            "product": "herbal-inhaler",
-            "pack": "Pack of 2",
-            "image": "shopify://shop_images/5_06f1e97d-3b54-40e9-8b04-22e1a86f460a.png",
-            "line": "Pack of 2. Your daytime reset."
-          }
         }
       },
       "block_order": [
@@ -120,8 +96,6 @@
         "feature_2",
         "feature_3",
         "feature_4",
-        "feature_5",
-        "feature_6",
         "why_7",
         "why_8",
         "why_9",
@@ -130,8 +104,7 @@
         "accordion_16",
         "accordion_17",
         "accordion_18",
-        "accordion_19",
-        "pair"
+        "accordion_19"
       ],
       "settings": {
         "subline": "Lavender & Chamomile with Arnica Extract · 250 ml",
@@ -141,7 +114,10 @@
         "unit": "bottle",
         "note": "Free shipping · Prepaid orders only",
         "why_heading": "Why you'll love it",
-        "pack_photos": true
+        "pack_photos": true,
+        "gallery_video": true,
+        "float_file": "v5-lotion-film",
+        "float_small_file": "v5-lotion-2"
       }
     },
     "strip": {
@@ -194,46 +170,46 @@
         "note_1": {
           "type": "note",
           "settings": {
-            "title": "The mineral soak",
+            "title": "Relax tired muscles",
             "names": "Magnesium chloride · Magnesium sulfate",
             "text": "The same minerals you find in a bath-salt soak, in a lotion you can take anywhere. The main event.",
-            "image": "shopify://shop_images/yadom-lotion-magnesium-salt.jpg"
+            "image": "shopify://shop_images/yadom-lotion-inside-relax-muscles.jpg"
           }
         },
         "note_2": {
           "type": "note",
           "settings": {
-            "title": "The mountain flower",
+            "title": "Soothe tight spots",
             "names": "Arnica montana flower extract",
             "text": "A bright yellow mountain flower that has been part of massage rituals for generations. Paired with magnesium for tight, tired spots.",
-            "image": "shopify://shop_images/yadom-lotion-arnica-flowers.jpg"
+            "image": "shopify://shop_images/yadom-lotion-inside-soothe-spots.jpg"
           }
         },
         "note_3": {
           "type": "note",
           "settings": {
-            "title": "The cool tingle",
-            "names": "Menthol",
-            "text": "The light, cool feeling you notice first. Gentle, normal, and it fades as you massage it in.",
-            "image": "shopify://shop_images/yadom-lotion-cool.jpg"
+            "title": "Calm before sleep",
+            "names": "Lavender and Chamomile essential oils",
+            "text": "A calm, floral scent that tells your body the day is done.",
+            "image": "shopify://shop_images/yadom-lotion-inside-calm-sleep.jpg"
           }
         },
         "note_4": {
           "type": "note",
           "settings": {
-            "title": "The soft finish",
+            "title": "Triple nourishment",
             "names": "Shea butter · Mango butter · Cocoa butter",
             "text": "Three rich butters that melt in and leave skin soft, never sticky. Your sheets will thank you.",
-            "image": "shopify://shop_images/yadom-lotion-butters.jpg"
+            "image": "shopify://shop_images/yadom-lotion-inside-triple-nourishment.jpg"
           }
         },
         "note_5": {
           "type": "note",
           "settings": {
-            "title": "The slow exhale",
-            "names": "Lavender oil · Chamomile oil",
-            "text": "The last thing you notice. A calm, floral scent that tells your body the day is done.",
-            "image": "shopify://shop_images/yadom-lotion-calm-scent.jpg"
+            "title": "The cool tingle",
+            "names": "Menthol",
+            "text": "A light, cool feeling as you massage it in. Gentle, normal, and it fades.",
+            "image": "shopify://shop_images/yadom-lotion-inside-cool-tingle.jpg"
           }
         }
       },
@@ -246,7 +222,7 @@
       ],
       "settings": {
         "heading": "What's inside",
-        "lead": "Five ingredients, one slow ritual. Here is what each one brings.",
+        "lead": "Minerals, flowers and rich butters. Here’s what each one does for you.",
         "fine": "Ingredient descriptions are general and not test results for this product."
       }
     },
@@ -273,11 +249,43 @@
     "videos": {
       "type": "v5-videos",
       "settings": {
-        "heading": "In your hands",
+        "heading": "Join the Yadom crew",
         "lead": "Real people, real bottles. Tag @yadom_life and you might end up here.",
         "anchor": "videos",
         "instagram": "https://www.instagram.com/yadom_life"
-      }
+      },
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {
+            "file": "v5-lotion-1"
+          }
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {
+            "file": "v5-lotion-2"
+          }
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {
+            "file": "v5-lotion-3"
+          }
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {
+            "file": "v5-lotion-4"
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4"
+      ]
     },
     "faq": {
       "type": "v5-faq",
@@ -367,29 +375,29 @@
         "spot_1": {
           "type": "spot",
           "settings": {
-            "title": "Neck",
-            "image": "shopify://shop_images/yadom-lotion-spot-neck.jpg"
+            "title": "Take 2-3 pumps",
+            "image": "shopify://shop_images/yadom-lotion-how-1-pump.jpg"
           }
         },
         "spot_2": {
           "type": "spot",
           "settings": {
-            "title": "Shoulders",
-            "image": "shopify://shop_images/yadom-lotion-spot-shoulders.jpg"
+            "title": "Apply on tired muscles",
+            "image": "shopify://shop_images/yadom-lotion-how-2-apply.jpg"
           }
         },
         "spot_3": {
           "type": "spot",
           "settings": {
-            "title": "Elbows",
-            "image": "shopify://shop_images/yadom-lotion-spot-elbows.jpg"
+            "title": "Massage in slow circles",
+            "image": "shopify://shop_images/yadom-lotion-how-3-massage.jpg"
           }
         },
         "spot_4": {
           "type": "spot",
           "settings": {
-            "title": "Legs",
-            "image": "shopify://shop_images/yadom-lotion-spot-legs.jpg"
+            "title": "Relax mode: on",
+            "image": "shopify://shop_images/yadom-lotion-how-4-relax.jpg"
           }
         }
       },
@@ -400,15 +408,15 @@
         "spot_4"
       ],
       "settings": {
-        "heading": "Where to massage it in"
+        "heading": "How to use"
       }
     }
   },
   "order": [
     "main",
     "strip",
-    "spots",
     "videos",
+    "spots",
     "steps",
     "inside",
     "reviews",

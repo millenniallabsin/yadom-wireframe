@@ -123,7 +123,12 @@
     var look = function (v) { var p = v.getAttribute("data-poster"); if (p && !v.poster) v.poster = p; };
     if ("IntersectionObserver" in window) {
       var stills = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { stills.unobserve(e.target); look(e.target); } }); }, { rootMargin: "2000px 600px" });
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { load(v); if (!reduce) v.play().catch(function () {}); } else v.pause(); }); }, { threshold: .25 });
+      /* they start just before they are on screen and loop for as long as any part shows */
+      var near = [], go = function () { if (!reduce) near.forEach(function (v) { if (v.paused) v.play().catch(function () {}); }); };
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target, i = near.indexOf(v); if (e.isIntersecting) { load(v); if (i < 0) near.push(v); } else { if (i > -1) near.splice(i, 1); v.pause(); } }); go(); }, { rootMargin: "300px 0px" });
+      /* phones can stop videos on their own (low battery, switching apps): any touch or coming back starts them again */
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) go(); });
+      ["touchend", "click"].forEach(function (n) { document.addEventListener(n, go, { passive: true }); });
       var ahead = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { ahead.unobserve(e.target); load(e.target); } }); }, { rootMargin: window.innerWidth <= 960 ? "700px 0px" : "1600px 600px" });
       tiles.forEach(function (v) { afterFirst(function () { stills.observe(v); }); io.observe(v); ahead.observe(v); });
     } else tiles.forEach(function (v) { look(v); load(v); });

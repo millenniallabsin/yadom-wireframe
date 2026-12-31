@@ -1,0 +1,9 @@
+{%- comment -%} One Reset or Relax card, the same in the Shop popup and on the home page. block: choice block {%- endcomment -%}
+{%- assign p = block.settings.product -%}
+{%- if p != blank -%}
+{%- assign art = 'v5-illo-reset.webp' -%}{%- if block.settings.look == 'maroon' -%}{%- assign art = 'v5-illo-relax.webp' -%}{%- endif -%}
+<a class="spc" href="{{ p.url }}" style="--c:var(--{{ block.settings.look }})" {{ block.shopify_attributes }}>
+  <img src="{{ art | replace: '.webp', '-800.webp' | asset_url }}" alt="" width="800" height="1000" loading="lazy">
+  <span class="spt"><span class="spq">{{ block.settings.question | escape }}</span><b>{{ block.settings.title | escape }}</b><span class="spn">{{ block.settings.name | escape }}</span></span>
+</a>
+{%- endif -%}

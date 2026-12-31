@@ -15,7 +15,7 @@
           "type": "pack_photo",
           "settings": {
             "pack": "Pack of 4",
-            "image": "shopify://shop_images/yadom-inhaler-pack-of-4-cream.jpg"
+            "image": "shopify://shop_images/yadom-inhaler-pack-of-4-new.jpg"
           }
         },
         "pack_photo_3": {
@@ -39,18 +39,11 @@
             "label": "Non-addictive"
           }
         },
-        "feature_6": {
-          "type": "feature",
-          "settings": {
-            "icon": "pocket-size",
-            "label": "Pocket-sized"
-          }
-        },
         "feature_7": {
           "type": "feature",
           "settings": {
             "icon": "cooling",
-            "label": "Cooling"
+            "label": "Cool hit"
           }
         },
         "feature_8": {
@@ -58,13 +51,6 @@
           "settings": {
             "icon": "botanicals",
             "label": "15 botanicals"
-          }
-        },
-        "feature_9": {
-          "type": "feature",
-          "settings": {
-            "icon": "share",
-            "label": "Easy to share"
           }
         },
         "why_10": {
@@ -91,12 +77,6 @@
             "text": "An open jar you hold near your nose. Nothing touches you, so you can pass it to a friend."
           }
         },
-        "store_14": {
-          "type": "store",
-          "settings": {
-            "logo": "instamart"
-          }
-        },
         "store_15": {
           "type": "store",
           "settings": {
@@ -108,13 +88,6 @@
           "settings": {
             "logo": "amazon",
             "link": "https://www.amazon.in/dp/B0HCZZ3QWS"
-          }
-        },
-        "store_17": {
-          "type": "store",
-          "settings": {
-            "logo": "flipkart",
-            "link": "https://www.flipkart.com/yadom-life-herbal-inhaler-traditional-ingredients/p/itmf14f4c55a8411?pid=BPRHPY2FRZKMQS2X"
           }
         },
         "accordion_22": {
@@ -151,17 +124,6 @@
             "title": "Shipping & returns",
             "text": "<p>Shipping is free on every order, across India. We usually dispatch within 1 business day. Delivery takes 3 to 5 business days in metro cities and 5 to 8 elsewhere. Prepaid orders only, no COD.</p><p>We do not accept returns of opened or used products. If something arrives damaged, defective, wrong or missing, write to us within 7 days of delivery at care@yadom.life or on WhatsApp at +91 93194 03111. You can cancel any time before your order is dispatched.</p>"
           }
-        },
-        "pair": {
-          "type": "pair",
-          "settings": {
-            "heading": "Goes well with",
-            "product": "magnesium-body-lotion",
-            "pack": "250 ml",
-            "image": "shopify://shop_images/yadom-lotion-front-cream.jpg",
-            "tag": "New",
-            "line": "New from Yadom Life. Your evening wind-down."
-          }
         }
       },
       "block_order": [
@@ -170,24 +132,19 @@
         "pack_photo_3",
         "feature_4",
         "feature_5",
-        "feature_6",
-        "feature_7",
         "feature_8",
-        "feature_9",
+        "feature_7",
         "why_10",
         "why_11",
         "why_12",
         "why_13",
-        "store_14",
         "store_15",
         "store_16",
-        "store_17",
         "accordion_22",
         "accordion_23",
         "accordion_24",
         "accordion_25",
-        "accordion_26",
-        "pair"
+        "accordion_26"
       ],
       "settings": {
         "lede": "A pocket-sized herbal aroma inhaler for quick, cooling resets.",
@@ -253,46 +210,46 @@
         "note_1": {
           "type": "note",
           "settings": {
-            "title": "The cold hit",
+            "title": "The cool hit",
             "names": "Menthol · Camphor · Borneol · Bhimsen camphor",
             "text": "Four cooling aromatics layered so the cold arrives sharp and then holds. The part that widens your eyes.",
-            "image": "shopify://shop_images/yadom-inhaler-note-cold.jpg"
+            "image": "shopify://shop_images/yadom-inhaler-inside-cool-hit.jpg"
           }
         },
         "note_2": {
           "type": "note",
           "settings": {
-            "title": "The clearing",
+            "title": "Breathe easy",
             "names": "Eucalyptus leaf oil · Peppermint leaf",
             "text": "The wide, green, open-window note. Your nose knows it before your brain does.",
-            "image": "shopify://shop_images/yadom-inhaler-note-clearing.jpg"
+            "image": "shopify://shop_images/yadom-inhaler-inside-breathe-easy.jpg"
           }
         },
         "note_3": {
           "type": "note",
           "settings": {
-            "title": "The Indian floor",
+            "title": "Herbal freshness",
             "names": "Tulsi · Ginger · Lemongrass",
             "text": "The reason Yadom smells like something rather than just cold.",
-            "image": "shopify://shop_images/yadom-inhaler-note-floor.jpg"
+            "image": "shopify://shop_images/yadom-inhaler-inside-herbal-freshness.jpg"
           }
         },
         "note_4": {
           "type": "note",
           "settings": {
-            "title": "The warm edge",
+            "title": "The warm kick",
             "names": "Clove · Cinnamon bark · Star anise · Bay leaf",
             "text": "Spice-rack aromatics that round the sharpness off, so a deep inhale feels full.",
-            "image": "shopify://shop_images/yadom-inhaler-note-warm-flat.jpg"
+            "image": "shopify://shop_images/yadom-inhaler-inside-warm-kick.jpg"
           }
         },
         "note_5": {
           "type": "note",
           "settings": {
-            "title": "The soft landing",
+            "title": "The calm finish",
             "names": "Lavender · Orange peel",
             "text": "The last thing you notice after the cold. Bright, then quiet.",
-            "image": "shopify://shop_images/yadom-inhaler-note-soft-flat.jpg"
+            "image": "shopify://shop_images/yadom-inhaler-inside-calm-finish.jpg"
           }
         }
       },
@@ -363,7 +320,7 @@
         "video_4"
       ],
       "settings": {
-        "heading": "In your hands",
+        "heading": "Join the Yadom crew",
         "lead": "Real people, real jars. Tag @yadom_life and you might end up here.",
         "anchor": "videos",
         "instagram": "https://www.instagram.com/yadom_life"

@@ -2,6 +2,9 @@
 <section class="ugc has-dots" id="{{ section.settings.anchor | default: 'trail' | handle }}" aria-label="{{ section.settings.heading | escape }}"><div class="dots y" aria-hidden="true"></div>
   <h2 class="sec-h">{{ section.settings.heading | escape }}</h2>
   {%- if section.settings.lead != blank -%}<p class="lead">{{ section.settings.lead | escape }}</p>{%- endif -%}
+  {%- assign feed = section.blocks | where: 'type', '@app' | first -%}
+  {%- for block in section.blocks -%}{%- if block.type contains 'shopify://apps' -%}{%- assign feed = block -%}{%- break -%}{%- endif -%}{%- endfor -%}
+  {%- if feed != blank -%}<div class="vfeed">{% render feed %}</div>{%- else -%}
   <div class="vrow">
     {%- for block in section.blocks -%}
       {%- liquid
@@ -28,6 +31,7 @@
       {%- endif -%}
     {%- endfor -%}
   </div>
+  {%- endif -%}
   <div class="cta">
     {%- if section.settings.instagram != blank -%}<a class="chunk cream big" href="{{ section.settings.instagram }}" target="_blank" rel="noopener">Instagram · @yadom_life</a>{%- endif -%}
     {%- if section.settings.linkedin != blank -%}<a class="chunk cream big" href="{{ section.settings.linkedin }}" target="_blank" rel="noopener">LinkedIn · Yadom Life</a>{%- endif -%}
@@ -69,6 +73,9 @@
   ],
   "blocks": [
     {
+      "type": "@app"
+    },
+    {
       "type": "video",
       "name": "Video",
       "settings": [
@@ -92,7 +99,7 @@
       ]
     }
   ],
-  "max_blocks": 4,
+  "max_blocks": 5,
   "presets": [
     {
       "name": "Customer videos"

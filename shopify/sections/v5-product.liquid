@@ -42,6 +42,32 @@
     assign float_small = float_mp4s.first.url
     assign float_poster = section.settings.video.preview_image | image_url: width: 200
   endif
+  if float_src == blank and section.settings.float_file != blank
+    assign float_src = section.settings.float_file | append: '.mp4' | asset_url
+    assign float_small = section.settings.float_small_file | default: section.settings.float_file | append: '.mp4' | asset_url
+    assign float_poster = section.settings.float_small_file | default: section.settings.float_file | append: '.webp' | asset_url
+  endif
+  assign film = blank
+  assign film_after = 0
+  if section.settings.gallery_video
+    for m in product.media
+      if m.media_type == 'video'
+        assign film = m
+        break
+      endif
+      if m.media_type == 'image'
+        assign film_after = film_after | plus: 1
+      endif
+    endfor
+    assign film_files = film.sources | where: 'format', 'mp4' | sort: 'height'
+    assign film_src = film_files | last | map: 'url' | first
+    for source in film_files
+      if source.height >= 720
+        assign film_src = source.url
+        break
+      endif
+    endfor
+  endif
 -%}
 <section class="buy" id="buy">
   <div class="wrap buy-grid">
@@ -61,10 +87,12 @@
         {%- assign skip_name = section.settings.skip_image.src | split: '?' | first | split: '/' | last -%}
         {%- for image in product.images -%}
           {%- assign image_name = image.src | split: '?' | first | split: '/' | last -%}
+          {%- if film != blank and film_src != blank and forloop.index0 == film_after -%}{% render 'v5-film-thumb', film: film, src: film_src %}{%- endif -%}
           {%- if skip_name != blank and image_name == skip_name -%}{%- continue -%}{%- endif -%}
           {%- assign other_pack = false -%}
           {%- if section.settings.pack_photos and image.id != hero_key -%}{%- for v in product.variants -%}{%- if v.image.id == image.id -%}{%- assign other_pack = true -%}{%- endif -%}{%- endfor -%}{%- endif -%}
           <button type="button" aria-label="Image {{ forloop.index }}"{% if image.id == hero_key %} aria-current="true"{% endif %}{% if other_pack %} hidden{% endif %} data-image="{{ image.id }}" data-src="{{ image | image_url: width: 1200 }}" data-alt="{{ image.alt | default: product.title | escape }}"><img {% if image.id == hero_key %}fetchpriority="high" src{% else %}data-src{% endif %}="{{ image | image_url: width: 200 }}" alt="" width="100" height="100"></button>{%- endfor -%}
+        {%- if film != blank and film_src != blank and film_after >= product.images.size -%}{% render 'v5-film-thumb', film: film, src: film_src %}{%- endif -%}
       </div>
       {%- endif -%}
       {%- if float_src != blank -%}
@@ -171,6 +199,23 @@
 {
   "name": "Product",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "gallery_video",
+      "label": "Show the product's video among the photos",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "float_file",
+      "label": "Built-in floating video",
+      "info": "Used when no video is picked."
+    },
+    {
+      "type": "text",
+      "id": "float_small_file",
+      "label": "Built-in floating video, small copy"
+    },
     {
       "type": "text",
       "id": "subline",
@@ -308,6 +353,18 @@
             {
               "value": "share",
               "label": "Share"
+            },
+            {
+              "value": "leaf-tick",
+              "label": "Leaf with a tick"
+            },
+            {
+              "value": "non-sticky",
+              "label": "Hand with a sparkle"
+            },
+            {
+              "value": "lotion-drop",
+              "label": "Drop of lotion"
             }
           ],
           "default": "herbal"

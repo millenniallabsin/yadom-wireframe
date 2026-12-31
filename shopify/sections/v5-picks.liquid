@@ -1,0 +1,28 @@
+{%- comment -%} Home page: the Reset and Relax cards side by side, same cards as the Shop popup. {%- endcomment -%}
+<section class="picks" id="shop" aria-label="{{ section.settings.label | escape }}">
+  <div class="spgrid">{%- for block in section.blocks -%}{% render 'v5-pick-card', block: block %}{%- endfor -%}</div>
+</section>
+
+{% schema %}
+{
+  "name": "Reset and Relax cards",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Name for screen readers", "default": "Reset or Relax" }
+  ],
+  "blocks": [
+    {
+      "type": "choice",
+      "name": "Choice",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Feeling foggy?" },
+        { "type": "text", "id": "title", "label": "Mood", "default": "Reset" },
+        { "type": "text", "id": "name", "label": "Product name", "default": "Herbal Inhaler" },
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "select", "id": "look", "label": "Colour", "options": [ { "value": "green", "label": "Green" }, { "value": "maroon", "label": "Maroon" } ], "default": "green" }
+      ]
+    }
+  ],
+  "max_blocks": 2,
+  "presets": [ { "name": "Reset and Relax cards" } ]
+}
+{% endschema %}

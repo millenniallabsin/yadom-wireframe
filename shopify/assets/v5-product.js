@@ -9,11 +9,25 @@
   /* pictures */
   var thumbs = $$("#thumbs button"), main = $("#gimg");
   var slide = Math.max(0, thumbs.findIndex(function (b) { return b.getAttribute("aria-current") === "true"; }));
+  /* the product's video sits over the main picture while its thumbnail is picked */
+  var reel;
+  function film(src) {
+    if (!src) { if (reel) { reel.hidden = true; $("video", reel).pause(); } return; }
+    if (!reel) {
+      reel = document.createElement("div"); reel.className = "reel";
+      reel.innerHTML = '<video muted loop playsinline aria-label="Product video"></video><button type="button" class="snd" aria-pressed="false">Sound on</button>';
+      main.parentNode.insertBefore(reel, main.nextSibling);
+      $("video", reel).src = src; $("video", reel).poster = main.src;
+      $("button", reel).addEventListener("click", function () { var v = $("video", reel); v.muted = !v.muted; this.textContent = v.muted ? "Sound on" : "Sound off"; this.setAttribute("aria-pressed", String(!v.muted)); v.play().catch(function () {}); });
+    }
+    reel.hidden = false; $("video", reel).play().catch(function () { $("video", reel).controls = true; });
+  }
   function show(i) {
     slide = (i + thumbs.length) % thumbs.length;
     var b = thumbs[slide];
     thumbs.forEach(function (o, k) { o.setAttribute("aria-current", String(k === slide)); });
     main.removeAttribute("srcset"); main.src = b.dataset.src; main.parentNode.style.background = b.dataset.bg || ""; main.alt = b.dataset.alt;
+    film(b.dataset.video);
     /* keep the picked thumbnail in view, in a row on phones and a column on laptops */
     var t = $("#thumbs"); t.scrollLeft = b.offsetLeft - t.offsetLeft - (t.clientWidth - b.offsetWidth) / 2; t.scrollTop = b.offsetTop - t.offsetTop - (t.clientHeight - b.offsetHeight) / 2;
   }

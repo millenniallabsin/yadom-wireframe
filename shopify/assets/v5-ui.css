@@ -247,11 +247,15 @@ body.template-product { --mood: var(--green); --mood-d: var(--green-d); } body.t
 /* price: no outline, saving on the right */
 .pricebox { padding: 10px 0; } .template-product .pricebox .save { margin-left: auto; padding: 4px 10px !important; border-radius: 6px; background: var(--mood) !important; color: var(--white) !important; }
 
-/* ingredients: the same card on every screen, picture on the left and words beside it, both centred on one line */
-.notes > div:has(.ipic) { grid-template-columns: 92px minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; gap: 0 var(--s4); align-items: start; padding: var(--s3); }
-.notes > div:has(.ipic) > h3 { grid-area: 2 / 2; margin: 0; } .notes > div:has(.ipic) > .ing { grid-area: 3 / 2; margin: 2px 0 0; } .notes > div:has(.ipic) > p:not(.ing) { grid-area: 4 / 2; margin: 6px 0 0; font-size: 15px; line-height: 1.4; }
-.notes > div:has(.ipic) > .ipic { grid-area: 1 / 1 / -1 / 2; align-self: center; margin: 0; padding: 0; } .notes > div .ipic img { aspect-ratio: 4/5; }
-@media (min-width: 961px) { .notes > div:has(.ipic) { grid-template-columns: 112px minmax(0, 1fr); } .notes > div:has(.ipic) > p:not(.ing) { font-size: 16px; } }
+/* ingredients: the photo fills the left of the card, the heading starts level with its top, every card is the same height */
+.notes { grid-auto-rows: 1fr; }
+.notes > div:has(.ipic) { grid-template-columns: 38% minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0 var(--s4); align-items: start; padding: 10px; }
+.notes > div:has(.ipic) > h3 { grid-area: 1 / 2; margin: 0; } .notes > div:has(.ipic) > .ing { grid-area: 2 / 2; margin: 10px 0 0; } .notes > div:has(.ipic) > p:not(.ing) { grid-area: 3 / 2; margin: 8px 0 0; font-size: 15px; line-height: 1.4; }
+.notes > div:has(.ipic) > .ipic { grid-area: 1 / 1 / -1 / 2; align-self: stretch; position: relative; min-height: 172px; margin: 0; padding: 0; background: none; } .notes > div .ipic img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border-radius: var(--r-s); }
+.notes > div > .ing { color: var(--red); opacity: 1; } .template-product-lotion .notes > div > .ing { color: var(--green-d); }
+.notes h3, .step h3 { text-box: trim-start cap alphabetic; }
+@media (max-width: 960px) { .notes { grid-auto-rows: auto; } .notes > header { margin-bottom: var(--s2); } }
+@media (min-width: 961px) { .notes > div:has(.ipic) > p:not(.ing) { font-size: 16px; } .notes > div:has(.ipic) > h3 { margin: 0; } }
 
 /* reviews: Judge.me's own content as one row of cards that swipes; arrows below on laptops */
 .reviews .jdgm-box { padding: 0; background: none; color: var(--ink); } .jdgm-box > div, .jdgm-box [style*="max-width"] { max-width: none !important; }
@@ -434,3 +438,19 @@ section.mood[id] { background: var(--c); color: var(--cream); scroll-margin-top:
 .pair h3 { margin: 0; font-size: 20px; line-height: 1.05; } .pair h3 a { color: inherit; text-decoration: none; }
 .pair p { margin: 2px 0 4px; font-size: var(--t1); line-height: 1.35; } .pair b { font-family: var(--head); font-weight: 900; font-size: var(--t4); line-height: 1.1; word-spacing: 0; } .pair s { margin-left: 6px; font-size: var(--t1); opacity: .75; } .pair em { display: inline-block; margin-left: 8px; padding: 4px 7px 3px; border-radius: 6px; background: #06911B; color: var(--white); font: 900 15px/1 var(--head); text-transform: uppercase; vertical-align: 2px; white-space: nowrap; word-spacing: 0; }
 .pair .chunk { background: var(--white); min-width: 62px; padding: 0 var(--s3); justify-content: center; } .pair .duo-msg { display: block; margin-top: var(--s2); } .pair .duo-msg:empty { display: none; }
+
+/* steps with a photo: the heading starts level with the top of the photo */
+.step:has(.spic) { grid-template-rows: auto 1fr; } .step:has(.spic) > h3 { grid-area: 1 / 2; margin: 0 0 14px; } .step:has(.spic) > p { grid-area: 2 / 2; } .step:has(.spic) > .spic { align-self: start; }
+/* four icons sit two by two on every screen */
+.feats:not(.six) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* how to use: captions share one height */
+.spots figure { display: flex; flex-direction: column; } .spots figcaption { flex: 1; display: grid; place-items: center; text-wrap: balance; line-height: 1.1; }
+/* the product's video in the gallery */
+.reel { position: absolute; inset: 0; } .reel video { width: 100%; height: 100%; object-fit: contain; } .reel .snd { position: absolute; left: 12px; bottom: 12px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(8, 0, 11, .7); color: var(--white); font-family: var(--head); font-weight: 900; font-size: 14px; text-transform: uppercase; cursor: pointer; } .garr { z-index: 2; }
+.thumbs .film { position: relative; } .thumbs .film::after { content: "\25B6"; position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 26px; height: 26px; padding-left: 2px; border-radius: 50%; background: var(--red); color: var(--white); font-size: 11px; }
+/* Reset and Relax side by side on the home page */
+.picks { padding: var(--gut); background: var(--cream); } .picks .spgrid { max-width: 1120px; margin: 0 auto; gap: var(--s3); } .picks .spt b { font-size: clamp(38px, 11vw, 44px); }
+@media (min-width: 961px) { .picks { padding: 48px var(--gut); } .picks .spgrid { gap: var(--s5); } .picks .spc img { aspect-ratio: 4/3; } .picks .spt { padding: var(--s4) var(--s5) var(--s5); font-size: 18px; } .picks .spt b { font-size: 64px; } }
+/* the Shop button looks like the one on yadom.life (client, 31 Dec) */
+.shopfab { min-height: 50px; padding: 0 20px 0 18px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 0 var(--ink); right: 20px; }
+.vfeed { width: min(1200px, 100% - var(--gut) * 2); margin: 0 auto; }
