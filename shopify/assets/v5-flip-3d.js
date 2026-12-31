@@ -42,7 +42,7 @@ async function create(canvas) {
     m.position.x -= c.x; m.position.y -= b.min.y; m.position.z -= c.z; g.add(m); g.scale.setScalar(1 / h); g.userData.wide = (b.max.x - b.min.x) / h; return g;
   };
   const sharp = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  lotion.scene.traverse((o) => { if (o.material && o.material.map) o.material.map.anisotropy = sharp; });
+  lotion.scene.traverse((o) => { if (o.material && o.material.map) { o.material.map.anisotropy = sharp; o.material.roughness = .6; o.material.envMapIntensity = .7; } /* keeps the print dark, not washed out by reflections */ });
   const mat = shade();
   const items = [stand(gltf.scene), stand(lotion.scene)].map((m, i) => {
     const slot = new THREE.Group(), tilt = new THREE.Group(), spin = new THREE.Group(); spin.add(m); tilt.add(spin); slot.add(tilt);
