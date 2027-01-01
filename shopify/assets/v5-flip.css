@@ -30,17 +30,15 @@
 .fl-far.gate { right: calc(var(--gx) * var(--u)); bottom: var(--gb); width: calc(170 * var(--u) * var(--gz)); height: calc(139 * var(--u) * var(--gz)); transform: translateX(var(--go2)); }
 .fl-near { --go2: calc(var(--b) * 30px); bottom: calc(var(--m) * .2 - 24 * var(--u)); } .fl-near.l { left: calc(-24 * var(--u) - var(--in)); width: calc(423 * var(--u)); height: calc(644 * var(--u)); transform: translateX(calc(var(--go2) * -1)); } .fl-near.r, .fl-near.auto { right: calc(-24 * var(--u) - var(--in)); width: calc(460 * var(--u)); height: calc(574 * var(--u)); transform: translateX(var(--go2)); } .fl-near.auto { right: calc(158 * var(--u) - var(--in)); width: calc(278 * var(--u)); height: calc(243 * var(--u)); bottom: calc(var(--m) * .2 - 28 * var(--u)); }
 .fl-kite { z-index: 1; width: var(--w); left: var(--x); top: var(--y); opacity: clamp(0, 1 - var(--e) * 3, 1); translate: 0 calc(var(--e) * -120px); transform-origin: 30% 100%; animation: fl-kite var(--s, 5s) ease-in-out infinite alternate; }
-.fl-kite.k1 { --w: 34px; --x: 35%; --y: calc(var(--st) - 16px); } .fl-kite.k2 { --w: 24px; --x: 47%; --y: calc(var(--st) - 52px); --s: 4.2s; } .fl-kite.k3 { --w: 32px; --x: 84%; --y: calc(var(--st) - 38px); --s: 5.6s; } .fl-kite.k4 { --w: 22px; --x: 72%; --y: calc(var(--st) + 2px); --s: 4.6s; }
+.fl-kite.k1 { --w: 34px; --x: 55%; --y: 20px; } .fl-kite.k2 { --w: 24px; --x: 67%; --y: 66px; --s: 4.2s; } .fl-kite.k3 { --w: 32px; --x: 84%; --y: 104px; --s: 5.6s; } .fl-kite.k4 { --w: 22px; --x: 91%; --y: 16px; --s: 4.6s; }
 @keyframes fl-kite { from { transform: translate(-5px, 6px) rotate(-7deg); } to { transform: translate(7px, -8px) rotate(8deg); } }
 /* the ground grows out of the text box: same colour, an ink outline and grass like the hills, and it covers the feet of the houses. It stands still: one curved edge sweeps the new colour over the ground and the box together (drawn in v5-flip.js) */
 .fl-mound { position: absolute; z-index: 1; left: 0; bottom: -1px; width: 100%; height: var(--m); color: var(--green); --g1: #5CB85F; --g2: #06911B; --p: #FFE8A2; --pc: #FFD300; --r: #D9C98A; } .fl-mound.b { color: var(--maroon); --g1: #8E2B3A; --g2: #571320; --p: #C9A3E0; --pc: #FFE8A2; --r: #A8606A; clip-path: inset(0 0 0 100%); }
 .fl-mound > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .earth { fill: currentColor; } .ink { fill: none; stroke: #1B0E12; stroke-width: 2.5; vector-effect: non-scaling-stroke; } .ink.thin { stroke-width: 1.4; opacity: .4; }
 .fl-plants { position: absolute; width: 0; height: 0; } .fl-tuft { position: absolute; left: var(--x); bottom: var(--y); width: calc(var(--tuft) * var(--w)); height: calc(var(--tuft) * var(--h)); margin-left: calc(var(--tuft) * var(--w) * -.5); overflow: visible; stroke: #1B0E12; stroke-width: 3.4; stroke-linejoin: round; stroke-linecap: round; } .fl-tuft.f { transform: scaleX(-1); }
 .g1 { fill: var(--g1); } .g2 { fill: var(--g2); } .p { fill: var(--p); } .c { fill: var(--pc); } .r { fill: var(--r); } .s { fill: none; }
-.fl-art h2 { position: absolute; z-index: 1; left: 0; right: 0; top: 26px; padding: 0 12px; text-align: center; font-size: clamp(34px, 9.6vw, 48px); line-height: .94; color: color-mix(in srgb, var(--cream) calc(clamp(0, var(--e) * 5 - 2, 1) * 100%), var(--ink)); }
-.fl-art h2 span { display: block; } .fl-art h2 .small { font-size: .5em; margin-bottom: .14em; }
 /* the logo sun crosses the sky; its rays pull in and the same face falls asleep as the moon. */
-/* where both sit and how big they are is worked out in v5-flip.js (place), from the free sky between heading, monuments and product. They pass behind the hills and houses, never in front */
+/* where both sit and how big they are is worked out in v5-flip.js (place), from the free sky between monuments and product. They pass behind the clouds, hills and houses, never in front */
 .fl-orb { --d: calc(var(--sd) + (var(--md) - var(--sd)) * var(--e)); position: absolute; z-index: 0; left: calc(var(--sx) + (var(--mx) - var(--sx)) * var(--e) - var(--d) / 2); top: calc(var(--st) + (var(--mt) - var(--st)) * var(--e) + var(--e) * (1 - var(--e)) * 120px - var(--d) / 2); width: var(--d); height: var(--d); }
 .fl-orb::before { content: ""; position: absolute; inset: -75%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 236, 170, .5) 40%, rgba(255, 211, 110, .18) 64%, rgba(255, 211, 110, 0)); opacity: clamp(0, var(--e) * 2.5 - 1.5, 1); }
 .fl-orb .sun { inset: -30%; width: 160%; height: 160%; scale: calc(1 - clamp(0, var(--e) * 2.5 - .9, 1) * .45); opacity: clamp(0, 4.2 - var(--e) * 5, 1); }
@@ -68,20 +66,21 @@
 .flip:not(.on) .fl-rays, .flip:not(.on) .fl-cloud, .flip:not(.on) .fl-kite { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .fl-rays, .fl-kite { animation: none; } .fl-cloud { animation-play-state: paused; } }
 
-@media (max-width: 960px) and (max-height: 700px) {   .fl-art h2 { font-size: 32px; top: 16px; } .fl-face { padding-bottom: 16px; } .fl-say { margin: 6px 0 12px; } }
+@media (max-width: 960px) and (max-height: 700px) {  .fl-face { padding-bottom: 16px; } .fl-say { margin: 6px 0 12px; } }
 
 @media (max-width: 960px) { .fl-tuft.l { display: none; } }
 @media (min-width: 961px) {
   .flip { height: 210vh; }
   .fl-pin { --m: clamp(70px, 12vh, 130px); --u: calc(58vh / 776); --hill: 2.6; --in: 34px; --tuft: 62px; --big: 1; --fx: 110; --fb: calc(var(--m) * 1.42 - 24 * var(--u)); --tx: 145; --tb: calc(var(--m) * 1.34); --gx: 462; --gb: calc(var(--m) * 1.34); --gz: 1; }
-  .fl-art h2 { top: clamp(22px, 5vh, 56px); font-size: clamp(52px, 9vh, 100px); } .fl-art h2 .small { font-size: .42em; }
    .fl-kite.k1 { --w: 5vh; --x: calc(195 * var(--u)); --y: 7%; } .fl-kite.k2 { --w: 3.6vh; --x: calc(85 * var(--u)); --y: 4%; } .fl-kite.k3 { --w: 5vh; --x: 74%; --y: 31%; } .fl-kite.k4 { --w: 3.4vh; --x: calc(100% - 190 * var(--u)); --y: 8%; }
   .fl-cloud.c1 { --w: 18vw; --x: 24%; --y: 49%; } .fl-cloud.c2 { --w: 10vw; --x: 33%; --y: 29%; } .fl-cloud.c3 { --w: 17vw; --x: 59%; --y: 50%; } .fl-cloud.c4 { --w: 11vw; --x: 84%; --y: 21%; }
   .fl-face { padding-bottom: clamp(20px, 3.6vh, 36px); }
   .fl-face .fl-name { font-size: clamp(60px, 11vh, 108px); } .fl-say { margin: clamp(6px, 1.2vh, 12px) 0 clamp(12px, 2vh, 20px); font-size: clamp(19px, 2.7vh, 24px); }
   .fl-face .chunk.big { width: auto; min-width: 240px; }
 }
-@media (min-width: 961px) and (max-height: 720px) { .fl-art h2 span, .fl-art h2 .small { display: inline; font-size: inherit; } .fl-art h2 { top: 20px; } }
 @media (min-width: 961px) and (max-aspect-ratio: 3/2) { .fl-kite { display: none; } .fl-pin { --u: calc(44vh / 776); }  }
 /* at rest only one side is drawn: the other sky and its pictures take no work */
 .flip[data-rest="0"] .fl-n, .flip[data-rest="0"] .moon, .flip[data-rest="1"] .day, .flip[data-rest="1"] .fl-art > .fl-beam, .flip[data-rest="1"] .sun, .flip[data-rest="1"] .fl-kite { visibility: hidden; }
+/* one cloud on each side hangs in front of the lower edge of the sun and the moon */
+.fl-cloud.c1 { --w: calc(var(--sd) * 1.15); --x: calc(var(--sx) - var(--sd) * 1.02); --y: calc(var(--st) + var(--sd) * .22); } .fl-cloud.c3 { --w: calc(var(--md) * 1.1); --x: calc(var(--mx) + var(--md) * .02); --y: calc(var(--mt) + var(--md) * .2); }
+@media (max-width: 960px) { .fl-cloud.c4 { --w: 84px; --x: calc(var(--mx) - var(--md) * .2); --y: calc(var(--mt) - var(--md) * 1.02); } .fl-cloud.c2 { --w: 80px; --x: 41%; --y: 64px; } }

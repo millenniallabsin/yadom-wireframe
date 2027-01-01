@@ -465,3 +465,6 @@ section.mood[id] { background: var(--c); color: var(--cream); scroll-margin-top:
 .feats { align-items: center; } .feats li { gap: 12px; } .feats svg, .feats.six svg { width: 44px; height: 44px; }
 /* two stores: centred on laptops */
 @media (min-width: 961px) { .offer .mkts { display: flex; justify-content: center; } .offer .mkts > * { flex: 0 1 285px; } .offer h2 { text-align: center; } }
+
+/* Pick your mood: one short sentence under the line */
+.pt .say { max-width: 30ch; margin: var(--s2) auto 0; color: var(--cream); font-size: var(--t3); line-height: 1.4; text-wrap: balance; }

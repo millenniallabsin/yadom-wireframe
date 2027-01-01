@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var el = document.getElementById("every-mood"); if (!el) return;
-  var $ = function (q) { return el.querySelector(q); }, pin = $(".fl-pin"), canvas = $("canvas"), card = $(".fl-card"), scene = $(".fl-art"), title = $("h2"), mound = $(".fl-mound"), ground2 = $(".fl-mound.b"), box2 = $(".fl-face.b"), faces = [].slice.call(el.querySelectorAll(".fl-face"));
+  var $ = function (q) { return el.querySelector(q); }, pin = $(".fl-pin"), canvas = $("canvas"), card = $(".fl-card"), scene = $(".fl-art"), mound = $(".fl-mound"), ground2 = $(".fl-mound.b"), box2 = $(".fl-face.b"), faces = [].slice.call(el.querySelectorAll(".fl-face"));
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, narrow = matchMedia("(max-width: 960px)");
   var side = 0, t = 0, raf = 0, last = 0, on = false, stage = null, asked = false, spin = 0, vel = 0, hold = null, prog = 0, odd = false;
   var SPEED = 1 / 1.15; /* one flip, in seconds */
@@ -22,27 +22,30 @@
   /* everything that only changes with the window is measured here, once, and kept in box */
   var box = { stop: 0 }, painted = -1;
   function place() {
-    var w = scene.clientWidth, h = scene.offsetHeight, top = scene.offsetTop, m = narrow.matches, a = mound.clientHeight, low = title.offsetTop + title.offsetHeight;
-    var ground = h - a * .42, y = ground - h * .05, room = y - low - (m ? 22 : 14);
-    var tall = [Math.min(room * .84, w * (m ? .6 : .3)), room * (m ? .98 : 1)];
+    var w = scene.clientWidth, h = scene.offsetHeight, top = scene.offsetTop, m = narrow.matches, a = mound.clientHeight;
+    var ground = h - a * .42, y = ground - h * .05, room = y - (m ? 20 : 16);
+    var tall = [Math.min(room * .9, w * (m ? .72 : .34)), room * .97]; if (m && w < window.innerHeight) tall[0] = Math.min(tall[0], y - 10 - w * .25); /* leaves sky above the jar for the sun */
     box = { stop: parseFloat(getComputedStyle(pin).top) || 0, w: w, m: m, a: a, over: top + h - card.offsetTop, all: 0, x: w / 2, y: top + y, ground: top + ground, tall: tall, go: w / 2 + room * .75 };
     box.top = a - 1 - box.over; box.all = box.top + card.offsetHeight;
     var put = function (k, v) { pin.style.setProperty(k, v.toFixed(1) + "px"); };
     put("--ya", y - tall[0] * .5); put("--yb", y - tall[1] * .46); put("--go", box.go);
-    /* the sun and the moon: beside the monuments if there is room before the product, or else in the sky above them */
-    var words = [].map.call(title.children, function (s) { var g = document.createRange(); g.selectNodeContents(s); return g.getBoundingClientRect(); }), zero = scene.getBoundingClientRect().left;
-    var from = Math.min.apply(0, words.map(function (q) { return q.left - zero; })), to = Math.max.apply(0, words.map(function (q) { return q.right - zero; }));
-    var hill = $(".fl-hill"), sky = hill.offsetTop + hill.offsetHeight * .14, big = m ? 78 : Math.min(160, Math.max(92, window.innerHeight * .17));
-    var spot = function (edge, roof, half, size, mid, same) {
-      /* edge, roof: how far the monument comes in and how high it goes; size: full width with the rays, against the face */
-      var L = edge + 8, R = w / 2 - half - 10, clear = function (x, d) { return x + d * size / 2 > from - 6 && x - d * size / 2 < to + 6 ? low + 6 : 8; };
-      var beside = Math.min(big, (R - L) / size), bx = Math.min(R - beside * size / 2, Math.max(L + beside * size / 2, same || (L + R) / 2)), bt = clear(bx, beside); beside = Math.min(beside, (sky - bt) / (size / 2 + .5));
-      var above = big, ax = 0, at = 0; for (var i = 0; i < 6; i++) { ax = Math.max(above * size / 2 + 6, mid); at = clear(ax, above); above = Math.min(above, (roof - at - 4) / size); }
-      return beside >= Math.min(big, above) * .8 ? { side: true, d: beside, x: bx, y: bt + beside * size / 2 + Math.max(0, sky - bt - beside * (size / 2 + .5)) * .3 } : { d: above, x: ax, y: at + above * size / 2 + Math.max(0, roof - at - above * size) * .4 };
+    /* the sun and the moon: as big as the free sky allows, one on each side of the product. They sit low, so hills, houses and a cloud cover a little of them, but never the middle of the face.
+       d = the face, size = full width with the rays, against the face. edge, roof: how far the monument comes in and how high it goes; half, head: half the product's width and its top */
+    var hill = $(".fl-hill"), sky = hill.offsetTop + hill.offsetHeight * .14, air = m ? 10 : 12;
+    var spot = function (edge, roof, half, head, size, big) {
+      var R = w / 2 - half, span = R - edge;
+      var d = Math.min(big, span / .8, (sky - air) / (size / 2 + .36)), least = air + d * size / 2, most = sky - d * .36;
+      var beside = { d: d, x: Math.min(R - d * .56, edge + span / 2), y: least + Math.max(0, most - least) * .6 };
+      d = Math.min(big, (roof - air) / (size / 2 + .26));
+      /* over the product's shoulder if the sky above it is tall enough, or else next to it */
+      var over = Math.min(d, (head - air) / (size / 2 + .36)), next = Math.min(d, R / (size / 2 + .44)), up = over > next; d = Math.max(over, next);
+      least = air + d * size / 2; most = Math.min(roof - d * .26, up ? head - d * .36 : 1e4);
+      var above = { d: d, x: Math.max(d * size / 2 + 4, Math.min(R - d * .5, edge * .5)), y: least + Math.max(0, most - least) * .7 };
+      return beside.d >= above.d * .9 ? beside : above;
     };
-    var fort = $(".fl-far.l"), tomb = $(".fl-far.r"), gate = $(".fl-far.gate"), inner = Math.min(tomb.offsetLeft, gate.offsetLeft), kw = tomb.offsetWidth / 370;
-    var s = spot(fort.offsetLeft + fort.offsetWidth * .94, fort.offsetTop + fort.offsetHeight * .05, tall[0] * .46, 1.6, fort.offsetLeft + fort.offsetWidth * .5);
-    var n = spot(w - inner, Math.min(tomb.offsetTop + 28 * kw, gate.offsetTop), tall[1] * .2, 1.34, m ? 0 : w - tomb.offsetLeft - tomb.offsetWidth * .5, s.x); /* same: the moon mirrors the sun */
+    var fort = $(".fl-far.l"), tomb = $(".fl-far.r"), gate = $(".fl-far.gate"), inner = Math.min(tomb.offsetLeft, gate.offsetLeft), kw = tomb.offsetWidth / 370, most = m ? Math.min(150, w * .3) : Math.min(250, window.innerHeight * .29);
+    var s = spot(fort.offsetLeft + fort.offsetWidth * .94, fort.offsetTop + fort.offsetHeight * .05, tall[0] * .46, y - tall[0], 1.6, most);
+    var n = spot(w - inner, Math.min(tomb.offsetTop + 28 * kw, gate.offsetTop), tall[1] * .16, 0, 1.34, most * 1.1);
     put("--sx", s.x); put("--st", s.y); put("--sd", s.d); put("--mx", w - n.x); put("--mt", n.y); put("--md", n.d);
     painted = -1;
   }
@@ -94,7 +97,7 @@
   window.addEventListener("scroll", function () { if (on) { read(); run(); } }, { passive: true });
   function fit() { place(); read(); if (!raf) paint(performance.now()); run(); }
   window.addEventListener("resize", fit);
-  if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(scene); ro.observe(title); ro.observe(card); }
+  if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(scene); ro.observe(card); }
   function show(i) {
     var r = el.getBoundingClientRect(), run = r.height - pin.offsetHeight;
     window.scrollTo({ top: window.scrollY + r.top - box.stop + run * (i ? .8 : .16), behavior: reduce ? "auto" : "smooth" });

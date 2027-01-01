@@ -12,7 +12,7 @@
             <img data-src="{{ fallback | asset_url }}" data-srcset="{{ fallback | replace: '.webp', '-800.webp' | asset_url }} 800w, {{ fallback | asset_url }} 1000w" sizes="(max-width: 960px) 92vw, 500px" alt="{{ block.settings.title | escape }} illustration" width="1000" height="1250" loading="lazy">
           {%- endif -%}
         </div>
-        <div class="pt"><h3>{{ block.settings.title | escape }}</h3><p class="sub">{{ block.settings.sub | escape }}</p></div>
+        <div class="pt"><h3>{{ block.settings.title | escape }}</h3><p class="sub">{{ block.settings.sub | escape }}</p>{%- if block.settings.text != blank -%}<p class="say">{{ block.settings.text | escape }}</p>{%- endif -%}</div>
         <div class="pacts below">
           {%- if p != blank and p.available -%}
             <a class="fill" href="{{ p.url }}"><span>Shop {{ block.settings.button | default: p.title | escape }}</span><span>from {% render 'v5-inr', cents: p.price_min %}</span></a>
@@ -58,6 +58,11 @@
           "id": "sub",
           "label": "Line",
           "default": "Foggy to sharp."
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Short description"
         },
         {
           "type": "product",

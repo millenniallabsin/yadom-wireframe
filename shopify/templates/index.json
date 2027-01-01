@@ -81,6 +81,7 @@
           "settings": {
             "title": "Reset",
             "sub": "Foggy to sharp.",
+            "text": "For slow mornings, long meetings and that 4pm slump.",
             "product": "herbal-inhaler",
             "button": "Herbal Inhaler",
             "look": "green"
@@ -91,6 +92,7 @@
           "settings": {
             "title": "Relax",
             "sub": "Wired to calm.",
+            "text": "For long days, tired muscles and minds that won’t slow down.",
             "product": "magnesium-body-lotion",
             "button": "Magnesium Lotion",
             "look": "maroon"
