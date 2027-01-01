@@ -49,6 +49,8 @@ async function create(canvas) {
     const w = m.userData.wide, sh = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.5, w * .62), mat); sh.rotation.x = -Math.PI / 2 + .35; sh.position.y = .002; sh.renderOrder = -1; slot.add(sh);
     scene.add(slot); return { slot, tilt, spin, shadow: sh };
   });
+  /* draw both once now, so nothing is missing or stutters the first time they slide */
+  await renderer.compileAsync(scene, cam).catch(() => {}); scene.traverse((o) => { if (o.isMesh) { o.userData.cull = o.frustumCulled; o.frustumCulled = false; } }); cam.position.z = 50; renderer.render(scene, cam); scene.traverse((o) => { if (o.isMesh) o.frustumCulled = o.userData.cull; });
   let W = 0, H = 0;
   function size() {
     const r = canvas.getBoundingClientRect(); if (!r.width || (r.width === W && r.height === H)) return;

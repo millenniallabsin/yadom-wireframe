@@ -1,32 +1,22 @@
-{%- comment -%} Reset and Relax in one held section. Scrolling, swiping or tapping slides the 3D inhaler out to the left and the lotion in, while day turns into night. Name, pack and price come from the product. {%- endcomment -%}
+{%- comment -%} Reset and Relax in one held section. Scrolling, swiping or tapping slides the 3D inhaler out to the left and the lotion in, while day turns into night. Shop now opens the product page. {%- endcomment -%}
 {{ 'v5-flip.css' | asset_url | stylesheet_tag }}
 <section class="flip" id="every-mood" data-side="reset" data-stage="{{ 'v5-flip-3d.js' | asset_url }}" aria-labelledby="every-mood-title">
   <div class="fl-pin">
     <div class="fl-art">
-      <div class="fl-rays"></div>
-      <div class="fl-dusk"></div>
-      <div class="fl-rays fl-n"></div>
-      <img class="fl-stars fl-n" data-src="{{ 'v5-dn-stars.svg' | asset_url }}" alt="">
+      <div class="fl-beam"><div class="fl-rays"></div><div class="fl-glow"></div></div>
+      <div class="fl-disc" style="--dots: url({{ 'v5-halftone.webp' | asset_url }})"></div>
       <img class="fl-cloud" data-src="{{ 'v5-dn-cloud-day.svg' | asset_url }}" alt="">
       <img class="fl-cloud r" data-src="{{ 'v5-dn-cloud-day.svg' | asset_url }}" alt="">
+      <div class="fl-dusk"></div>
+      <div class="fl-night fl-n"><div class="fl-beam b"><div class="fl-rays"></div><div class="fl-glow"></div></div></div>
+      <img class="fl-stars fl-n" data-src="{{ 'v5-dn-stars.svg' | asset_url }}" alt="">
       <img class="fl-cloud fl-n" data-src="{{ 'v5-dn-cloud-night.svg' | asset_url }}" alt="">
       <img class="fl-cloud r fl-n" data-src="{{ 'v5-dn-cloud-night.svg' | asset_url }}" alt="">
-      <div class="fl-disc"></div><div class="fl-disc fl-n"></div>
       <img class="fl-hill" data-src="{{ 'v5-dn-hills-day.svg' | asset_url }}" alt="">
       <img class="fl-hill fl-n" data-src="{{ 'v5-dn-hills-night.svg' | asset_url }}" alt="">
-      <img class="fl-town fl-day" data-src="{{ 'v5-dn-town-back-day.svg' | asset_url }}" alt="">
-      <img class="fl-town r fl-day" data-src="{{ 'v5-dn-town-back-day.svg' | asset_url }}" alt="">
-      <img class="fl-town fl-n" data-src="{{ 'v5-dn-town-back-night.svg' | asset_url }}" alt="">
-      <img class="fl-town r fl-n" data-src="{{ 'v5-dn-town-back-night.svg' | asset_url }}" alt="">
-      <div class="fl-ledge" style="background-image:url({{ 'v5-dn-strip-day.svg' | asset_url }})"></div><div class="fl-ledge fl-n" style="background-image:url({{ 'v5-dn-strip-night.svg' | asset_url }})"></div>
-      <img class="fl-town fl-day" data-src="{{ 'v5-dn-town-front-day.svg' | asset_url }}" alt="">
-      <img class="fl-town r fl-day" data-src="{{ 'v5-dn-town-front-day.svg' | asset_url }}" alt="">
-      <img class="fl-town fl-n" data-src="{{ 'v5-dn-town-front-night.svg' | asset_url }}" alt="">
-      <img class="fl-town r fl-n" data-src="{{ 'v5-dn-town-front-night.svg' | asset_url }}" alt="">
-      <div class="fl-orb"><img class="" data-src="{{ 'v5-dn-sun.svg' | asset_url }}" alt=""><img class="" data-src="{{ 'v5-dn-moon.svg' | asset_url }}" alt=""></div>
-      <img class="fl-herb h1" data-src="{{ 'v5-dn-leaves.webp' | asset_url }}" alt="">
-      <img class="fl-herb h2" data-src="{{ 'v5-dn-mint.webp' | asset_url }}" alt="">
-      <img class="fl-herb h3" data-src="{{ 'v5-dn-tulsi.webp' | asset_url }}" alt="">
+      <svg class="fl-mound a" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10C22 1.5 38 0 50 0S78 1.5 100 10Z"/></svg>
+      <svg class="fl-mound b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10C22 1.5 38 0 50 0S78 1.5 100 10Z"/></svg>
+      <div class="fl-orb"><img class="rays" data-src="{{ 'v5-orb-rays.webp' | asset_url }}" alt=""><img data-src="{{ 'v5-orb-face.webp' | asset_url }}" alt=""><img class="moon" data-src="{{ 'v5-orb-moon.webp' | asset_url }}" alt=""></div>
       <img class="fl-still a" data-src="{{ 'v5-still-inhaler.webp' | asset_url }}" alt=""><img class="fl-still b" data-src="{{ 'v5-still-lotion.webp' | asset_url }}" alt="">
       <h2 id="every-mood-title"><span class="small">{{ section.settings.small | escape }}</span> <span>{{ section.settings.heading | escape }}</span></h2>
       <div class="fl-grab" aria-hidden="true"></div>
@@ -45,16 +35,11 @@
           endfor
         -%}
         <div class="fl-face {% cycle 'face': 'a', 'b' %}" {{ block.shopify_attributes }}>
-          <div><p class="fl-q">{{ block.settings.question | escape }}</p><h3>{{ block.settings.title | escape }}</h3></div>
-          <div class="fl-tx"><p class="say">{{ block.settings.line | escape }}<span class="more"> {{ block.settings.more | escape }}</span></p>
-          {%- if p != blank -%}
-          <div class="fl-buy">
-            <p class="what"><a href="{{ v.url }}">{% render 'v5-name', title: p.title %}</a> {{ block.settings.size | escape }}, <b>{% render 'v5-inr', cents: v.price %}</b></p>
-            <button class="chunk big" type="button" data-add="{{ v.id }}" aria-label="Add to cart: {% render 'v5-name', title: p.title %}, {{ block.settings.size | escape }}"{% unless v.available %} disabled{% endunless %}>{% if v.available %}Add to cart{% else %}Sold out{% endif %}</button>
-            <small class="fl-msg" role="alert"></small>
-          </div>
-          {%- endif -%}
-          </div>
+          <div class="fl-name"><p class="fl-q">{{ block.settings.question | escape }}</p><h3>{{ block.settings.title | escape }}</h3></div>
+          <p class="fl-say"><b>{{ block.settings.line | escape }}</b> <span>{{ block.settings.more | escape }}</span></p>
+          {%- if p != blank %}
+          <a class="chunk big" href="{{ v.url }}" aria-label="Shop now: {% render 'v5-name', title: p.title %}">Shop now</a>
+          {%- endif %}
         </div>
       {%- endfor -%}
     </div>
@@ -82,8 +67,7 @@
         { "type": "text", "id": "line", "label": "Text, first line", "info": "Phones show only this line." },
         { "type": "text", "id": "more", "label": "Text, the rest" },
         { "type": "product", "id": "product", "label": "Product" },
-        { "type": "text", "id": "pack", "label": "Pack to sell", "info": "Part of the pack's name, such as Pack of 4." },
-        { "type": "text", "id": "size", "label": "Words beside the price" }
+        { "type": "text", "id": "pack", "label": "Pack to open", "info": "Part of the pack's name, such as Pack of 4." }
       ]
     }
   ],

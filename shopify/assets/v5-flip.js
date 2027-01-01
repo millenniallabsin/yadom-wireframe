@@ -2,12 +2,14 @@
 (function () {
   "use strict";
   var el = document.getElementById("every-mood"); if (!el) return;
-  var $ = function (q) { return el.querySelector(q); }, pin = $(".fl-pin"), canvas = $("canvas"), card = $(".fl-card"), scene = $(".fl-art"), title = $("h2"), tabs = [].slice.call(el.querySelectorAll(".fl-end")), faces = [].slice.call(el.querySelectorAll(".fl-face"));
+  var $ = function (q) { return el.querySelector(q); }, pin = $(".fl-pin"), canvas = $("canvas"), card = $(".fl-card"), scene = $(".fl-art"), title = $("h2"), mound = $(".fl-mound"), tabs = [].slice.call(el.querySelectorAll(".fl-end")), faces = [].slice.call(el.querySelectorAll(".fl-face"));
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, narrow = matchMedia("(max-width: 960px)");
   var side = 0, t = 0, raf = 0, last = 0, on = false, stage = null, asked = false, spin = 0, vel = 0, hold = null, prog = 0;
   var SPEED = 1 / 1.15; /* one flip, in seconds */
 
   function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  /* the text box: winds up the wrong way, rushes across, runs past and springs back */
+  function gel(x) { var k = 1.9; return x < .5 ? Math.pow(2 * x, 2) * ((k + 1) * 2 * x - k) / 2 : (Math.pow(2 * x - 2, 2) * ((k + 1) * (2 * x - 2) + k) + 2) / 2; }
   function face(n) {
     side = n; el.dataset.side = n ? "relax" : "reset";
     tabs.forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === n)); });
@@ -21,10 +23,14 @@
   }
   function paint(now) {
     var e = ease(t), w = pin.clientWidth, top = scene.offsetTop, h = scene.offsetHeight, m = narrow.matches;
-    pin.style.setProperty("--e", e.toFixed(4));
+    var put = function (k, v) { pin.style.setProperty(k, v); };
+    put("--e", e.toFixed(4)); put("--c", gel(t).toFixed(4)); put("--b", Math.sin(t * Math.PI).toFixed(4));
+    /* the products float over the mound; the streaks start behind the middle of each one and travel with it */
+    var ground = top + h - mound.clientHeight * .42, y = ground - h * .05, room = y - (top + title.offsetTop + title.offsetHeight) - (m ? 22 : 14);
+    var tall = [Math.min(room * .84, w * (m ? .58 : .3)), room * (m ? .98 : 1)], go = w / 2 + room * .75;
+    put("--ya", (y - top - tall[0] * .5).toFixed(1) + "px"); put("--yb", (y - top - tall[1] * .46).toFixed(1) + "px"); put("--go", go.toFixed(1) + "px"); put("--size", (tall[0] * 1.42).toFixed(1) + "px");
     if (!stage) return;
-    var ground = top + h * (m ? .955 : .945), y = ground - h * .07, room = y - (top + title.offsetTop + title.offsetHeight) - (m ? 26 : 14);
-    stage.draw({ t: e, x: w / 2, y: y, ground: ground, tall: [Math.min(room * .8, w * (m ? .56 : .3)), room * (m ? .98 : 1)], go: w / 2 + room * .75, now: now / 1000, still: reduce, lean: spin + (reduce ? 0 : (prog - (side ? .76 : .24)) * -1.1) });
+    stage.draw({ t: e, x: w / 2, y: y, ground: ground, tall: tall, go: go, now: now / 1000, still: reduce, lean: spin + (reduce ? 0 : (prog - (side ? .76 : .24)) * -1.1) });
   }
   function tick(now) {
     raf = 0; var dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
@@ -62,18 +68,6 @@
   grab.addEventListener("pointermove", function (e) { if (hold === null) return; var d = (e.clientX - hold) * .011; hold = e.clientX; spin += d; vel = d; });
   grab.addEventListener("pointerup", function (e) { hold = null; var d = e.clientX - from; if (d < -50 && !side) show(1); else if (d > 50 && side) show(0); });
   grab.addEventListener("pointercancel", function () { hold = null; });
-
-  /* Add to cart, same cart as the product pages */
-  el.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-add]"); if (!b || b.getAttribute("aria-busy")) return;
-    var label = b.textContent, msg = b.parentNode.querySelector(".fl-msg");
-    b.setAttribute("aria-busy", "true"); b.textContent = "Adding..."; msg.textContent = "";
-    fetch("/cart/add.js", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ items: [{ id: +b.dataset.add, quantity: 1 }] }) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.description || j.message); }); })
-      .then(function () { Yadom.toast("Added to your bag", "/cart"); return Yadom.refreshBadge(); })
-      .catch(function (err) { msg.textContent = err.message || "That didn't work. Please try again."; })
-      .then(function () { b.removeAttribute("aria-busy"); b.textContent = label; });
-  });
 
   face(0); read(); t = side; paint(0);
   if (!("IntersectionObserver" in window)) { on = true; el.classList.add("on"); bring(); run(); return; }
