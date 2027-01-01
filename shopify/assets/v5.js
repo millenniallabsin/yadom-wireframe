@@ -132,6 +132,23 @@
       var ahead = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { ahead.unobserve(e.target); load(e.target); } }); }, { rootMargin: window.innerWidth <= 960 ? "700px 0px" : "1600px 600px" });
       tiles.forEach(function (v) { afterFirst(function () { stills.observe(v); }); io.observe(v); ahead.observe(v); });
     } else tiles.forEach(function (v) { look(v); load(v); });
+    /* newest Instagram videos (Behold feed) take the place of the fixed ones; if the feed fails, the fixed ones stay */
+    $$(".vrow[data-feed]").forEach(function (row) {
+      var get = function () {
+        fetch("https://feeds.behold.so/" + encodeURIComponent(row.getAttribute("data-feed"))).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+          var posts = (d.posts || d || []).filter(function (p) { return p.mediaType === "VIDEO" && /^https:/.test(p.mediaUrl || ""); });
+          $$("video", row).forEach(function (v, i) {
+            var p = posts[i]; if (!p) return;
+            var still = (p.sizes && p.sizes.medium && p.sizes.medium.mediaUrl) || p.thumbnailUrl;
+            if (still) { v.setAttribute("data-poster", still); if (v.poster) v.poster = still; }
+            v.setAttribute("data-src", p.mediaUrl); v.setAttribute("aria-label", "Instagram video " + (i + 1));
+            if (v.src) { v.src = p.mediaUrl; if (near && near.indexOf(v) > -1 && !reduce) v.play().catch(function () {}); }
+          });
+        }).catch(function () {});
+      };
+      if (!("IntersectionObserver" in window)) return get();
+      var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); get(); } }, { rootMargin: "1800px 0px" }); o.observe(row);
+    });
     $$(".vtile .snd").forEach(function (b) {
       var v = $("video", b.parentNode);
       b.addEventListener("click", function () {

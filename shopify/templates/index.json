@@ -150,7 +150,8 @@
       "settings": {
         "heading": "We’re louder on Instagram",
         "anchor": "trail",
-        "instagram": "https://www.instagram.com/yadom_life"
+        "instagram": "https://www.instagram.com/yadom_life",
+        "behold": "5KdrVt5CprBgJCIolJyB"
       }
     },
     "game": {
@@ -167,12 +168,6 @@
     "stores": {
       "type": "v5-stores",
       "blocks": {
-        "store_1": {
-          "type": "store",
-          "settings": {
-            "logo": "instamart"
-          }
-        },
         "store_2": {
           "type": "store",
           "settings": {
@@ -185,20 +180,11 @@
             "logo": "amazon",
             "link": "https://www.amazon.in/dp/B0HCZZ3QWS"
           }
-        },
-        "store_4": {
-          "type": "store",
-          "settings": {
-            "logo": "flipkart",
-            "link": "https://www.flipkart.com/yadom-life-herbal-inhaler-traditional-ingredients/p/itmf14f4c55a8411?pid=BPRHPY2FRZKMQS2X"
-          }
         }
       },
       "block_order": [
-        "store_1",
         "store_2",
-        "store_3",
-        "store_4"
+        "store_3"
       ],
       "settings": {
         "heading": "Also available on your favourite e-commerce and instant delivery apps."

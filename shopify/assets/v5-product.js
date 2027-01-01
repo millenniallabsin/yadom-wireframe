@@ -43,7 +43,7 @@
     now.textContent = Y.inr(v.price); mrp.textContent = Y.inr(v.compare); mrp.hidden = off <= 0; save.textContent = "Save " + Y.inr(off); save.hidden = off <= 0;
     if ($("#pname")) $("#pname").textContent = v.title;
     $$("[data-pack-name]").forEach(function (el) { el.textContent = v.title; });
-    add.disabled = !v.available; add.textContent = v.available ? "Add to cart" : "Sold out";
+    add.disabled = !v.available; add.textContent = v.available ? "Add to cart" : "Sold out"; ["#sbuy", "#vpa"].forEach(function (q) { var b = $(q); if (b) { b.disabled = !v.available; b.textContent = v.available ? "Buy now" : "Sold out"; } });
   }
   var packPics = $$(".variant-options input").map(function (r) { return r.dataset.image; }).filter(Boolean);
   $$(".variant-options input").forEach(function (r) {
@@ -93,6 +93,9 @@
       .catch(function (err) { msg.textContent = err.message || "That didn't work. Please try again."; closePop(); msg.scrollIntoView({ block: "center" }); })
       .then(function () { busy = false; add.removeAttribute("aria-busy"); add.textContent = label; });
   });
+
+  /* the floating bar and the floating video: same as pressing the main Buy now */
+  ["#sbuy", "#vpa"].forEach(function (q) { if ($(q)) $(q).addEventListener("click", function () { closePop(); $("#buynow").click(); }); });
 
   /* floating video */
   var fv = $("#fvid"), pop = $("#vpop");

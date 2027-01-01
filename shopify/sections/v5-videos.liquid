@@ -5,7 +5,7 @@
   {%- assign feed = section.blocks | where: 'type', '@app' | first -%}
   {%- for block in section.blocks -%}{%- if block.type contains 'shopify://apps' -%}{%- assign feed = block -%}{%- break -%}{%- endif -%}{%- endfor -%}
   {%- if feed != blank -%}<div class="vfeed">{% render feed %}</div>{%- else -%}
-  <div class="vrow">
+  <div class="vrow"{% if section.settings.behold != blank %} data-feed="{{ section.settings.behold | escape }}"{% endif %}>
     {%- for block in section.blocks -%}
       {%- liquid
         assign src = block.settings.url
@@ -53,6 +53,12 @@
       "type": "text",
       "id": "lead",
       "label": "Text under the heading"
+    },
+    {
+      "type": "text",
+      "id": "behold",
+      "label": "Behold feed ID",
+      "info": "Shows the newest Instagram videos from this Behold feed. If the feed can't be reached, the videos below are shown."
     },
     {
       "type": "text",
