@@ -2,9 +2,9 @@
 (function () {
   "use strict";
   var el = document.getElementById("every-mood"); if (!el) return;
-  var $ = function (q) { return el.querySelector(q); }, pin = $(".fl-pin"), canvas = $("canvas"), card = $(".fl-card"), scene = $(".fl-art"), title = $("h2"), mound = $(".fl-mound"), tabs = [].slice.call(el.querySelectorAll(".fl-end")), faces = [].slice.call(el.querySelectorAll(".fl-face"));
+  var $ = function (q) { return el.querySelector(q); }, pin = $(".fl-pin"), canvas = $("canvas"), card = $(".fl-card"), scene = $(".fl-art"), title = $("h2"), mound = $(".fl-mound"), ground2 = $(".fl-mound.b"), box2 = $(".fl-face.b"), tabs = [].slice.call(el.querySelectorAll(".fl-end")), faces = [].slice.call(el.querySelectorAll(".fl-face"));
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, narrow = matchMedia("(max-width: 960px)");
-  var side = 0, t = 0, raf = 0, last = 0, on = false, stage = null, asked = false, spin = 0, vel = 0, hold = null, prog = 0, mx = 0, aim = 0, sy = 0;
+  var side = 0, t = 0, raf = 0, last = 0, on = false, stage = null, asked = false, spin = 0, vel = 0, hold = null, prog = 0;
   var SPEED = 1 / 1.15; /* one flip, in seconds */
 
   function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
@@ -21,10 +21,20 @@
     /* a small dead zone, so resting on the middle doesn't flutter */
     if (!side && prog > .52) face(1); else if (side && prog < .46) face(0);
   }
+  /* one curved edge from the grass down to the bottom of the text box. Both parts are cut along the same line, so they never come apart */
+  function sweep(w, m) {
+    var a = mound.clientHeight, b = card.offsetHeight, all = a + b, x = (1 - gel(t)) * w, near = Math.min(1, Math.max(0, Math.min(x, w - x) / (w * .25))), bulge = Math.sin(t * Math.PI) * near * (m ? 44 : 90);
+    var cut = function (el, from, to, zero, x0) {
+      var p = [], n = 12, up = from ? -2 : -300, x1 = (x0 - bulge * Math.sin(Math.PI * to / all)).toFixed(1), y, i; /* up, and 4px down: no hairline where the two parts meet */
+      for (i = 0; i <= n; i++) { y = from + (to - from) * i / n; p.push((x0 - bulge * Math.sin(Math.PI * y / all)).toFixed(1) + "px " + (y - zero).toFixed(1) + "px"); }
+      el.style.clipPath = "polygon(" + x0.toFixed(1) + "px " + up + "px, " + p.join(",") + ", " + x1 + "px " + (to - zero + 4) + "px, " + w * 1.5 + "px " + (to - zero + 4) + "px, " + w * 1.5 + "px " + up + "px)";
+    };
+    cut(ground2, 0, a, 0, x); cut(box2, a, all, a, 0);
+  }
   function paint(now) {
     var e = ease(t), w = pin.clientWidth, top = scene.offsetTop, h = scene.offsetHeight, m = narrow.matches;
     var put = function (k, v) { pin.style.setProperty(k, v); };
-    put("--mx", mx.toFixed(3)); put("--sy", sy.toFixed(3)); put("--e", e.toFixed(4)); put("--c", gel(t).toFixed(4)); put("--b", Math.sin(t * Math.PI).toFixed(4));
+    put("--e", e.toFixed(4)); put("--c", gel(t).toFixed(4)); put("--b", Math.sin(t * Math.PI).toFixed(4)); sweep(w, m);
     /* the products float over the mound; the streaks start behind the middle of each one and travel with it */
     var ground = top + h - mound.clientHeight * .42, y = ground - h * .05, room = y - (top + title.offsetTop + title.offsetHeight) - (m ? 22 : 14);
     var tall = [Math.min(room * .84, w * (m ? .6 : .3)), room * (m ? .98 : 1)], go = w / 2 + room * .75;
@@ -36,7 +46,6 @@
     raf = 0; var dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
     if (reduce) t = side; else if (t < side) t = Math.min(side, t + dt * SPEED); else if (t > side) t = Math.max(side, t - dt * SPEED);
     if (!hold) { spin += vel; vel *= .93; spin *= 1 - Math.min(1, dt * 1.6); }
-    if (!reduce) { mx += (aim - mx) * Math.min(1, dt * 4); sy += (prog - .5 - sy) * Math.min(1, dt * 7); }
     paint(now);
     if (on && !(reduce && !hold && Math.abs(spin) < .01)) raf = requestAnimationFrame(tick);
   }
@@ -62,9 +71,6 @@
     window.scrollTo({ top: window.scrollY + r.top + run * (i ? .8 : .16), behavior: reduce ? "auto" : "smooth" });
   }
   tabs.forEach(function (b, i) { b.addEventListener("click", function () { show(i); }); });
-
-  /* on laptops the near and far layers follow the mouse a little */
-  if (matchMedia("(hover: hover) and (pointer: fine)").matches) { el.addEventListener("pointermove", function (e) { aim = e.clientX / window.innerWidth * 2 - 1; }); el.addEventListener("pointerleave", function () { aim = 0; }); }
 
   /* a sideways swipe slides to the other product; up and down still scrolls the page */
   var grab = $(".fl-grab"), from = 0;
