@@ -2,21 +2,19 @@
    --e 0 (Reset) to 1 (Relax), smooth; --c the same but winds up and overshoots, for the text box; --b 0 to 1 and back, a swell in the middle.
    --ya / --yb: height of the middle of each product, --go: how far products travel. All set by v5-flip.js. */
 .flip { position: relative; height: 170vh; height: 170svh; background: var(--yellow); }
-.fl-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding-top: 64px; --e: 0; --c: 0; --b: 0; --ya: 60%; --yb: 55%; --go: 100vw; --size: 300px; --d: 76px; --m: clamp(46px, 8svh, 72px); }
+.fl-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding-top: 64px; --e: 0; --c: 0; --b: 0; --ya: 60%; --yb: 55%; --go: 100vw; --d: 76px; --m: clamp(46px, 8svh, 72px); }
 .fl-art { position: relative; overflow: hidden; background: var(--yellow); --sky: 116px; --edge: 16px; }
 .fl-art img { position: absolute; max-width: none; pointer-events: none; }
 .fl-n { opacity: var(--e); }
 /* streaks that start from the product itself and travel with it */
 .fl-beam { position: absolute; left: 50%; top: var(--ya); width: 0; height: 0; transform: translateX(calc(var(--e) * var(--go) * -1)); } .fl-beam.b { top: var(--yb); transform: translateX(calc((1 - var(--e)) * var(--go))); }
-.fl-rays { position: absolute; width: 260vmax; height: 260vmax; margin: -130vmax 0 0 -130vmax; background: repeating-conic-gradient(#FFD300 0 7.5deg, #FFE05A 7.5deg 15deg); animation: fl-turn 90s linear infinite; }
+.fl-rays { position: absolute; width: 260vmax; height: 260vmax; margin: -130vmax 0 0 -130vmax; background: repeating-conic-gradient(#FFCB00 0 6deg, #FFE058 6deg 12deg); animation: fl-turn 90s linear infinite; }
 .b .fl-rays { background: repeating-conic-gradient(var(--maroon-d) 0 6deg, #74202D 6deg 12deg); }
 .fl-night { position: absolute; inset: 0; background: var(--maroon-d); }
-.fl-glow { position: absolute; width: 130vmin; height: 130vmin; margin: -65vmin 0 0 -65vmin; background: radial-gradient(closest-side, rgba(255, 248, 220, .8), rgba(255, 248, 220, 0)); }
+.fl-glow { position: absolute; width: 130vmin; height: 130vmin; margin: -65vmin 0 0 -65vmin; background: radial-gradient(closest-side, rgba(255, 252, 236, 1), rgba(255, 246, 200, .62) 40%, rgba(255, 240, 170, 0)); }
 .b .fl-glow { background: radial-gradient(closest-side, rgba(226, 62, 44, .95), rgba(187, 27, 27, .55) 40%, rgba(187, 27, 27, 0)); }
 .fl-dusk { position: absolute; inset: 0; background: linear-gradient(var(--red), #F0702A 60%, #FFC21A); opacity: calc(var(--e) * (1 - var(--e)) * 3.2); }
 @keyframes fl-turn { to { transform: rotate(360deg); } }
-/* the big sun behind the inhaler: lit from the top left, tiny dots only where it turns away from the light */
-.fl-disc { position: absolute; left: 50%; top: var(--ya); width: var(--size); aspect-ratio: 1; border-radius: 50%; transform: translate(calc(-50% - var(--e) * var(--go)), -50%); background: var(--dots) center / 100%, radial-gradient(circle at 36% 32%, #FFFBEA, #FFF0BE 38%, #FFD96A 74%, #FFBE2E); box-shadow: 0 0 60px rgba(255, 250, 225, .75); }
 .fl-stars { inset: 0; width: 100%; height: 75%; object-fit: cover; -webkit-mask: radial-gradient(60% 24% at 50% 10%, transparent 88%, #000); mask: radial-gradient(60% 24% at 50% 10%, transparent 88%, #000); }
 .fl-cloud { display: none; width: 13vw; top: 50%; left: 14%; transform: translateX(calc(var(--e) * 40%)); } .fl-cloud.r { left: auto; right: 19%; top: 53%; width: 10vw; }
 .fl-hill { left: 0; bottom: -4px; width: 100%; height: calc(var(--m) * 2.5); filter: brightness(.84) saturate(1.15); } .fl-hill.fl-n { filter: none; }
@@ -24,14 +22,15 @@
 .fl-mound { position: absolute; z-index: 1; left: 0; bottom: -1px; width: 100%; height: var(--m); transform-origin: bottom; fill: var(--green); transform: translateX(calc(var(--c) * -100%)) scaleY(calc(1 + var(--b) * .8)); } .fl-mound.b { fill: var(--maroon); transform: translateX(calc((1 - var(--c)) * 100%)) scaleY(calc(1 + var(--b) * .8)); }
 .fl-art h2 { position: absolute; z-index: 1; left: 0; right: 0; top: 26px; padding: 0 12px; text-align: center; font-size: clamp(34px, 9.6vw, 48px); line-height: .94; color: color-mix(in srgb, var(--cream) calc(clamp(0, var(--e) * 5 - 2, 1) * 100%), var(--ink)); }
 .fl-art h2 span { display: block; } .fl-art h2 .small { font-size: .5em; margin-bottom: .14em; }
-/* the logo sun crosses the sky; its rays pull in and the same face becomes the moon. The dashed circle is where it goes next */
+/* the logo sun crosses the sky; its rays pull in and the same face falls asleep as the moon. The dashed circle is where it goes next */
 .fl-end { position: absolute; z-index: 6; top: var(--sky); width: var(--d); height: var(--d); border-radius: 50%; border: 3px dashed currentColor; background: none; padding: 0; cursor: pointer; font-family: var(--head); font-weight: 900; font-size: 19px; text-transform: uppercase; word-spacing: 0; }
 .fl-end.a { left: var(--edge); color: var(--cream); background: var(--maroon-d); opacity: clamp(0, var(--e) * 4 - 2.5, 1); } .fl-end.b { right: var(--edge); color: var(--ink); background: var(--yellow); opacity: clamp(0, 1.5 - var(--e) * 4, 1); }
 .fl-end:focus-visible { outline-color: currentColor; }
 .fl-orb { position: absolute; z-index: 2; left: calc(var(--edge) + (100% - var(--edge) * 2 - var(--d)) * var(--e)); top: calc(var(--sky) + var(--e) * (1 - var(--e)) * 220px); width: var(--d); height: var(--d); }
-.fl-orb img { inset: 15%; width: 70%; height: 70%; scale: calc(1 + var(--e) * .36); }
+.fl-orb img { inset: 15%; width: 70%; height: 70%; scale: calc(1 + var(--e) * .857); }
 .fl-orb .rays { inset: -26%; width: 152%; height: 152%; scale: calc(1 - var(--e) * .62); opacity: clamp(0, 3 - var(--e) * 4, 1); animation: fl-turn 60s linear infinite; }
-.fl-orb .moon { opacity: clamp(0, var(--e) * 3 - 1, 1); }
+/* the moon ends up as wide as the sun with its rays */
+.fl-orb .moon { inset: -15%; width: 130%; height: 130%; scale: calc(.538 + var(--e) * .462); opacity: clamp(0, var(--e) * 3 - 1, 1); }
 .fl-pin > canvas { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; } .is-3d .fl-pin > canvas { opacity: 1; }
 .fl-art .fl-still { z-index: 3; left: 50%; bottom: 7%; transform: translateX(-50%); translate: calc(var(--e) * -100vw) 0; height: 44%; width: auto; } .fl-art .fl-still.b { height: 60%; translate: calc((1 - var(--e)) * 100vw) 0; } .is-3d .fl-still { display: none; }
 .fl-grab { position: absolute; z-index: 5; inset: 0; touch-action: pan-y; cursor: grab; } .fl-grab:active { cursor: grabbing; }
@@ -45,7 +44,7 @@
 .fl-face > * { position: relative; z-index: 1; transform: translateX(calc(var(--x) * var(--lag, 0px))); } .fl-say { --lag: 130px; } .fl-face .chunk { --lag: 240px; grid-column: 1 / -1; }
 .fl-q { font-family: var(--head); font-weight: 900; font-size: 21px; line-height: 1; text-transform: uppercase; word-spacing: 0; }
 .fl-face h3 { font-size: clamp(80px, 24vw, 104px); line-height: .8; color: var(--yellow); margin: 7px 0 0; transform-origin: left bottom; transform: scale(calc(1 + var(--b) * .22), calc(1 - var(--b) * .16)) skewX(calc(var(--b) * -9deg)); }
-.fl-say { grid-column: 1 / -1; font-size: 16px; line-height: 1.4; } .fl-say b { font-weight: 400; } .fl-say span { display: none; }
+.fl-say { grid-column: 1 / -1; font-size: clamp(16px, 4.35vw, 19px); line-height: 1.35; } .fl-say b { font-weight: 700; } .fl-say span { display: none; }
 .fl-face .chunk.big { background: var(--yellow); color: var(--ink); min-height: 56px; padding: 0 24px; font-size: 22px; text-decoration: none; } .fl-face :focus-visible { outline-color: var(--yellow); }
 .flip-on .shopfab, .flip-on .crew { opacity: 0 !important; visibility: hidden !important; }
 .flip:not(.on) .fl-rays, .flip:not(.on) .fl-orb .rays { animation-play-state: paused; }

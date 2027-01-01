@@ -35,11 +35,10 @@
           "settings": {
             "question": "Feeling foggy?",
             "title": "Reset",
-            "line": "Meet Reset. This range is your refresh button.",
-            "more": "For foggy mornings, long meetings and that 4pm slump.",
+            "line": "with one cool whiff of 15 botanicals.",
+            "more": "For slow mornings, long meetings and that 4pm slump.",
             "product": "herbal-inhaler",
-            "pack": "Pack of 4",
-            "size": "Pack of 4"
+            "pack": "Pack of 4"
           }
         },
         "relax": {
@@ -47,11 +46,10 @@
           "settings": {
             "question": "Feeling wired?",
             "title": "Relax",
-            "line": "Meet Relax. This range is your off switch.",
+            "line": "with a slow lavender and chamomile rub.",
             "more": "For long days, tired muscles and minds that won’t slow down.",
             "product": "magnesium-body-lotion",
-            "pack": "250 ml",
-            "size": "250 ml"
+            "pack": "250 ml"
           }
         }
       },
