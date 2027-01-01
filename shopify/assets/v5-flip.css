@@ -2,7 +2,7 @@
    --e 0 (Reset) to 1 (Relax), smooth; --c the same but winds up and overshoots, for the text box; --b 0 to 1 and back, a swell in the middle.
    --ya / --yb: height of the middle of each product, --go: how far products travel. All set by v5-flip.js. */
 .flip { position: relative; height: 170vh; height: 170svh; background: var(--yellow); }
-.fl-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding-top: 64px; --e: 0; --c: 0; --b: 0; --ya: 60%; --yb: 55%; --go: 100vw; --d: 76px; --m: clamp(46px, 8svh, 72px); }
+.fl-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding-top: 64px; --e: 0; --c: 0; --b: 0; --ya: 60%; --yb: 55%; --go: 100vw; --d: 76px; --m: clamp(46px, 8svh, 72px); --bh: min(39svh, 76vw); }
 .fl-art { position: relative; overflow: hidden; background: var(--yellow); --sky: 116px; --edge: 16px; }
 .fl-art img { position: absolute; max-width: none; pointer-events: none; }
 .fl-n { opacity: var(--e); }
@@ -16,8 +16,17 @@
 .fl-dusk { position: absolute; inset: 0; background: linear-gradient(var(--red), #F0702A 60%, #FFC21A); opacity: calc(var(--e) * (1 - var(--e)) * 3.2); }
 @keyframes fl-turn { to { transform: rotate(360deg); } }
 .fl-stars { inset: 0; width: 100%; height: 75%; object-fit: cover; -webkit-mask: radial-gradient(60% 24% at 50% 10%, transparent 88%, #000); mask: radial-gradient(60% 24% at 50% 10%, transparent 88%, #000); }
-.fl-cloud { display: none; width: 13vw; top: 50%; left: 14%; transform: translateX(calc(var(--e) * 40%)); } .fl-cloud.r { left: auto; right: 19%; top: 53%; width: 10vw; }
+/* soft clouds cross the whole sky, each at its own height and pace; near ones are bigger and faster. Day and night pictures share one shape */
+.fl-cloud { position: absolute; left: 0; top: var(--y); width: var(--w); animation: fl-drift var(--s) linear var(--at) infinite; } .fl-cloud img { position: static; display: block; width: 100%; height: auto; } .fl-cloud img:not(.fl-n) { opacity: calc(1.6 - var(--e) * 1.6); } .fl-cloud .fl-n { position: absolute; inset: 0; }
+.fl-cloud.c1 { --w: 200px; --y: 37%; --s: 75s; --at: -52s; } .fl-cloud.c2 { --w: 120px; --y: 27%; --s: 120s; --at: -38s; opacity: .85; } .fl-cloud.c3 { --w: 170px; --y: 52%; --s: 90s; --at: -24s; } .fl-cloud.c4 { --w: 150px; --y: 60%; --s: 105s; --at: -92s; opacity: .9; }
+@keyframes fl-drift { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
 .fl-hill { left: 0; bottom: -4px; width: 100%; height: calc(var(--m) * 2.5); filter: brightness(.84) saturate(1.15); } .fl-hill.fl-n { filter: none; }
+/* Delhi on both sides (the person's own pictures): the same buildings by day and by night, so the lights come on as it turns */
+.fl-town { position: absolute; z-index: 1; left: 0; bottom: 0; height: var(--bh); aspect-ratio: 371 / 776; pointer-events: none; } .fl-town.r { left: auto; right: 0; aspect-ratio: 411 / 776; }
+.fl-town img { inset: 0; width: 100%; height: 100%; } .fl-town .day { opacity: clamp(0, 4 - var(--e) * 4, 1); }
+.fl-kite { z-index: 1; width: var(--w); left: var(--x); top: var(--y); opacity: clamp(0, 1 - var(--e) * 3, 1); translate: 0 calc(var(--e) * -120px); transform-origin: 30% 100%; animation: fl-kite var(--s, 5s) ease-in-out infinite alternate; }
+.fl-kite.k1 { --w: 34px; --x: 4%; --y: 37%; } .fl-kite.k2 { --w: 24px; --x: 15%; --y: 42%; --s: 4.2s; } .fl-kite.k3 { --w: 32px; --x: 86%; --y: 33%; --s: 5.6s; } .fl-kite.k4 { --w: 22px; --x: 78%; --y: 39%; --s: 4.6s; }
+@keyframes fl-kite { from { transform: translate(-5px, 6px) rotate(-7deg); } to { transform: translate(7px, -8px) rotate(8deg); } }
 /* the ground is the top of the text box itself: a mound in the same colour, which swells while it slides */
 .fl-mound { position: absolute; z-index: 1; left: 0; bottom: -1px; width: 100%; height: var(--m); transform-origin: bottom; fill: var(--green); transform: translateX(calc(var(--c) * -100%)) scaleY(calc(1 + var(--b) * .8)); } .fl-mound.b { fill: var(--maroon); transform: translateX(calc((1 - var(--c)) * 100%)) scaleY(calc(1 + var(--b) * .8)); }
 .fl-art h2 { position: absolute; z-index: 1; left: 0; right: 0; top: 26px; padding: 0 12px; text-align: center; font-size: clamp(34px, 9.6vw, 48px); line-height: .94; color: color-mix(in srgb, var(--cream) calc(clamp(0, var(--e) * 5 - 2, 1) * 100%), var(--ink)); }
@@ -36,7 +45,7 @@
 .fl-grab { position: absolute; z-index: 5; inset: 0; touch-action: pan-y; cursor: grab; } .fl-grab:active { cursor: grabbing; }
 /* the words: one line, one sentence and one button, centred under the product and the heading */
 .fl-card { position: relative; z-index: 4; display: grid; overflow: hidden; background: var(--green); color: var(--white); }
-.fl-face { position: relative; grid-area: 1 / 1; display: grid; justify-items: center; align-content: start; text-align: center; padding: 2px 16px calc(24px + env(safe-area-inset-bottom)); --bg: var(--green); --x: calc(var(--c) * -1); background: var(--bg); transform: translateX(calc(var(--c) * -100%)); }
+.fl-face { position: relative; grid-area: 1 / 1; display: grid; justify-items: center; align-content: start; text-align: center; padding: 12px 16px calc(24px + env(safe-area-inset-bottom)); --bg: var(--green); --x: calc(var(--c) * -1); background: var(--bg); transform: translateX(calc(var(--c) * -100%)); }
 .fl-face.b { --bg: var(--maroon); --x: calc(1 - var(--c)); transform: translateX(calc((1 - var(--c)) * 100%)); border-radius: calc(var(--b) * 46px) 0 0 calc(var(--b) * 46px) / 50%; }
 /* colour past both edges, so winding up and overshooting never shows a gap */
 .fl-face::before, .fl-face::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; background: var(--bg); } .fl-face::before { right: 100%; } .fl-face::after { left: calc(100% - 1px); } .fl-face.b::before { display: none; }
@@ -48,19 +57,22 @@
 .fl-say { margin: 8px 0 16px; font-size: clamp(16px, 4.35vw, 20px); line-height: 1.35; }
 .fl-face .chunk.big { width: 100%; max-width: 420px; background: var(--yellow); color: var(--ink); min-height: 56px; padding: 0 24px; font-size: 22px; text-decoration: none; } .fl-face :focus-visible { outline-color: var(--yellow); }
 .flip-on .shopfab, .flip-on .crew { opacity: 0 !important; visibility: hidden !important; }
-.flip:not(.on) .fl-rays, .flip:not(.on) .fl-orb .rays { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .fl-rays, .fl-orb .rays { animation: none; } }
+.flip:not(.on) .fl-rays, .flip:not(.on) .fl-orb .rays, .flip:not(.on) .fl-cloud, .flip:not(.on) .fl-kite { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .fl-rays, .fl-orb .rays, .fl-kite { animation: none; } .fl-cloud { animation-play-state: paused; } }
 
 @media (max-width: 960px) and (max-height: 700px) { .fl-pin { --d: 60px; } .fl-art { --sky: 88px; } .fl-end { font-size: 15px; } .fl-art h2 { font-size: 32px; top: 16px; } .fl-face { padding-bottom: 16px; } .fl-say { margin: 6px 0 12px; } }
 
 @media (min-width: 961px) {
   .flip { height: 210vh; }
-  .fl-pin { --d: clamp(104px, 17vh, 160px); --m: clamp(70px, 12vh, 130px); }
-  .fl-art { --sky: 20%; --edge: 9vw; }
+  .fl-pin { --d: clamp(104px, 17vh, 160px); --m: clamp(70px, 12vh, 130px); --bh: 58vh; }
+  .fl-art { --sky: 31%; --edge: calc(var(--bh) * .5 + 3vw); }
   .fl-art h2 { top: clamp(22px, 5vh, 56px); font-size: clamp(52px, 9vh, 100px); } .fl-art h2 .small { font-size: .42em; }
-  .fl-end { font-size: 26px; } .fl-cloud { display: block; }
+  .fl-end { font-size: 26px; }
+  .fl-kite.k1 { --w: 5vh; --x: calc(var(--bh) * .5); --y: 7%; } .fl-kite.k2 { --w: 3.6vh; --x: calc(var(--bh) * .36); --y: 3%; } .fl-kite.k3 { --w: 5vh; --x: calc(100% - var(--bh) * .5); --y: 4%; } .fl-kite.k4 { --w: 3.4vh; --x: calc(100% - var(--bh) * .6); --y: 11%; }
+  .fl-cloud.c1 { --w: 24vw; --y: 34%; } .fl-cloud.c2 { --w: 13vw; --y: 22%; } .fl-cloud.c3 { --w: 20vw; --y: 47%; } .fl-cloud.c4 { --w: 15vw; --y: 56%; }
   .fl-face { padding-bottom: clamp(20px, 3.6vh, 36px); }
   .fl-face .fl-name { font-size: clamp(60px, 11vh, 108px); } .fl-say { margin: clamp(6px, 1.2vh, 12px) 0 clamp(12px, 2vh, 20px); font-size: clamp(19px, 2.7vh, 24px); }
   .fl-face .chunk.big { width: auto; min-width: 240px; }
 }
-@media (min-width: 961px) and (max-height: 720px) { .fl-art h2 span, .fl-art h2 .small { display: inline; font-size: inherit; } .fl-art h2 { top: 20px; } }
+@media (min-width: 961px) and (max-height: 720px) { .fl-art h2 span, .fl-art h2 .small { display: inline; font-size: inherit; } .fl-art h2 { top: 20px; } .fl-art { --sky: 25%; } }
+@media (min-width: 961px) and (max-aspect-ratio: 3/2) { .fl-kite { display: none; } .fl-pin { --bh: 44vh; --d: clamp(84px, 12vh, 120px); } .fl-end { font-size: 20px; } }

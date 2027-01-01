@@ -4,17 +4,23 @@
   <div class="fl-pin">
     <div class="fl-art">
       <div class="fl-beam"><div class="fl-rays"></div><div class="fl-glow"></div></div>
-      <img class="fl-cloud" data-src="{{ 'v5-dn-cloud-day.svg' | asset_url }}" alt="">
-      <img class="fl-cloud r" data-src="{{ 'v5-dn-cloud-day.svg' | asset_url }}" alt="">
       <div class="fl-dusk"></div>
       <div class="fl-night fl-n"><div class="fl-beam b"><div class="fl-rays"></div><div class="fl-glow"></div></div></div>
       <img class="fl-stars fl-n" data-src="{{ 'v5-dn-stars.svg' | asset_url }}" alt="">
-      <img class="fl-cloud fl-n" data-src="{{ 'v5-dn-cloud-night.svg' | asset_url }}" alt="">
-      <img class="fl-cloud r fl-n" data-src="{{ 'v5-dn-cloud-night.svg' | asset_url }}" alt="">
+      <div class="fl-sky">
+        {%- assign sky = 'a,c,b,c' | split: ',' -%}
+        {%- for c in sky -%}
+        {%- assign day = 'v5-cloud-' | append: c | append: '-day.webp' -%}{%- assign night = 'v5-cloud-' | append: c | append: '-night.webp' -%}
+        <div class="fl-cloud c{{ forloop.index }}"><img data-src="{{ day | asset_url }}" alt=""><img class="fl-n" data-src="{{ night | asset_url }}" alt=""></div>
+        {%- endfor -%}
+      </div>
       <img class="fl-hill" data-src="{{ 'v5-dn-hills-day.svg' | asset_url }}" alt="">
       <img class="fl-hill fl-n" data-src="{{ 'v5-dn-hills-night.svg' | asset_url }}" alt="">
       <svg class="fl-mound a" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10C22 1.5 38 0 50 0S78 1.5 100 10Z"/></svg>
       <svg class="fl-mound b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10C22 1.5 38 0 50 0S78 1.5 100 10Z"/></svg>
+      <div class="fl-town"><img class="day" data-src="{{ 'v5-delhi-left-day.webp' | asset_url }}" alt=""><img class="fl-n" data-src="{{ 'v5-delhi-left-night.webp' | asset_url }}" alt=""></div>
+      <div class="fl-town r"><img class="day" data-src="{{ 'v5-delhi-right-day.webp' | asset_url }}" alt=""><img class="fl-n" data-src="{{ 'v5-delhi-right-night.webp' | asset_url }}" alt=""></div>
+      <img class="fl-kite k1" data-src="{{ 'v5-delhi-kite-1.webp' | asset_url }}" alt=""><img class="fl-kite k2" data-src="{{ 'v5-delhi-kite-2.webp' | asset_url }}" alt=""><img class="fl-kite k3" data-src="{{ 'v5-delhi-kite-3.webp' | asset_url }}" alt=""><img class="fl-kite k4" data-src="{{ 'v5-delhi-kite-4.webp' | asset_url }}" alt="">
       <div class="fl-orb"><img class="rays" data-src="{{ 'v5-orb-rays.svg' | asset_url }}" alt=""><img data-src="{{ 'v5-orb-face.svg' | asset_url }}" alt=""><img class="moon" data-src="{{ 'v5-orb-moon.svg' | asset_url }}" alt=""></div>
       <img class="fl-still a" data-src="{{ 'v5-still-inhaler.webp' | asset_url }}" alt=""><img class="fl-still b" data-src="{{ 'v5-still-lotion.webp' | asset_url }}" alt="">
       <h2 id="every-mood-title"><span class="small">{{ section.settings.small | escape }}</span> <span>{{ section.settings.heading | escape }}</span></h2>
