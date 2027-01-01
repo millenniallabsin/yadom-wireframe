@@ -24,28 +24,28 @@
   function place() {
     var w = scene.clientWidth, h = scene.offsetHeight, top = scene.offsetTop, m = narrow.matches, a = mound.clientHeight;
     var ground = h - a * .42, y = ground - h * .05, room = y - (m ? 20 : 16);
-    var tall = [Math.min(room * .9, w * (m ? .72 : .34)), room * .97]; if (m && w < window.innerHeight) tall[0] = Math.min(tall[0], y - 10 - w * .25); /* leaves sky above the jar for the sun */
+    var tall = [Math.min(room * (m ? .9 : .78), w * (m ? .72 : .3)), room * .97]; if (m && w < window.innerHeight) tall[0] = Math.min(tall[0], y - 10 - w * .25); /* leaves sky above the jar for the sun */
     box = { stop: parseFloat(getComputedStyle(pin).top) || 0, w: w, m: m, a: a, over: top + h - card.offsetTop, all: 0, x: w / 2, y: top + y, ground: top + ground, tall: tall, go: w / 2 + room * .75 };
     box.top = a - 1 - box.over; box.all = box.top + card.offsetHeight;
     var put = function (k, v) { pin.style.setProperty(k, v.toFixed(1) + "px"); };
     put("--ya", y - tall[0] * .5); put("--yb", y - tall[1] * .46); put("--go", box.go);
     /* the sun and the moon: as big as the free sky allows, one on each side of the product. They sit low, so hills, houses and a cloud cover a little of them, but never the middle of the face.
-       d = the face, size = full width with the rays, against the face. edge, roof: how far the monument comes in and how high it goes; half, head: half the product's width and its top */
-    var hill = $(".fl-hill"), sky = hill.offsetTop + hill.offsetHeight * .14, air = m ? 10 : 12;
-    var spot = function (edge, roof, half, head, size, big) {
+       d = the face, size = full width with the rays, against the face. edge, roof: how far the monument comes in and how high it goes; hug: on laptops, how close to the monument; half, head: half the product's width and its top */
+    var hill = $(".fl-hill"), sky = hill.offsetTop + hill.offsetHeight * .14, air = m ? 10 : 12, trim = m ? 1 : .8; /* laptops: a little smaller than the sky would allow */
+    var spot = function (edge, roof, half, head, size, big, hug) {
       var R = w / 2 - half, span = R - edge;
-      var d = Math.min(big, span / .8, (sky - air) / (size / 2 + .36)), least = air + d * size / 2, most = sky - d * .36;
-      var beside = { d: d, x: Math.min(R - d * .56, edge + span / 2), y: least + Math.max(0, most - least) * .6 };
+      var d = Math.min(big, span / .8, (sky - air) / (size / 2 + .36)) * trim, least = air + d * size / 2, most = sky - d * .36;
+      var beside = { d: d, x: Math.min(R - d * .56, m ? edge + span / 2 : edge + d * hug), y: least + Math.max(0, most - least) * (m ? .6 : .8) };
       d = Math.min(big, (roof - air) / (size / 2 + .26));
       /* over the product's shoulder if the sky above it is tall enough, or else next to it */
-      var over = Math.min(d, (head - air) / (size / 2 + .36)), next = Math.min(d, R / (size / 2 + .44)), up = over > next; d = Math.max(over, next);
+      var over = Math.min(d, (head - air) / (size / 2 + .36)), next = Math.min(d, R / (size / 2 + .44)), up = over > next; d = Math.max(over, next) * trim;
       least = air + d * size / 2; most = Math.min(roof - d * .26, up ? head - d * .36 : 1e4);
       var above = { d: d, x: Math.max(d * size / 2 + 4, Math.min(R - d * .5, edge * .5)), y: least + Math.max(0, most - least) * .7 };
       return beside.d >= above.d * .9 ? beside : above;
     };
     var fort = $(".fl-far.l"), tomb = $(".fl-far.r"), gate = $(".fl-far.gate"), inner = Math.min(tomb.offsetLeft, gate.offsetLeft), kw = tomb.offsetWidth / 370, most = m ? Math.min(150, w * .3) : Math.min(250, window.innerHeight * .29);
-    var s = spot(fort.offsetLeft + fort.offsetWidth * .94, fort.offsetTop + fort.offsetHeight * .05, tall[0] * .46, y - tall[0], 1.6, most);
-    var n = spot(w - inner, Math.min(tomb.offsetTop + 28 * kw, gate.offsetTop), tall[1] * .16, 0, 1.34, most * 1.1);
+    var s = spot(fort.offsetLeft + fort.offsetWidth * .94, fort.offsetTop + fort.offsetHeight * .05, tall[0] * .46, y - tall[0], 1.6, most, .6);
+    var n = spot(w - inner, Math.min(tomb.offsetTop + 28 * kw, gate.offsetTop), tall[1] * .16, 0, 1.34, most * 1.1, .95);
     put("--sx", s.x); put("--st", s.y); put("--sd", s.d); put("--mx", w - n.x); put("--mt", n.y); put("--md", n.d);
     painted = -1;
   }

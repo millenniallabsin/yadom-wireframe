@@ -468,3 +468,10 @@ section.mood[id] { background: var(--c); color: var(--cream); scroll-margin-top:
 
 /* Pick your mood: one short sentence under the line */
 .pt .say { max-width: 30ch; margin: var(--s2) auto 0; color: var(--cream); font-size: var(--t3); line-height: 1.4; text-wrap: balance; }
+/* laptops: the whole picture (4:5, never cropped) runs to the edges of its card; the words and the button share one centre line beside it, or under it on tall screens */
+@media (min-width: 961px) {
+  .pcard { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); column-gap: 0; padding: 0; overflow: hidden; } .pcard .ill { align-self: stretch; border-radius: 0; }
+  .pcard .pt { padding: 0 var(--s4); } .pcard > .pacts.below { padding: var(--s5) clamp(16px, 2.4vw, 32px) 0; } .pcard > .pacts.below .fill { padding: 8px; font-size: clamp(16px, 1.55vw, 20px); }
+}
+@media (min-width: 961px) and (min-height: 900px) { .cards { grid-template-columns: repeat(2, minmax(0, min(500px, 40vw, (96vh - 430px) / 1.25))); } .pcard .pt { padding: var(--s5) var(--s4) 0; } .pcard > .pacts.below { padding: var(--s4) var(--s5) var(--s5); } }
+@media (min-width: 961px) and (max-width: 1180px) { .pt .say { font-size: var(--t2); } .pt h3 { font-size: 56px; } .pcard > .pacts.below { padding-top: var(--s4); } }
