@@ -34,23 +34,24 @@
 .fl-pin > canvas { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; } .is-3d .fl-pin > canvas { opacity: 1; }
 .fl-art .fl-still { z-index: 3; left: 50%; bottom: 7%; transform: translateX(-50%); translate: calc(var(--e) * -100vw) 0; height: 44%; width: auto; } .fl-art .fl-still.b { height: 60%; translate: calc((1 - var(--e)) * 100vw) 0; } .is-3d .fl-still { display: none; }
 .fl-grab { position: absolute; z-index: 5; inset: 0; touch-action: pan-y; cursor: grab; } .fl-grab:active { cursor: grabbing; }
-/* the words: name, line and button share one left edge (laptops: one row, button on the right). The same places on both sides */
+/* the words: one line, one sentence and one button, centred under the product and the heading */
 .fl-card { position: relative; z-index: 4; display: grid; overflow: hidden; background: var(--green); color: var(--white); }
-.fl-face { position: relative; grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px 16px; padding: 6px 20px calc(24px + env(safe-area-inset-bottom)); --bg: var(--green); --x: calc(var(--c) * -1); background: var(--bg); transform: translateX(calc(var(--c) * -100%)); }
+.fl-face { position: relative; grid-area: 1 / 1; display: grid; justify-items: center; align-content: start; text-align: center; padding: 2px 16px calc(24px + env(safe-area-inset-bottom)); --bg: var(--green); --x: calc(var(--c) * -1); background: var(--bg); transform: translateX(calc(var(--c) * -100%)); }
 .fl-face.b { --bg: var(--maroon); --x: calc(1 - var(--c)); transform: translateX(calc((1 - var(--c)) * 100%)); border-radius: calc(var(--b) * 46px) 0 0 calc(var(--b) * 46px) / 50%; }
 /* colour past both edges, so winding up and overshooting never shows a gap */
 .fl-face::before, .fl-face::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; background: var(--bg); } .fl-face::before { right: 100%; } .fl-face::after { left: calc(100% - 1px); } .fl-face.b::before { display: none; }
 /* each line lags a little more than the one before, so the words stretch out and catch up */
-.fl-face > * { position: relative; z-index: 1; transform: translateX(calc(var(--x) * var(--lag, 0px))); } .fl-say { --lag: 130px; } .fl-face .chunk { --lag: 240px; grid-column: 1 / -1; }
-.fl-q { font-family: var(--head); font-weight: 900; font-size: 21px; line-height: 1; text-transform: uppercase; word-spacing: 0; }
-.fl-face h3 { font-size: clamp(80px, 24vw, 104px); line-height: .8; color: var(--yellow); margin: 7px 0 0; transform-origin: left bottom; transform: scale(calc(1 + var(--b) * .22), calc(1 - var(--b) * .16)) skewX(calc(var(--b) * -9deg)); }
-.fl-say { grid-column: 1 / -1; font-size: clamp(16px, 4.35vw, 19px); line-height: 1.35; } .fl-say b { font-weight: 700; } .fl-say span { display: none; }
-.fl-face .chunk.big { background: var(--yellow); color: var(--ink); min-height: 56px; padding: 0 24px; font-size: 22px; text-decoration: none; } .fl-face :focus-visible { outline-color: var(--yellow); }
+.fl-face > * { position: relative; z-index: 1; transform: translateX(calc(var(--x) * var(--lag, 0px))); } .fl-say { --lag: 130px; } .fl-face .chunk { --lag: 240px; }
+/* question and answer share one size and one baseline */
+.fl-face .fl-name { display: flex; align-items: baseline; gap: .2em; white-space: nowrap; font-family: var(--head); font-weight: 900; font-size: clamp(32px, 10.4vw, 72px); line-height: .95; text-transform: uppercase; word-spacing: 0; transform: scale(calc(1 + var(--b) * .16), calc(1 - var(--b) * .14)) skewX(calc(var(--b) * -9deg)); }
+.fl-q, .fl-face h3 { font: inherit; } .fl-face h3 { color: var(--yellow); }
+.fl-say { margin: 8px 0 16px; font-size: clamp(16px, 4.35vw, 20px); line-height: 1.35; }
+.fl-face .chunk.big { width: 100%; max-width: 420px; background: var(--yellow); color: var(--ink); min-height: 56px; padding: 0 24px; font-size: 22px; text-decoration: none; } .fl-face :focus-visible { outline-color: var(--yellow); }
 .flip-on .shopfab, .flip-on .crew { opacity: 0 !important; visibility: hidden !important; }
 .flip:not(.on) .fl-rays, .flip:not(.on) .fl-orb .rays { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .fl-rays, .fl-orb .rays { animation: none; } }
 
-@media (max-width: 960px) and (max-height: 700px) { .fl-pin { --d: 60px; } .fl-art { --sky: 88px; } .fl-end { font-size: 15px; } .fl-art h2 { font-size: 32px; top: 16px; } .fl-face { padding-bottom: 16px; gap: 8px 16px; } .fl-face h3 { font-size: 68px; } }
+@media (max-width: 960px) and (max-height: 700px) { .fl-pin { --d: 60px; } .fl-art { --sky: 88px; } .fl-end { font-size: 15px; } .fl-art h2 { font-size: 32px; top: 16px; } .fl-face { padding-bottom: 16px; } .fl-say { margin: 6px 0 12px; } }
 
 @media (min-width: 961px) {
   .flip { height: 210vh; }
@@ -58,9 +59,8 @@
   .fl-art { --sky: 20%; --edge: 9vw; }
   .fl-art h2 { top: clamp(22px, 5vh, 56px); font-size: clamp(52px, 9vh, 100px); } .fl-art h2 .small { font-size: .42em; }
   .fl-end { font-size: 26px; } .fl-cloud { display: block; }
-  .fl-face { grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: clamp(32px, 5vw, 80px); padding: 0 max(40px, calc((100vw - 1240px) / 2)) clamp(22px, 4vh, 40px); }
-  .fl-q { font-size: 26px; } .fl-face h3 { font-size: clamp(108px, 19vh, 176px); }
-  .fl-say { grid-column: auto; max-width: 30em; font-size: 18px; line-height: 1.45; } .fl-say b { display: block; font-size: 22px; line-height: 1.35; font-weight: 700; } .fl-say span { display: block; margin-top: 4px; }
-  .fl-face .chunk.big { grid-column: auto; min-height: 64px; min-width: 210px; font-size: 26px; }
+  .fl-face { padding-bottom: clamp(20px, 3.6vh, 36px); }
+  .fl-face .fl-name { font-size: clamp(60px, 11vh, 108px); } .fl-say { margin: clamp(6px, 1.2vh, 12px) 0 clamp(12px, 2vh, 20px); font-size: clamp(19px, 2.7vh, 24px); }
+  .fl-face .chunk.big { width: auto; min-width: 240px; }
 }
 @media (min-width: 961px) and (max-height: 720px) { .fl-art h2 span, .fl-art h2 .small { display: inline; font-size: inherit; } .fl-art h2 { top: 20px; } }

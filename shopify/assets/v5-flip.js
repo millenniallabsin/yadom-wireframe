@@ -27,7 +27,7 @@
     put("--e", e.toFixed(4)); put("--c", gel(t).toFixed(4)); put("--b", Math.sin(t * Math.PI).toFixed(4));
     /* the products float over the mound; the streaks start behind the middle of each one and travel with it */
     var ground = top + h - mound.clientHeight * .42, y = ground - h * .05, room = y - (top + title.offsetTop + title.offsetHeight) - (m ? 22 : 14);
-    var tall = [Math.min(room * .84, w * (m ? .58 : .3)), room * (m ? .98 : 1)], go = w / 2 + room * .75;
+    var tall = [Math.min(room * .84, w * (m ? .68 : .3)), room * (m ? .98 : 1)], go = w / 2 + room * .75;
     put("--ya", (y - top - tall[0] * .5).toFixed(1) + "px"); put("--yb", (y - top - tall[1] * .46).toFixed(1) + "px"); put("--go", go.toFixed(1) + "px");
     if (!stage) return;
     stage.draw({ t: e, x: w / 2, y: y, ground: ground, tall: tall, go: go, now: now / 1000, still: reduce, lean: spin + (reduce ? 0 : (prog - (side ? .76 : .24)) * -1.1) });
