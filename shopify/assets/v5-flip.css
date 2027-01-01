@@ -2,8 +2,9 @@
    --e 0 (Reset) to 1 (Relax), smooth; --c the same but winds up and overshoots, for the text box; --b 0 to 1 and back, a swell in the middle.
    --ya / --yb: height of the middle of each product, --go: how far products travel. All set by v5-flip.js. */
 .flip { position: relative; height: 170vh; height: 170svh; background: var(--yellow); }
-.fl-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; overflow: clip; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding-top: 64px; --e: 0; --c: 0; --b: 0; --ya: 60%; --yb: 55%; --go: 100vw; --d: 76px; --m: clamp(46px, 8svh, 72px); --u: calc(min(39svh, 76vw) / 776); --hill: 2.7; --in: 12px; --tuft: 38px; --big: .95; --fx: -4; --fy: 250; --tx: -96; --ty: 268; --gx: 155; --gy: 394; --gz: 1.35; }
-.fl-art { position: relative; overflow: hidden; background: var(--yellow); --sky: 116px; --edge: 16px; }
+/* --hh is the site header: the section stops right under it, so there is never an empty band above the picture */
+.fl-pin { --hh: 64px; position: sticky; top: var(--hh); height: calc(100vh - var(--hh)); height: calc(100svh - var(--hh)); min-height: 480px; overflow: hidden; overflow: clip; display: grid; grid-template-rows: minmax(0, 1fr) auto; --e: 0; --c: 0; --b: 0; --ya: 60%; --yb: 55%; --go: 100vw; --sx: 65px; --st: 150px; --sd: 76px; --mx: 320px; --mt: 150px; --md: 76px; --m: clamp(46px, 8svh, 72px); --u: calc(min(39svh, 76vw) / 776); --hill: 2.7; --in: 12px; --tuft: 38px; --big: .95; --fx: -4; --fb: calc(226 * var(--u)); --tx: -84; --tb: calc(330 * var(--u)); --gx: 122; --gb: calc(404 * var(--u)); --gz: 1.35; }
+.fl-art { position: relative; overflow: hidden; background: var(--yellow); }
 .fl-art img { position: absolute; max-width: none; pointer-events: none; }
 .fl-n { opacity: var(--e); }
 /* streaks that start from the product itself and travel with it */
@@ -25,11 +26,11 @@
 .fl-hill, .fl-far, .fl-near { position: absolute; z-index: 1; pointer-events: none; } .fl-hill img, .fl-far img, .fl-near img { inset: 0; width: 100%; height: 100%; }
 .fl-art .day { opacity: clamp(0, 4 - var(--e) * 4, 1); }
 .fl-hill { left: -2%; width: 104%; bottom: -4px; height: calc(var(--m) * var(--hill)); } .fl-hill .day { filter: brightness(.84) saturate(1.15); }
-.fl-far { --k: calc(var(--u) * var(--big)); --go2: calc(var(--b) * 10px); } .fl-far.l { left: calc(var(--fx) * var(--u)); bottom: calc(var(--fy) * var(--u)); width: calc(411 * var(--k)); height: calc(492 * var(--k)); transform: translateX(calc(var(--go2) * -1)); } .fl-far.r { right: calc(var(--tx) * var(--u)); bottom: calc(var(--ty) * var(--u)); width: calc(460 * var(--k)); height: calc(458 * var(--k)); transform: translateX(var(--go2)); }
-.fl-far.gate { right: calc(var(--gx) * var(--u)); bottom: calc(var(--gy) * var(--u)); width: calc(132 * var(--u) * var(--gz)); height: calc(175 * var(--u) * var(--gz)); transform: translateX(var(--go2)); }
+.fl-far { --k: calc(var(--u) * var(--big)); --go2: calc(var(--b) * 10px); } .fl-far.l { left: calc(var(--fx) * var(--u)); bottom: var(--fb); width: calc(411 * var(--k)); height: calc(492 * var(--k)); transform: translateX(calc(var(--go2) * -1)); } .fl-far.r { right: calc(var(--tx) * var(--u)); bottom: var(--tb); width: calc(370 * var(--k)); height: calc(368 * var(--k)); transform: translateX(var(--go2)); }
+.fl-far.gate { right: calc(var(--gx) * var(--u)); bottom: var(--gb); width: calc(170 * var(--u) * var(--gz)); height: calc(139 * var(--u) * var(--gz)); transform: translateX(var(--go2)); }
 .fl-near { --go2: calc(var(--b) * 30px); bottom: calc(var(--m) * .2 - 24 * var(--u)); } .fl-near.l { left: calc(-24 * var(--u) - var(--in)); width: calc(423 * var(--u)); height: calc(644 * var(--u)); transform: translateX(calc(var(--go2) * -1)); } .fl-near.r, .fl-near.auto { right: calc(-24 * var(--u) - var(--in)); width: calc(460 * var(--u)); height: calc(574 * var(--u)); transform: translateX(var(--go2)); } .fl-near.auto { right: calc(158 * var(--u) - var(--in)); width: calc(278 * var(--u)); height: calc(243 * var(--u)); bottom: calc(var(--m) * .2 - 28 * var(--u)); }
 .fl-kite { z-index: 1; width: var(--w); left: var(--x); top: var(--y); opacity: clamp(0, 1 - var(--e) * 3, 1); translate: 0 calc(var(--e) * -120px); transform-origin: 30% 100%; animation: fl-kite var(--s, 5s) ease-in-out infinite alternate; }
-.fl-kite.k1 { --w: 34px; --x: 4%; --y: calc(var(--sky) + var(--d) * 1.3 + 22px); } .fl-kite.k2 { --w: 24px; --x: 15%; --y: calc(var(--sky) + var(--d) * 1.3 + 56px); --s: 4.2s; } .fl-kite.k3 { --w: 32px; --x: 84%; --y: calc(var(--sky) + 4px); --s: 5.6s; } .fl-kite.k4 { --w: 22px; --x: 73%; --y: calc(var(--sky) + 46px); --s: 4.6s; }
+.fl-kite.k1 { --w: 34px; --x: 35%; --y: calc(var(--st) - 16px); } .fl-kite.k2 { --w: 24px; --x: 47%; --y: calc(var(--st) - 52px); --s: 4.2s; } .fl-kite.k3 { --w: 32px; --x: 84%; --y: calc(var(--st) - 38px); --s: 5.6s; } .fl-kite.k4 { --w: 22px; --x: 72%; --y: calc(var(--st) + 2px); --s: 4.6s; }
 @keyframes fl-kite { from { transform: translate(-5px, 6px) rotate(-7deg); } to { transform: translate(7px, -8px) rotate(8deg); } }
 /* the ground grows out of the text box: same colour, an ink outline and grass like the hills, and it covers the feet of the houses. It stands still: one curved edge sweeps the new colour over the ground and the box together (drawn in v5-flip.js) */
 .fl-mound { position: absolute; z-index: 1; left: 0; bottom: -1px; width: 100%; height: var(--m); color: var(--green); --g1: #5CB85F; --g2: #06911B; --p: #FFE8A2; --pc: #FFD300; --r: #D9C98A; } .fl-mound.b { color: var(--maroon); --g1: #8E2B3A; --g2: #571320; --p: #C9A3E0; --pc: #FFE8A2; --r: #A8606A; clip-path: inset(0 0 0 100%); }
@@ -39,13 +40,14 @@
 .fl-art h2 { position: absolute; z-index: 1; left: 0; right: 0; top: 26px; padding: 0 12px; text-align: center; font-size: clamp(34px, 9.6vw, 48px); line-height: .94; color: color-mix(in srgb, var(--cream) calc(clamp(0, var(--e) * 5 - 2, 1) * 100%), var(--ink)); }
 .fl-art h2 span { display: block; } .fl-art h2 .small { font-size: .5em; margin-bottom: .14em; }
 /* the logo sun crosses the sky; its rays pull in and the same face falls asleep as the moon. */
-.fl-orb { position: absolute; z-index: 2; left: calc(var(--edge) + (100% - var(--edge) * 2 - var(--d)) * var(--e)); top: calc(var(--sky) + var(--e) * (1 - var(--e)) * 220px); width: var(--d); height: var(--d); }
+/* where both sit and how big they are is worked out in v5-flip.js (place), from the free sky between heading, monuments and product. They pass behind the hills and houses, never in front */
+.fl-orb { --d: calc(var(--sd) + (var(--md) - var(--sd)) * var(--e)); position: absolute; z-index: 0; left: calc(var(--sx) + (var(--mx) - var(--sx)) * var(--e) - var(--d) / 2); top: calc(var(--st) + (var(--mt) - var(--st)) * var(--e) + var(--e) * (1 - var(--e)) * 120px - var(--d) / 2); width: var(--d); height: var(--d); }
 .fl-orb::before { content: ""; position: absolute; inset: -75%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 236, 170, .5) 40%, rgba(255, 211, 110, .18) 64%, rgba(255, 211, 110, 0)); opacity: clamp(0, var(--e) * 2.5 - 1.5, 1); }
 .fl-orb .sun { inset: -30%; width: 160%; height: 160%; scale: calc(1 - clamp(0, var(--e) * 2.5 - .9, 1) * .45); opacity: clamp(0, 4.2 - var(--e) * 5, 1); }
 /* the moon grows over the sun's face, and the rays slip in behind it. It ends up as wide as the sun with its rays */
 .fl-orb .moon { inset: -15%; width: 130%; height: 130%; scale: calc(.56 + clamp(0, var(--e) * 2 - .8, 1) * .44); opacity: clamp(0, var(--e) * 6 - 2, 1); }
 .fl-pin > canvas { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; } .is-3d .fl-pin > canvas { opacity: 1; }
-.fl-art .fl-still { z-index: 3; left: 50%; bottom: 7%; transform: translateX(-50%); translate: calc(var(--e) * -100vw) 0; height: 44%; width: auto; } .fl-art .fl-still.b { height: 60%; translate: calc((1 - var(--e)) * 100vw) 0; } .is-3d .fl-still { display: none; }
+.fl-art .fl-still { z-index: 3; left: 50%; bottom: 7%; transform: translateX(-50%); translate: calc(var(--e) * -100vw) 0; height: 44%; width: auto; } .fl-art .fl-still.b { height: 60%; translate: calc((1 - var(--e)) * 100vw) 0; } .has-a .fl-still.a, .has-b .fl-still.b { display: none; }
 .fl-grab { position: absolute; z-index: 5; inset: 0; touch-action: pan-y; cursor: grab; } .fl-grab:active { cursor: grabbing; }
 /* the words: one line, one sentence and one button, centred under the product and the heading */
 /* the box overlaps the ground by 8px, and the green face starts 4px lower than the maroon one, so green never peeks out as a hairline where the parts meet */
@@ -66,13 +68,12 @@
 .flip:not(.on) .fl-rays, .flip:not(.on) .fl-cloud, .flip:not(.on) .fl-kite { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .fl-rays, .fl-kite { animation: none; } .fl-cloud { animation-play-state: paused; } }
 
-@media (max-width: 960px) and (max-height: 700px) { .fl-pin { --d: 60px; } .fl-art { --sky: 88px; }  .fl-art h2 { font-size: 32px; top: 16px; } .fl-face { padding-bottom: 16px; } .fl-say { margin: 6px 0 12px; } }
+@media (max-width: 960px) and (max-height: 700px) {   .fl-art h2 { font-size: 32px; top: 16px; } .fl-face { padding-bottom: 16px; } .fl-say { margin: 6px 0 12px; } }
 
 @media (max-width: 960px) { .fl-tuft.l { display: none; } }
 @media (min-width: 961px) {
   .flip { height: 210vh; }
-  .fl-pin { --d: clamp(104px, 17vh, 160px); --m: clamp(70px, 12vh, 130px); --u: calc(58vh / 776); --hill: 2.6; --in: 34px; --tuft: 62px; --big: 1; --fx: 110; --fy: 190; --tx: 122; --ty: 190; --gx: 440; --gy: 248; --gz: 1; }
-  .fl-art { --sky: max(31%, clamp(22px, 5vh, 56px) + 1.34 * clamp(52px, 9vh, 100px) + .3 * var(--d) + 10px); --edge: calc(388 * var(--u) + 3vw); }
+  .fl-pin { --m: clamp(70px, 12vh, 130px); --u: calc(58vh / 776); --hill: 2.6; --in: 34px; --tuft: 62px; --big: 1; --fx: 110; --fb: calc(var(--m) * 1.42 - 24 * var(--u)); --tx: 145; --tb: calc(var(--m) * 1.34); --gx: 462; --gb: calc(var(--m) * 1.34); --gz: 1; }
   .fl-art h2 { top: clamp(22px, 5vh, 56px); font-size: clamp(52px, 9vh, 100px); } .fl-art h2 .small { font-size: .42em; }
    .fl-kite.k1 { --w: 5vh; --x: calc(195 * var(--u)); --y: 7%; } .fl-kite.k2 { --w: 3.6vh; --x: calc(85 * var(--u)); --y: 4%; } .fl-kite.k3 { --w: 5vh; --x: 74%; --y: 31%; } .fl-kite.k4 { --w: 3.4vh; --x: calc(100% - 190 * var(--u)); --y: 8%; }
   .fl-cloud.c1 { --w: 18vw; --x: 24%; --y: 49%; } .fl-cloud.c2 { --w: 10vw; --x: 33%; --y: 29%; } .fl-cloud.c3 { --w: 17vw; --x: 59%; --y: 50%; } .fl-cloud.c4 { --w: 11vw; --x: 84%; --y: 21%; }
@@ -80,5 +81,7 @@
   .fl-face .fl-name { font-size: clamp(60px, 11vh, 108px); } .fl-say { margin: clamp(6px, 1.2vh, 12px) 0 clamp(12px, 2vh, 20px); font-size: clamp(19px, 2.7vh, 24px); }
   .fl-face .chunk.big { width: auto; min-width: 240px; }
 }
-@media (min-width: 961px) and (max-height: 720px) { .fl-art h2 span, .fl-art h2 .small { display: inline; font-size: inherit; } .fl-art h2 { top: 20px; } .fl-art { --sky: 29%; } }
-@media (min-width: 961px) and (max-aspect-ratio: 3/2) { .fl-kite { display: none; } .fl-pin { --u: calc(44vh / 776); --d: clamp(84px, 12vh, 120px); }  }
+@media (min-width: 961px) and (max-height: 720px) { .fl-art h2 span, .fl-art h2 .small { display: inline; font-size: inherit; } .fl-art h2 { top: 20px; } }
+@media (min-width: 961px) and (max-aspect-ratio: 3/2) { .fl-kite { display: none; } .fl-pin { --u: calc(44vh / 776); }  }
+/* at rest only one side is drawn: the other sky and its pictures take no work */
+.flip[data-rest="0"] .fl-n, .flip[data-rest="0"] .moon, .flip[data-rest="1"] .day, .flip[data-rest="1"] .fl-art > .fl-beam, .flip[data-rest="1"] .sun, .flip[data-rest="1"] .fl-kite { visibility: hidden; }

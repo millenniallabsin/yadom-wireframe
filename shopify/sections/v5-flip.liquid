@@ -1,6 +1,6 @@
 {%- comment -%} Reset and Relax in one held section. Scrolling or swiping slides the 3D inhaler out to the left and the lotion in, while day turns into night. Shop now opens the product page. {%- endcomment -%}
 {{ 'v5-flip.css' | asset_url | stylesheet_tag }}
-<section class="flip" id="every-mood" data-side="reset" data-stage="{{ 'v5-flip-3d.js' | asset_url }}" aria-labelledby="every-mood-title">
+<section class="flip" id="every-mood" data-side="reset" data-stage="{{ 'v5-flip-3d.js' | asset_url }}" data-a="{{ 'v5-inhaler.glb' | asset_url }}" data-b="{{ 'v5-lotion.glb' | asset_url }}" aria-labelledby="every-mood-title">
   <div class="fl-pin">
     <div class="fl-art">
       <div class="fl-beam"><div class="fl-rays"></div><div class="fl-glow"></div></div>
