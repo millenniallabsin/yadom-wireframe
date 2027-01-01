@@ -26,7 +26,7 @@
 .fl-hill, .fl-far, .fl-near { position: absolute; z-index: 1; pointer-events: none; } .fl-hill img, .fl-far img, .fl-near img { inset: 0; width: 100%; height: 100%; }
 .fl-art .day { opacity: clamp(0, 4 - var(--e) * 4, 1); }
 .fl-hill { left: -2%; width: 104%; bottom: -4px; height: calc(var(--m) * var(--hill)); } .fl-hill .day { filter: brightness(.84) saturate(1.15); }
-.fl-far { --k: calc(var(--u) * var(--big)); --go2: calc(var(--b) * 10px); } .fl-far.l { left: calc(var(--fx) * var(--u)); bottom: var(--fb); width: calc(411 * var(--k)); height: calc(492 * var(--k)); transform: translateX(calc(var(--go2) * -1)); } .fl-far.r { right: calc(var(--tx) * var(--u)); bottom: var(--tb); width: calc(370 * var(--k)); height: calc(368 * var(--k)); transform: translateX(var(--go2)); }
+.fl-far { --k: calc(var(--u) * var(--big)); --go2: calc(var(--b) * 10px); } .fl-far.l { left: calc(var(--fx) * var(--u)); bottom: var(--fb); width: calc(411 * var(--k)); height: calc(492 * var(--k)); transform: translateX(calc(var(--go2) * -1)); } .fl-far.r { --k: calc(var(--u) * var(--tz, var(--big))); right: calc(var(--tx) * var(--u)); bottom: var(--tb); width: calc(370 * var(--k)); height: calc(368 * var(--k)); transform: translateX(var(--go2)); }
 .fl-far.gate { right: calc(var(--gx) * var(--u)); bottom: var(--gb); width: calc(170 * var(--u) * var(--gz)); height: calc(139 * var(--u) * var(--gz)); transform: translateX(var(--go2)); }
 .fl-near { --go2: calc(var(--b) * 30px); bottom: calc(var(--m) * .2 - 24 * var(--u)); } .fl-near.l { left: calc(-24 * var(--u) - var(--in)); width: calc(423 * var(--u)); height: calc(644 * var(--u)); transform: translateX(calc(var(--go2) * -1)); } .fl-near.r, .fl-near.auto { right: calc(-24 * var(--u) - var(--in)); width: calc(460 * var(--u)); height: calc(574 * var(--u)); transform: translateX(var(--go2)); } .fl-near.auto { right: calc(158 * var(--u) - var(--in)); width: calc(278 * var(--u)); height: calc(243 * var(--u)); bottom: calc(var(--m) * .2 - 28 * var(--u)); }
 .fl-kite { z-index: 1; width: var(--w); left: var(--x); top: var(--y); opacity: clamp(0, 1 - var(--e) * 3, 1); translate: 0 calc(var(--e) * -120px); transform-origin: 30% 100%; animation: fl-kite var(--s, 5s) ease-in-out infinite alternate; }
@@ -58,9 +58,9 @@
 /* each line lags a little more than the one before, so the words stretch out and catch up */
 .fl-face > * { position: relative; z-index: 1; transform: translateX(calc(var(--x) * var(--lag, 0px))); } .fl-say { --lag: 130px; } .fl-face .chunk { --lag: 240px; }
 /* question and answer share one size and one baseline */
-.fl-face .fl-name { display: flex; align-items: baseline; gap: .2em; white-space: nowrap; font-family: var(--head); font-weight: 900; font-size: clamp(32px, 10.4vw, 72px); line-height: .95; text-transform: uppercase; word-spacing: 0; transform: translateX(calc(var(--x) * 70px)) scale(calc(1 + var(--b) * .16), calc(1 - var(--b) * .14)) skewX(calc(var(--b) * -9deg)); }
-.fl-q, .fl-face h3 { font: inherit; } .fl-face h3 { color: var(--yellow); }
-.fl-say { margin: 8px 0 16px; font-size: clamp(16px, 4.35vw, 20px); line-height: 1.35; }
+.fl-face .fl-name { display: flex; align-items: baseline; gap: .2em; white-space: nowrap; font-family: var(--head); font-weight: 900; font-size: min(10.4vw, 72px); line-height: .95; text-transform: uppercase; word-spacing: 0; transform: translateX(calc(var(--x) * 70px)) scale(calc(1 + var(--b) * .16), calc(1 - var(--b) * .14)) skewX(calc(var(--b) * -9deg)); }
+.fl-q, .fl-face h3 { font: inherit; text-wrap: nowrap; } .fl-face h3 { color: var(--yellow); }
+.fl-say { margin: 8px 0 16px; font-size: clamp(15px, 4.35vw, 20px); line-height: 1.35; text-wrap: balance; }
 .fl-face .chunk.big { width: 100%; max-width: 420px; background: var(--yellow); color: var(--ink); min-height: 56px; padding: 0 24px; font-size: 22px; text-decoration: none; } .fl-face :focus-visible { outline-color: var(--yellow); }
 .flip-on .shopfab, .flip-on .crew { opacity: 0 !important; visibility: hidden !important; }
 .flip:not(.on) .fl-rays, .flip:not(.on) .fl-cloud, .flip:not(.on) .fl-kite { animation-play-state: paused; }
@@ -85,3 +85,5 @@
 .fl-cloud.c1 { --w: calc(var(--sd) * 1.15); --x: calc(var(--sx) - var(--sd) * 1.02); --y: calc(var(--st) + var(--sd) * .22); } .fl-cloud.c3 { --w: calc(var(--md) * 1.1); --x: calc(var(--mx) + var(--md) * .02); --y: calc(var(--mt) + var(--md) * .2); }
 @media (max-width: 960px) { .fl-cloud.c4 { --w: 84px; --x: calc(var(--mx) - var(--md) * .2); --y: calc(var(--mt) - var(--md) * 1.02); } .fl-cloud.c2 { --w: 80px; --x: 41%; --y: 64px; } }
 @media (min-width: 961px) { .fl-cloud.c1 { --x: calc(var(--sx) + var(--sd) * .1); --y: calc(var(--st) + var(--sd) * .24); } }
+/* phones: the tomb whole on its own hill, India Gate in front of it and clear of both products */
+@media (max-width: 960px) { .fl-pin { --hill: 3.3; --tz: .64; --tx: -34; --tb: calc(490 * var(--u)); --gx: 130; --gb: calc(450 * var(--u)); --gz: .92; } }

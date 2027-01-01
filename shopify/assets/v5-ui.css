@@ -475,3 +475,9 @@ section.mood[id] { background: var(--c); color: var(--cream); scroll-margin-top:
 }
 @media (min-width: 961px) and (min-height: 900px) { .cards { grid-template-columns: repeat(2, minmax(0, min(500px, 40vw, (96vh - 430px) / 1.25))); } .pcard .pt { padding: var(--s5) var(--s4) 0; } .pcard > .pacts.below { padding: var(--s4) var(--s5) var(--s5); } }
 @media (min-width: 961px) and (max-width: 1180px) { .pt .say { font-size: var(--t2); } .pt h3 { font-size: 56px; } .pcard > .pacts.below { padding-top: var(--s4); } }
+/* phones: mood cards share one left edge: name and line on one baseline, the sentence, then the button */
+@media (max-width: 960px) {
+  .pcard .pt { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--s2); text-align: left; } .pcard .pt h3 { font-size: clamp(44px, 17.500vw, 76px); } .pcard .pt .sub { margin: 0; font-size: clamp(14px, 4.800vw, 22px); white-space: nowrap; } .pcard .pt .say { flex: 0 0 100%; max-width: none; margin: var(--s2) 0 0; font-size: clamp(16px, 4.500vw, 18px); text-wrap: pretty; }
+  .pcard > .pacts.below .fill { padding: 0 8px; flex-wrap: nowrap; white-space: nowrap; font-size: clamp(13.500px, 4.600vw, 18px); }
+  .shopfab { min-height: 42px; gap: 6px; padding: 0 14px 0 12px; border-width: 2px; box-shadow: 3px 3px 0 0 var(--ink); font-size: 16px; right: 16px; } .shopfab svg { width: 17px; height: 17px; }
+}

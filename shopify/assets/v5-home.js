@@ -33,8 +33,13 @@
       var play = function () { var p = v.src && v.play(); if (p && p.catch) p.catch(function () {}); };
       play(); document.addEventListener("touchstart", play, { once: true, passive: true });
       /* the still picture comes first; the film itself loads when the section is about to come into view */
-      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { src(); play(); } else v.pause(); }, { rootMargin: "60px 0px" }).observe(box);
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { src(); play(); } else v.pause(); }, { rootMargin: "60px 0px" }).observe(v);
     }
+    /* a window made narrower or a tablet turned round: the film of the other shape takes over, so no blank band shows */
+    window.matchMedia("(max-width: 700px)").addEventListener("change", function (e) {
+      phone = e.matches; box.closest(".scene").classList.toggle("flat", phone || safari);
+      if (box.firstChild) { box.firstChild.pause(); box.textContent = ""; fill(); }
+    });
     var watching = false;
     function watch() {
       if (watching) return; watching = true;

@@ -25,6 +25,7 @@
     var w = scene.clientWidth, h = scene.offsetHeight, top = scene.offsetTop, m = narrow.matches, a = mound.clientHeight;
     var ground = h - a * .42, y = ground - h * .05, room = y - (m ? 20 : 16);
     var tall = [Math.min(room * (m ? .9 : .78), w * (m ? .72 : .3)), room * .97]; if (m && w < window.innerHeight) tall[0] = Math.min(tall[0], y - 10 - w * .25); /* leaves sky above the jar for the sun */
+    var lid = y - tall[0]; if (m) tall[0] *= .8; /* phones: the sun keeps its place, and a smaller jar leaves the buildings in view */
     box = { stop: parseFloat(getComputedStyle(pin).top) || 0, w: w, m: m, a: a, over: top + h - card.offsetTop, all: 0, x: w / 2, y: top + y, ground: top + ground, tall: tall, go: w / 2 + room * .75 };
     box.top = a - 1 - box.over; box.all = box.top + card.offsetHeight;
     var put = function (k, v) { pin.style.setProperty(k, v.toFixed(1) + "px"); };
@@ -44,7 +45,7 @@
       return beside.d >= above.d * .9 ? beside : above;
     };
     var fort = $(".fl-far.l"), tomb = $(".fl-far.r"), gate = $(".fl-far.gate"), inner = Math.min(tomb.offsetLeft, gate.offsetLeft), kw = tomb.offsetWidth / 370, most = m ? Math.min(150, w * .3) : Math.min(250, window.innerHeight * .29);
-    var s = spot(fort.offsetLeft + fort.offsetWidth * .94, fort.offsetTop + fort.offsetHeight * .05, tall[0] * .46, y - tall[0], 1.6, most, .6);
+    var s = spot(fort.offsetLeft + fort.offsetWidth * .94, fort.offsetTop + fort.offsetHeight * .05, tall[0] * .46, lid, 1.6, most, .6);
     var n = spot(w - inner, Math.min(tomb.offsetTop + 28 * kw, gate.offsetTop), tall[1] * .16, 0, 1.34, most * 1.1, .95);
     put("--sx", s.x); put("--st", s.y); put("--sd", s.d); put("--mx", w - n.x); put("--mt", n.y); put("--md", n.d);
     painted = -1;
