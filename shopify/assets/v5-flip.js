@@ -1,8 +1,8 @@
-/* Reset and Relax section: scrolling past the middle, a swipe, or a tap on the dashed circle slides the inhaler out to the left and the lotion in, and day turns into night. It always settles on one side. */
+/* Reset and Relax section: scrolling past the middle or a swipe slides the inhaler out to the left and the lotion in, and day turns into night. It always settles on one side. */
 (function () {
   "use strict";
   var el = document.getElementById("every-mood"); if (!el) return;
-  var $ = function (q) { return el.querySelector(q); }, pin = $(".fl-pin"), canvas = $("canvas"), card = $(".fl-card"), scene = $(".fl-art"), title = $("h2"), mound = $(".fl-mound"), ground2 = $(".fl-mound.b"), box2 = $(".fl-face.b"), tabs = [].slice.call(el.querySelectorAll(".fl-end")), faces = [].slice.call(el.querySelectorAll(".fl-face"));
+  var $ = function (q) { return el.querySelector(q); }, pin = $(".fl-pin"), canvas = $("canvas"), card = $(".fl-card"), scene = $(".fl-art"), title = $("h2"), mound = $(".fl-mound"), ground2 = $(".fl-mound.b"), box2 = $(".fl-face.b"), faces = [].slice.call(el.querySelectorAll(".fl-face"));
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, narrow = matchMedia("(max-width: 960px)");
   var side = 0, t = 0, raf = 0, last = 0, on = false, stage = null, asked = false, spin = 0, vel = 0, hold = null, prog = 0;
   var SPEED = 1 / 1.15; /* one flip, in seconds */
@@ -12,8 +12,6 @@
   function gel(x) { var k = 1.9; return x < .5 ? Math.pow(2 * x, 2) * ((k + 1) * 2 * x - k) / 2 : (Math.pow(2 * x - 2, 2) * ((k + 1) * (2 * x - 2) + k) + 2) / 2; }
   function face(n) {
     side = n; el.dataset.side = n ? "relax" : "reset";
-    tabs.forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === n)); });
-    faces.forEach(function (f, i) { f.inert = i !== n; });
   }
   function read() {
     var r = el.getBoundingClientRect(), run = r.height - pin.offsetHeight;
@@ -23,13 +21,13 @@
   }
   /* one curved edge from the grass down to the bottom of the text box. Both parts are cut along the same line, so they never come apart */
   function sweep(w, m) {
-    var a = mound.clientHeight, b = card.offsetHeight, all = a + b, x = (1 - gel(t)) * w, near = Math.min(1, Math.max(0, Math.min(x, w - x) / (w * .25))), bulge = Math.sin(t * Math.PI) * near * (m ? 44 : 90);
+    var a = mound.clientHeight, top = a - 1 - (scene.offsetTop + scene.offsetHeight - card.offsetTop), all = top + card.offsetHeight,  x = (1 - gel(t)) * w, near = Math.min(1, Math.max(0, Math.min(x, w - x) / (w * .25))), bulge = Math.sin(t * Math.PI) * near * (m ? 44 : 90);
     var cut = function (el, from, to, zero, x0) {
       var p = [], n = 12, up = from ? -2 : -300, x1 = (x0 - bulge * Math.sin(Math.PI * to / all)).toFixed(1), y, i; /* up, and 4px down: no hairline where the two parts meet */
       for (i = 0; i <= n; i++) { y = from + (to - from) * i / n; p.push((x0 - bulge * Math.sin(Math.PI * y / all)).toFixed(1) + "px " + (y - zero).toFixed(1) + "px"); }
       el.style.clipPath = "polygon(" + x0.toFixed(1) + "px " + up + "px, " + p.join(",") + ", " + x1 + "px " + (to - zero + 4) + "px, " + w * 1.5 + "px " + (to - zero + 4) + "px, " + w * 1.5 + "px " + up + "px)";
     };
-    cut(ground2, 0, a, 0, x); cut(box2, a, all, a, 0);
+    cut(ground2, 0, a, 0, x); cut(box2, top, all, top, 0);
   }
   function paint(now) {
     var e = ease(t), w = pin.clientWidth, top = scene.offsetTop, h = scene.offsetHeight, m = narrow.matches;
@@ -70,7 +68,8 @@
     var r = el.getBoundingClientRect(), run = r.height - pin.offsetHeight;
     window.scrollTo({ top: window.scrollY + r.top + run * (i ? .8 : .16), behavior: reduce ? "auto" : "smooth" });
   }
-  tabs.forEach(function (b, i) { b.addEventListener("click", function () { show(i); }); });
+  /* tabbing to the other side's button brings that side in */
+  faces.forEach(function (f, i) { f.addEventListener("focusin", function () { if (i !== side && f.querySelector(":focus-visible")) show(i); }); });
 
   /* a sideways swipe slides to the other product; up and down still scrolls the page */
   var grab = $(".fl-grab"), from = 0;

@@ -1,4 +1,4 @@
-{%- comment -%} Reset and Relax in one held section. Scrolling, swiping or tapping slides the 3D inhaler out to the left and the lotion in, while day turns into night. Shop now opens the product page. {%- endcomment -%}
+{%- comment -%} Reset and Relax in one held section. Scrolling or swiping slides the 3D inhaler out to the left and the lotion in, while day turns into night. Shop now opens the product page. {%- endcomment -%}
 {{ 'v5-flip.css' | asset_url | stylesheet_tag }}
 <section class="flip" id="every-mood" data-side="reset" data-stage="{{ 'v5-flip-3d.js' | asset_url }}" aria-labelledby="every-mood-title">
   <div class="fl-pin">
@@ -30,7 +30,6 @@
       <img class="fl-still a" data-src="{{ 'v5-still-inhaler.webp' | asset_url }}" alt=""><img class="fl-still b" data-src="{{ 'v5-still-lotion.webp' | asset_url }}" alt="">
       <h2 id="every-mood-title"><span class="small">{{ section.settings.small | escape }}</span> <span>{{ section.settings.heading | escape }}</span></h2>
       <div class="fl-grab" aria-hidden="true"></div>
-      {%- for block in section.blocks limit: 2 -%}<button class="fl-end {% cycle 'end': 'a', 'b' %}" type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ block.settings.title | escape }}</button>{%- endfor -%}
     </div>
     <div class="fl-card">
       {%- for block in section.blocks limit: 2 -%}
