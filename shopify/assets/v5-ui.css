@@ -92,14 +92,13 @@ h1, h2, h3, h4 { line-height: 1.02; word-spacing: 0; text-wrap: balance; }
 .stats, .info .hl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); } .stats div { padding: var(--s3) var(--s2); border-radius: var(--r-s); } .stats b { font-size: var(--t5); } .info .hl span { min-height: 56px; padding: var(--s2) var(--s3); border-radius: var(--r-s); font-size: var(--t2); }
 .acc summary { font-size: var(--t3); line-height: 1.15; min-height: 56px; padding: var(--s3) 0; gap: var(--s4); } .acc summary::after { font-size: var(--t5); font-weight: 800; opacity: .6; } .acc .body { padding: 0 0 var(--s4); gap: var(--s2); }
 .sbar { border: 0; background: var(--white); box-shadow: 0 -1px 0 rgba(8, 0, 11, .1), 0 -8px 24px rgba(8, 0, 11, .08); padding: var(--s2) var(--gut) calc(var(--s2) + env(safe-area-inset-bottom)); transition: transform .25s ease; } .sbar .p { font-size: var(--t4); line-height: 1.1; } .sbar .p small { font-size: var(--t1); letter-spacing: 0; } .sbar .chunk { flex: 0 0 56%; min-height: 48px; }
-.vbuy .vn { font-size: var(--t2); } .vbuy .vp { font-size: var(--t4); } .fvid { left: calc(var(--s2) - var(--gut)); top: var(--s2); animation: none; }
+.vbuy .vn { font-size: var(--t2); } .vbuy .vp { font-size: var(--t4); }
 .pack:not(:has(.pc)) .best { grid-row: 1 / span 2; align-self: center; }
 /* on tablets the photo moves aside for the video; on laptops the video floats over the photo's left edge, above the thumbnails. It stays clear of the jars */
-.gal:has(.fvid:not([hidden])) .gmain img { object-position: 78px 50%; }
+
 /* phones: the main photo is a full-width square. Pack photos sit just low enough that the video in the corner stays clear of the jars; other photos fill the square */
 @media (max-width: 600px) {
-  .buy { --ph: 100vw; } .fvid { left: calc(6px - var(--gut)); top: 4px; width: 62px; } .gal:has(.fvid:not([hidden])) .gmain img { object-position: center; }
-  .gal:has(.fvid:not([hidden])):has(.thumbs button[data-image^="pack"][aria-current="true"]) .gmain img { object-position: 50% max(0px, 102px - 19vw); }
+  .buy { --ph: 100vw; }
 }
 
 /* cross-sell, steps, ingredients, spots */
@@ -207,7 +206,6 @@ body.template-product { --mood: var(--green); --mood-d: var(--green-d); } body.t
   .info { --air: 18px; } .info h1, .buy h1 { font-size: clamp(32px, 3.2vw, 44px); } .info .subl, .lede, .feats li { font-size: 16px; } .lede { max-width: 60ch; line-height: 1.45; } .pricebox .now { font-size: 38px; }
   .feats, .feats.six { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: var(--s3) var(--s4); } .feats img, .feats svg, .feats.six svg { width: 28px; height: 28px; }
   .info .note { text-align: left; }
-  .fvid { position: relative; grid-column: 1; grid-row: 1; left: 0; top: 0; width: 116px; margin: 0 0 var(--s3); border: 3px solid var(--white); border-radius: var(--r); box-shadow: 0 2px 10px rgba(8, 0, 11, .22); animation: fbob 5s ease-in-out infinite; } .gal:has(.fvid:not([hidden])) .gmain img { object-position: center; }
   /* packs side by side: picture, name, price. The price per jar stays on phones, where there is room for it */
   .packs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .packs.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pack { grid-template-columns: 44px minmax(0, 1fr); padding: var(--s3); gap: 1px 10px; } .pack .ppic { grid-row: 1 / span 3; } .pack .pn, .pack .pc, .pack .pp { grid-column: 2; grid-row: auto; justify-self: start; align-self: start; } .pack:not(:has(.pc)) .pn, .pack:not(:has(.pj)) .pp { grid-row: auto; align-self: start; } .pack .pn { font-size: 17px; } .pack .pp { margin-top: 3px; font-size: 22px; } .pack .pj { display: none; }
   .packs:has(.best) { padding-top: 6px; } .pack .best, .pack:not(:has(.pc)) .best { position: absolute; grid-area: auto; top: auto; right: auto; bottom: 100%; left: var(--s4); border-radius: 6px 6px 0 0; }
@@ -481,3 +479,8 @@ section.mood[id] { background: var(--c); color: var(--cream); scroll-margin-top:
   .pcard > .pacts.below .fill { padding: 0 8px; flex-wrap: nowrap; white-space: nowrap; font-size: clamp(13.500px, 4.600vw, 18px); }
   .shopfab { min-height: 42px; gap: 6px; padding: 0 14px 0 12px; border-width: 2px; box-shadow: 3px 3px 0 0 var(--ink); font-size: 16px; right: 16px; } .shopfab svg { width: 17px; height: 17px; }
 }
+/* product video: pinned bottom left, just above the buy bar, and it stays there while the page scrolls */
+.fvid { position: fixed; z-index: 85; top: auto; left: 10px; bottom: calc(74px + env(safe-area-inset-bottom)); width: clamp(76px, 21vw, 92px); border: 2px solid var(--white); border-radius: 12px; box-shadow: 0 4px 16px rgba(8, 0, 11, .28); animation: none; }
+.fvid .fx, .fvid .fp { width: 24px; height: 24px; font-size: 11px; } .fvid .fx { top: 5px; right: 5px; } .fvid .fp { left: 5px; bottom: 5px; }
+.fvid .fx::after, .fvid .fp::after { content: ""; position: absolute; inset: -8px; }
+@media (min-width: 961px) { .fvid { left: 24px; bottom: 24px; width: 116px; } body:has(.fvid:not([hidden])) .crew { left: 156px; } }

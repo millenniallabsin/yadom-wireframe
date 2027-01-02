@@ -98,9 +98,6 @@
         {%- if film != blank and film_src != blank and film_after >= product.images.size -%}{% render 'v5-film-thumb', film: film, src: film_src %}{%- endif -%}
       </div>
       {%- endif -%}
-      {%- if float_src != blank -%}
-      <figure class="fvid" id="fvid"><video data-src="{{ float_small | default: float_src }}"{% if float_poster != blank %} poster="{{ float_poster }}"{% endif %} muted loop playsinline preload="none" aria-label="Product video"></video><button type="button" class="fo" id="fvo" aria-label="Open the video"></button><button type="button" class="fx" id="fvx" aria-label="Close video">✕</button><button type="button" class="fp" id="fvp" aria-label="Pause video">❚❚</button></figure>
-      {%- endif -%}
     </div>
 
     <div class="info">
@@ -191,6 +188,10 @@
     <div class="vbuy"><div><p class="vn">{% render 'v5-name', title: product.title %} · <span data-pack-name>{{ current.title | escape }}</span></p><p class="vp"><span data-price-copy></span></p></div><button class="chunk red" type="button" id="vpa"{% unless current.available %} disabled{% endunless %}>{% if current.available %}Buy now{% else %}Sold out{% endif %}</button></div>
   </div>
 </div>
+{%- endif -%}
+{%- comment -%} pinned to the screen: keep it outside the gallery, which moves with the page {%- endcomment -%}
+{%- if float_src != blank -%}
+<figure class="fvid" id="fvid"><video data-src="{{ float_small | default: float_src }}"{% if float_poster != blank %} poster="{{ float_poster }}"{% endif %} muted loop playsinline preload="none" aria-label="Product video"></video><button type="button" class="fo" id="fvo" aria-label="Open the video"></button><button type="button" class="fx" id="fvx" aria-label="Close video">✕</button><button type="button" class="fp" id="fvp" aria-label="Pause video">❚❚</button></figure>
 {%- endif -%}
 <div class="sbar" id="sbar"><div class="p"><span data-price-copy></span><small data-pack-name>{{ current.title | escape }}</small></div><button class="chunk red" type="button" id="sbuy"{% unless current.available %} disabled{% endunless %}>{% if current.available %}Buy now{% else %}Sold out{% endif %}</button></div>
 
