@@ -484,3 +484,4 @@ section.mood[id] { background: var(--c); color: var(--cream); scroll-margin-top:
 .fvid .fx, .fvid .fp { width: 24px; height: 24px; font-size: 11px; } .fvid .fx { top: 5px; right: 5px; } .fvid .fp { left: 5px; bottom: 5px; }
 .fvid .fx::after, .fvid .fp::after { content: ""; position: absolute; inset: -8px; }
 @media (min-width: 961px) { .fvid { left: 24px; bottom: 24px; width: 116px; } body:has(.fvid:not([hidden])) .crew { left: 156px; } }
+@media (min-width: 961px) { body:has(.fvid:not([hidden])) .gal .thumbs { align-self: start; max-height: min(100%, calc(100vh - 80px - 24px - 206px - 24px - 34px)); overflow-y: auto; } }
