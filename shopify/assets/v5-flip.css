@@ -46,7 +46,7 @@
 .fl-orb .moon { inset: -15%; width: 130%; height: 130%; scale: calc(.56 + clamp(0, var(--e) * 2 - .8, 1) * .44); opacity: clamp(0, var(--e) * 6 - 2, 1); }
 .fl-pin > canvas { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; } .is-3d .fl-pin > canvas { opacity: 1; }
 .fl-art .fl-still { z-index: 3; left: 50%; bottom: 7%; transform: translateX(-50%); translate: calc(var(--e) * -100vw) 0; height: 44%; width: auto; } .fl-art .fl-still.b { height: 60%; translate: calc((1 - var(--e)) * 100vw) 0; } .has-a .fl-still.a, .has-b .fl-still.b { display: none; }
-.fl-grab { position: absolute; z-index: 5; inset: 0; touch-action: pan-y; cursor: grab; } .fl-grab:active { cursor: grabbing; }
+.fl-grab { position: absolute; z-index: 5; inset: 0; cursor: grab; } .fl-grab:active { cursor: grabbing; }
 /* the words: one line, one sentence and one button, centred under the product and the heading */
 /* the box overlaps the ground by 8px, and the green face starts 4px lower than the maroon one, so green never peeks out as a hairline where the parts meet */
 .fl-card { margin: -8px 0 -1px; position: relative; z-index: 4; display: grid; overflow: hidden; overflow: clip; color: var(--white); }
@@ -82,10 +82,10 @@
 /* at rest only one side is drawn: the other sky and its pictures take no work */
 .flip[data-rest="0"] .fl-n, .flip[data-rest="0"] .moon, .flip[data-rest="1"] .day, .flip[data-rest="1"] .fl-art > .fl-beam, .flip[data-rest="1"] .sun, .flip[data-rest="1"] .fl-kite { visibility: hidden; }
 /* one cloud on each side hangs in front of the lower edge of the sun and the moon */
-.fl-cloud.c1 { --w: calc(var(--sd) * 1.15); --x: calc(var(--sx) - var(--sd) * 1.02); --y: calc(var(--st) + var(--sd) * .22); } .fl-cloud.c3 { --w: calc(var(--md) * 1.1); --x: calc(var(--mx) + var(--md) * .02); --y: calc(var(--mt) + var(--md) * .2); }
+.fl-cloud.c1 { --w: calc(var(--sd) * 1.15); --x: calc(var(--sx) - var(--sd) * 1.02); --y: calc(var(--st) + var(--sd) * .32); } .fl-cloud.c3 { --w: calc(var(--md) * 1.1); --x: calc(var(--mx) + var(--md) * .02); --y: calc(var(--mt) + var(--md) * .2); }
 @media (max-width: 960px) { .fl-cloud.c4 { --w: 84px; --x: calc(var(--mx) - var(--md) * .2); --y: calc(var(--mt) - var(--md) * 1.02); } .fl-cloud.c2 { --w: 80px; --x: 41%; --y: 64px; } }
 @media (min-width: 961px) { .fl-cloud.c1 { --x: calc(var(--sx) + var(--sd) * .1); --y: calc(var(--st) + var(--sd) * .24); } }
 /* phones: the tomb whole on its own hill, India Gate in front of it and clear of both products */
 @media (max-width: 960px) { .fl-pin { --hill: 3.3; --tz: .64; --tx: -34; --tb: calc(490 * var(--u)); --gx: 130; --gb: calc(450 * var(--u)); --gz: .92; } }
-/* phones hide their address bar while scrolling, which shows a little more below the picture: it continues in the colour of the text box */
-@supports (overflow: clip) { .flip { overflow: clip; } .fl-pin { box-shadow: 0 140px 0 color-mix(in srgb, var(--maroon) calc(var(--e) * 100%), var(--green)); } }
+/* phones hide their address bar while scrolling, which shows a little more below the picture: the text box simply runs on there */
+@supports (overflow-x: clip) { .flip { overflow: clip; } .fl-pin, .fl-card { overflow-x: clip; overflow-y: visible; } .fl-face { box-shadow: 0 140px 0 var(--bg); } .fl-face.a { clip-path: inset(4px -50% -140px); } .fl-face::before, .fl-face::after { bottom: -140px; } }
