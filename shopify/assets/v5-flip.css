@@ -87,3 +87,5 @@
 @media (min-width: 961px) { .fl-cloud.c1 { --x: calc(var(--sx) + var(--sd) * .1); --y: calc(var(--st) + var(--sd) * .24); } }
 /* phones: the tomb whole on its own hill, India Gate in front of it and clear of both products */
 @media (max-width: 960px) { .fl-pin { --hill: 3.3; --tz: .64; --tx: -34; --tb: calc(490 * var(--u)); --gx: 130; --gb: calc(450 * var(--u)); --gz: .92; } }
+/* phones hide their address bar while scrolling, which shows a little more below the picture: it continues in the colour of the text box */
+@supports (overflow: clip) { .flip { overflow: clip; } .fl-pin { box-shadow: 0 140px 0 color-mix(in srgb, var(--maroon) calc(var(--e) * 100%), var(--green)); } }

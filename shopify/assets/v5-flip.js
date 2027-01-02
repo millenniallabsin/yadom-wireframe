@@ -1,11 +1,12 @@
-/* Reset and Relax section: scrolling past the middle or a swipe slides the inhaler out to the left and the lotion in, and day turns into night. It always settles on one side. */
+/* Reset and Relax section: the page stops on Reset, the next scroll slides the inhaler out to the left and the lotion in while day turns into night, the page stops on Relax, and one more scroll moves on.
+   Upwards it is the same the other way round. See "the two stops" below. */
 (function () {
   "use strict";
   var el = document.getElementById("every-mood"); if (!el) return;
   var $ = function (q) { return el.querySelector(q); }, pin = $(".fl-pin"), canvas = $("canvas"), card = $(".fl-card"), scene = $(".fl-art"), mound = $(".fl-mound"), ground2 = $(".fl-mound.b"), box2 = $(".fl-face.b"), faces = [].slice.call(el.querySelectorAll(".fl-face"));
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, narrow = matchMedia("(max-width: 960px)");
-  var side = 0, t = 0, raf = 0, last = 0, on = false, stage = null, asked = false, spin = 0, vel = 0, hold = null, prog = 0, odd = false;
-  var SPEED = 1 / 1.15; /* one flip, in seconds */
+  var side = 0, t = 0, raf = 0, last = 0, on = false, stage = null, asked = false, spin = 0, vel = 0, hold = null, prog = 0, odd = false, lean = 0;
+  var SPEED = 1 / 1.4; /* one flip, in seconds */
 
   function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   /* the text box: winds up the wrong way, rushes across, runs past and springs back */
@@ -14,6 +15,7 @@
     side = n; el.dataset.side = n ? "relax" : "reset";
   }
   function read() {
+    if (lock) return;
     var r = el.getBoundingClientRect(), run = r.height - pin.offsetHeight;
     prog = Math.min(1, Math.max(0, (box.stop - r.top) / Math.max(1, run)));
     /* a small dead zone, so resting on the middle doesn't flutter */
@@ -67,11 +69,12 @@
       put("--e", e); put("--c", gel(t)); put("--b", Math.sin(t * Math.PI)); sweep();
       el.dataset.rest = t === 0 || t === 1 ? String(t) : "";
     }
-    if (stage) stage.draw({ t: e, x: box.x, y: box.y, ground: box.ground, tall: box.tall, go: box.go, now: now / 1000, still: reduce, lean: spin + (reduce ? 0 : (prog - (side ? .76 : .24)) * -1.1) });
+    if (stage) stage.draw({ t: e, x: box.x, y: box.y, ground: box.ground, tall: box.tall, go: box.go, now: now / 1000, still: reduce, lean: spin + lean });
   }
   function tick(now) {
     raf = 0; var dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
     if (reduce) t = side; else if (t < side) t = Math.min(side, t + dt * SPEED); else if (t > side) t = Math.max(side, t - dt * SPEED);
+    var want = reduce || lock ? 0 : (prog - (side ? .76 : .24)) * -1.1; lean += (want - lean) * Math.min(1, dt * 8);
     if (!hold) { spin += vel; vel *= .93; spin *= 1 - Math.min(1, dt * 1.6); }
     /* resting: the slow float needs only every second frame */
     odd = !odd; if (odd || t !== side || t !== painted || hold !== null || Math.abs(vel) > .002) paint(now);
@@ -95,11 +98,85 @@
     }).then(function () { return window.YFlip3D.create(canvas, files, first, function (i) { el.classList.add(i ? "has-b" : "has-a"); }); }).then(function (s) { stage = s; painted = -1; paint(performance.now()); el.classList.add("is-3d"); run(); }).catch(function (e) { console.warn("3D products did not load", e); });
   }
 
-  window.addEventListener("scroll", function () { if (on) { read(); run(); } }, { passive: true });
-  function fit() { place(); read(); if (!raf) paint(performance.now()); run(); }
+  /* ---- the two stops ----
+     The tall section gives the picture some road to stay pinned on. As soon as someone scrolls onto that road, from above or below, the page is held in the middle of it:
+     leftover speed from a hard swipe then moves nothing anyone can see. A new swipe, wheel turn or key press flips to the other side, or glides out of the section.
+     Not used with reduced motion, on screens too low for the whole picture, or when a link or the scrollbar moved the page. */
+  var lock = false, gliding = false, glideEnd = 0, until = 0, kind = "", before = null, lastWheel = 0, strength = 0, lastSize = 0, used = true, tx = 0, ty = 0, listening = false;
+  var PAUSE_IN = 800, PAUSE_FLIP = 1000 / SPEED + 600, GLIDE = 700, rolling = { wheel: 1, touch: 1, key: 1 };
+  function road() { var q = el.getBoundingClientRect(); return { at: box.stop - q.top, len: q.height - pin.offsetHeight }; }
+  function jump(at) { var q = road(); if (Math.abs(at - q.at) > .5) window.scrollTo({ top: window.scrollY + at - q.at, behavior: "instant" }); }
+  function canHold() { return !reduce && pin.offsetHeight + box.stop <= window.innerHeight + 2 && !document.body.classList.contains("lock") && !document.querySelector("dialog[open]"); }
+  function take(i, pause) {
+    var root = document.documentElement; lock = true; gliding = false; used = true; until = performance.now() + pause;
+    if (window.innerWidth > root.clientWidth) root.style.scrollbarGutter = "stable"; /* a visible scrollbar keeps its room, so nothing shifts */
+    document.body.style.overflowY = "hidden"; /* ends the speed that is still in the swipe */
+    jump(road().len / 2); face(i); listen(); run();
+  }
+  function free() { if (!lock) return; lock = gliding = false; document.body.style.overflowY = ""; document.documentElement.style.scrollbarGutter = ""; before = road().at; listen(); }
+  function turn(i) { face(i); until = performance.now() + PAUSE_FLIP; run(); }
+  function step(dir) {
+    if (!lock || gliding || performance.now() < until) return false;
+    if (dir > 0 && !side) turn(1); else if (dir < 0 && side) turn(0); else leave(dir);
+    return true;
+  }
+  /* out of the section: one calm move to the start of the next one, or back up to the one before */
+  function leave(dir) {
+    var len = road().len, start = dir > 0 ? len : 0, way = dir > 0 ? pin.offsetHeight : -pin.offsetHeight * .85, t0 = performance.now(); gliding = true; glideEnd = t0 + GLIDE; jump(start);
+    (function go(now) {
+      if (!gliding) return; var k = Math.min(1, Math.max(0, (now - t0) / GLIDE)); jump(start + way * ease(k));
+      if (k < 1) return requestAnimationFrame(go);
+      /* the tail of a trackpad swipe ends here instead of running on */
+      if (kind === "wheel" && performance.now() - lastWheel < 120 && now - t0 < GLIDE + 900) return requestAnimationFrame(go);
+      free();
+    })(t0);
+  }
+  function aside(e) { return e.target.closest && e.target.closest("dialog, [role=dialog], #menu"); }
+  function wheel(e) {
+    if (e.ctrlKey || aside(e)) return; kind = "wheel";
+    var now = performance.now(), size = Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1), q;
+    if (!lock) { q = road(); if (q.at > 0 && q.at < q.len && canHold()) take(side, 250); else return; }
+    if (e.cancelable) e.preventDefault(); if (size < 2 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    /* a new move: after a short silence, clearly stronger than the fading tail of the last one, or the even clicks of a mouse wheel */
+    var fresh = now - lastWheel > 160 || size > strength * 1.5 + 8 || (size >= 50 && size === lastSize);
+    lastWheel = now; lastSize = size; strength = strength * .6 + size * .4;
+    if (!fresh) return; if (gliding) { if (now > glideEnd) free(); } else step(e.deltaY > 0 ? 1 : -1);
+  }
+  function touchStart(e) { if (e.touches.length > 1) return; tx = e.touches[0].clientX; ty = e.touches[0].clientY; used = false; }
+  function touchMove(e) {
+    if (e.touches.length > 1 || aside(e)) return; kind = "touch"; var q;
+    if (!lock) { q = road(); if (q.at > 0 && q.at < q.len && canHold()) { take(side, 0); used = false; } else return; }
+    if (e.cancelable) e.preventDefault();
+    var dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
+    if (!used && Math.abs(dy) > 30 && Math.abs(dy) > Math.abs(dx) * 1.2 && step(dy < 0 ? 1 : -1)) used = true; /* one step for each swipe */
+  }
+  /* these can hold the page back, so they only listen while the section is on screen */
+  function listen() {
+    var want = on || lock; if (want === listening) return; listening = want;
+    var f = want ? "addEventListener" : "removeEventListener"; window[f]("wheel", wheel, { passive: false }); window[f]("touchstart", touchStart, { passive: true }); window[f]("touchmove", touchMove, { passive: false });
+  }
+  window.addEventListener("wheel", function () { kind = "wheel"; }, { passive: true }); window.addEventListener("touchmove", function () { kind = "touch"; }, { passive: true });
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "Home" || e.key === "End") { kind = "jump"; free(); return; }
+    var dir = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, " ": e.shiftKey ? -1 : 1 }[e.key]; if (!dir || e.ctrlKey || e.metaKey || e.altKey || aside(e)) return;
+    if (e.target.closest && e.target.closest("input, textarea, select" + (e.key === " " ? ", button" : ""))) return;
+    kind = "key"; if (lock) { e.preventDefault(); if (!e.repeat) step(dir); }
+  });
+  window.addEventListener("click", function (e) { kind = "click"; if (!el.contains(e.target)) free(); }, true);
+  document.addEventListener("focusin", function (e) { if (lock && !el.contains(e.target)) { kind = "focus"; free(); } });
+  window.addEventListener("scroll", function () {
+    if (gliding) return; var q = road(), was = before; before = q.at;
+    if (lock) { if (rolling[kind]) jump(q.len / 2); else free(); }
+    else if (was !== null && rolling[kind]) {
+      if (was <= 0 && q.at > 0) { if (canHold()) take(0, PAUSE_IN); } else if (was >= q.len && q.at < q.len) { if (canHold()) take(1, PAUSE_IN); }
+    }
+    if (on) { read(); run(); }
+  }, { passive: true });
+  function fit() { place(); if (lock && !gliding) { if (canHold()) jump(road().len / 2); else free(); } read(); if (!raf) paint(performance.now()); run(); }
   window.addEventListener("resize", fit);
   if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(scene); ro.observe(card); }
   function show(i) {
+    if (lock) { if (!gliding && i !== side) turn(i); return; } kind = "focus";
     var r = el.getBoundingClientRect(), run = r.height - pin.offsetHeight;
     window.scrollTo({ top: window.scrollY + r.top - box.stop + run * (i ? .8 : .16), behavior: reduce ? "auto" : "smooth" });
   }
@@ -115,7 +192,8 @@
 
   place(); face(0); read(); t = side; paint(0);
   if (!("IntersectionObserver" in window)) { on = true; el.classList.add("on"); bring(); run(); return; }
-  new IntersectionObserver(function (es) { on = es[0].isIntersecting; el.classList.toggle("on", on); if (on) { read(); run(); } }).observe(el);
+  new IntersectionObserver(function (es) { var was = on; on = es[0].isIntersecting; el.classList.toggle("on", on); if (!on && lock && !gliding) free(); listen();
+    if (on) { read(); if (!was && !lock) { t = side; painted = -1; } run(); } /* comes into view already on the right side, never half way through a flip */ }).observe(el);
   /* the floating Shop button steps aside while this section's own button is on screen */
   new IntersectionObserver(function (es) { document.body.classList.toggle("flip-on", es[0].isIntersecting); }, { threshold: .4 }).observe(card);
   /* the 3D files wait for the page itself, then load a couple of screens ahead */
