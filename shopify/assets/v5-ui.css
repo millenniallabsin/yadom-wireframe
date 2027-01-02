@@ -485,3 +485,5 @@ section.mood[id] { background: var(--c); color: var(--cream); scroll-margin-top:
 .fvid .fx::after, .fvid .fp::after { content: ""; position: absolute; inset: -8px; }
 @media (min-width: 961px) { .fvid { left: 24px; bottom: 24px; width: 116px; } body:has(.fvid:not([hidden])) .crew { left: 156px; } }
 @media (min-width: 961px) { body:has(.fvid:not([hidden])) .gal .thumbs { align-self: start; max-height: min(100%, calc(100vh - 80px - 24px - 206px - 24px - 34px)); overflow-y: auto; } }
+/* Instagram posts: photos and videos in one shape, the whole tile opens the post */
+.vrow.ig .vtile { aspect-ratio: 3/4; } .vtile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .vtile .igl { position: absolute; inset: 0; border-radius: inherit; } .vtile .igl:focus-visible { outline: 3px solid var(--yellow); outline-offset: -5px; } .vtile .snd { z-index: 1; }

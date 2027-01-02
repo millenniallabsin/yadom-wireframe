@@ -117,8 +117,9 @@
   });
   /* customer videos: start loading well before they are on screen, play only while on screen */
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var tiles = $$(".vtile video");
-  if (tiles.length) {
+  function wireVideos(root) {
+    var tiles = $$(".vtile video", root);
+    if (!tiles.length) return;
     var load = function (v) { if (!v.src) { v.preload = "auto"; v.src = v.getAttribute("data-src"); } };
     var look = function (v) { var p = v.getAttribute("data-poster"); if (p && !v.poster) v.poster = p; };
     if ("IntersectionObserver" in window) {
@@ -132,24 +133,7 @@
       var ahead = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { ahead.unobserve(e.target); load(e.target); } }); }, { rootMargin: window.innerWidth <= 960 ? "700px 0px" : "1600px 600px" });
       tiles.forEach(function (v) { afterFirst(function () { stills.observe(v); }); io.observe(v); ahead.observe(v); });
     } else tiles.forEach(function (v) { look(v); load(v); });
-    /* newest Instagram videos (Behold feed) take the place of the fixed ones; if the feed fails, the fixed ones stay */
-    $$(".vrow[data-feed]").forEach(function (row) {
-      var get = function () {
-        fetch("https://feeds.behold.so/" + encodeURIComponent(row.getAttribute("data-feed"))).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-          var posts = (d.posts || d || []).filter(function (p) { return p.mediaType === "VIDEO" && /^https:/.test(p.mediaUrl || ""); });
-          $$("video", row).forEach(function (v, i) {
-            var p = posts[i]; if (!p) return;
-            var still = (p.sizes && p.sizes.medium && p.sizes.medium.mediaUrl) || p.thumbnailUrl;
-            if (still) { v.setAttribute("data-poster", still); if (v.poster) v.poster = still; }
-            v.setAttribute("data-src", p.mediaUrl); v.setAttribute("aria-label", "Instagram video " + (i + 1));
-            if (v.src) { v.src = p.mediaUrl; if (near && near.indexOf(v) > -1 && !reduce) v.play().catch(function () {}); }
-          });
-        }).catch(function () {});
-      };
-      if (!("IntersectionObserver" in window)) return get();
-      var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); get(); } }, { rootMargin: "1800px 0px" }); o.observe(row);
-    });
-    $$(".vtile .snd").forEach(function (b) {
+    $$(".vtile .snd", root).forEach(function (b) {
       var v = $("video", b.parentNode);
       b.addEventListener("click", function () {
         var on = v.muted;
@@ -158,6 +142,40 @@
       });
     });
   }
+  /* Instagram: the latest 4 posts, photos or videos, in our own tiles (Instafeed's free Feed API). If the feed can't be reached, the tiles already in the page stay */
+  function instagram(row, done) {
+    var left = ["v6", "v5"], over = false, end = function () { if (!over) { over = true; done(); } };
+    setTimeout(end, 6000);
+    var ask = function () {
+      var v = left.shift(); if (!v) return end();
+      fetch("https://instafeed.nfcube.com/feed/" + v + "?account=" + encodeURIComponent(row.dataset.account) + "&limit=12&fid=0&fu=0", { headers: { "X-API-Key": row.dataset.instafeed } })
+        .then(function (r) { if (r.status !== 200) throw 0; return r.json(); })
+        .then(function (d) {
+          var ok = function (u) { return /^https:\/\//.test(u || ""); }, src = function (o) { return o && o.standard_resolution && o.standard_resolution.url; };
+          var when = function (p) { var t = p.created_time; return +t ? +t * (+t < 1e11 ? 1000 : 1) : Date.parse(t) || 0; };
+          var posts = (d.data || []).filter(function (p) { return ok(src(p.images)) || ok(src(p.videos)); }).sort(function (x, y) { return when(y) - when(x); }).slice(0, 4);
+          if (!posts.length) throw 0; if (over) return;
+          var box = document.createDocumentFragment();
+          posts.forEach(function (p, i) {
+            var t = document.createElement("div"), still = src(p.images), film = src(p.videos), m, words = (p.alt_text || (p.caption && p.caption.text) || "").replace(/\s+/g, " ").trim().slice(0, 120); t.className = "vtile";
+            if (ok(film)) { m = document.createElement("video"); m.muted = m.loop = m.playsInline = true; m.setAttribute("muted", ""); m.setAttribute("playsinline", ""); m.preload = "none"; m.setAttribute("data-src", film); if (ok(still)) m.setAttribute("data-poster", still); }
+            else { m = document.createElement("img"); m.src = still; m.alt = ""; m.decoding = "async"; }
+            t.appendChild(m);
+            if (ok(p.link)) { var l = document.createElement("a"); l.className = "igl"; l.href = p.link; l.target = "_blank"; l.rel = "noopener"; l.setAttribute("aria-label", "Instagram post " + (i + 1) + (words ? ": " + words : "")); t.appendChild(l); }
+            if (ok(film)) { var s = document.createElement("button"); s.type = "button"; s.className = "snd"; s.setAttribute("aria-pressed", "false"); s.textContent = "Sound on"; t.appendChild(s); }
+            box.appendChild(t);
+          });
+          row.textContent = ""; row.classList.add("ig"); row.appendChild(box); end();
+        }).catch(function () { if (!over) ask(); });
+    };
+    ask();
+  }
+  $$(".vrow").forEach(function (row) {
+    var wire = function () { wireVideos(row); };
+    if (!row.dataset.instafeed) return wire();
+    if (!("IntersectionObserver" in window)) return instagram(row, wire);
+    var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); instagram(row, wire); } }, { rootMargin: "1800px 0px" }); o.observe(row);
+  });
 
   /* coming back with the browser's back button: the count may be old */
   window.addEventListener("pageshow", function (e) { if (e.persisted) Yadom.refreshBadge(); });

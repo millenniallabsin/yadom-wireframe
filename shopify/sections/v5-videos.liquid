@@ -5,7 +5,7 @@
   {%- assign feed = section.blocks | where: 'type', '@app' | first -%}
   {%- for block in section.blocks -%}{%- if block.type contains 'shopify://apps' -%}{%- assign feed = block -%}{%- break -%}{%- endif -%}{%- endfor -%}
   {%- if feed != blank -%}<div class="vfeed">{% render feed %}</div>{%- else -%}
-  <div class="vrow"{% if section.settings.behold != blank %} data-feed="{{ section.settings.behold | escape }}"{% endif %}>
+  <div class="vrow"{% if section.settings.instafeed_key != blank %} data-instafeed="{{ section.settings.instafeed_key | strip | escape }}" data-account="{{ shop.permanent_domain }}"{% endif %}>
     {%- for block in section.blocks -%}
       {%- liquid
         assign src = block.settings.url
@@ -56,9 +56,9 @@
     },
     {
       "type": "text",
-      "id": "behold",
-      "label": "Behold feed ID",
-      "info": "Shows the newest Instagram videos from this Behold feed. If the feed can't be reached, the videos below are shown."
+      "id": "instafeed_key",
+      "label": "Instafeed API key",
+      "info": "Shows the latest 4 Instagram posts. Copy the key from Apps > Instafeed > Channels > Feed API. Without it, the videos below are shown."
     },
     {
       "type": "text",
