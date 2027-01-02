@@ -128,7 +128,7 @@
     if (!lock || gliding) return;
     if (now >= openAt) {
       if (queued) { step(queued); if (gliding) return; }
-      else if (now > openAt + 1400 || now - Math.max(lastWheel, lastDrift) > 100) return free(side ? road().end : 0);
+      else if (now > openAt + 1400 || now - Math.max(lastWheel, lastDrift) > 150) return free(side ? road().end : 0);
     }
     requestAnimationFrame(watch);
   }
@@ -144,13 +144,15 @@
   }
   function aside(e) { return e.target.closest && e.target.closest("dialog, [role=dialog], #menu"); }
   /* is this wheel event a new move? After a short silence, clearly stronger than the fading tail of the last one, or the even clicks of a mouse wheel */
-  var fresh = false, rises = 0;
+  var fresh = false, rises = 0, lastPace = 0;
   window.addEventListener("wheel", function (e) {
     if (e.ctrlKey || aside(e)) return; kind = "wheel"; var now = performance.now(), size = Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1), up = Math.abs(e.deltaX) > Math.abs(e.deltaY);
     if (size < 2 || up) { fresh = false; return; }
-    rises = size > strength * 1.6 + 10 ? rises + 1 : 0; /* twice in a row: two events that arrive as one are no new move */
-    fresh = now - lastWheel > 160 || (now - began > 400 && (rises === 2 || (size >= 50 && size === lastSize)));
-    if (now - lastWheel > 160) start = road().at; lastWheel = now; lastSize = size; strength = strength * .6 + size * .4;
+    /* a busy device delivers late and lumps several events into one, so the tail is judged by its speed (travel per frame), not by its size */
+    var gap = now - lastWheel, pace = size / Math.max(1, Math.min(gap, 450) / 16), quiet = gap > 450 || (gap > 160 && pace > lastPace * 1.2);
+    rises = pace > strength * 1.6 + 10 ? rises + 1 : 0;
+    fresh = quiet || (now - began > 400 && (rises === 2 || (size >= 50 && size === lastSize)));
+    if (quiet) start = road().at; lastWheel = now; lastSize = size; lastPace = pace; strength = strength * .6 + pace * .4;
   }, { passive: true, capture: true });
   function eat(e) { if (e.ctrlKey || aside(e)) return; if (e.cancelable) e.preventDefault(); if (!fresh) return; if (!gliding) ask(e.deltaY > 0 ? 1 : -1); else if (performance.now() > glideEnd) free(); }
   /* touch. A swipe that starts while held is answered here; every other swipe is the browser's own */
